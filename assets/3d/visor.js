@@ -220,8 +220,10 @@ function acomodar() {
   torre.grupos.forEach((g, i) => {
     g.position.y = apertura * SEPARA * i + (elegido !== null && i > elegido ? apertura * DESPEJE : 0);
     const propio = elegido === null || elegido === i;
-    const op = 1 - apertura * (propio ? 0 : 0.8);
-    g.traverse((o) => { if (o.isMesh) { const m = o.material; m.opacity = m.userData.op0 * op; m.depthWrite = m.userData.dw0 && op > 0.5; } });
+    const op = 1 - apertura * (propio ? 0 : 0.93);
+    const realce = elegido !== null && elegido === i ? apertura * 0.45 : 0;
+    g.traverse((o) => { if (o.isMesh) { const m = o.material; m.opacity = m.userData.op0 * op; m.depthWrite = m.userData.dw0 && op > 0.5;
+      if (!/vidrio|^planta/i.test(m.name) && m.emissive) { m.emissive.setHex(0x3b82f6); m.emissiveIntensity = realce; } } });
   });
   torre.cascara.forEach((m) => { m.visible = apertura < 0.05; });
 }
