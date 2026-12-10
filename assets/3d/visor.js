@@ -1,6 +1,6 @@
 /* Visor 3D de /3d/ y /proyectos-3d/: un modelo por vez, three.js servido desde el sitio.
-   Puede haber varios visores por página. Personajes: se giran. La Torre: corte por piso con los muros
-   y plantas que trae el GLB, y un recorrido en primera persona. Saco: el color original.
+   Puede haber varios visores por página. Personajes: se giran. La Torre: de día y de noche, con las
+   ventanas que se prenden, y se abre por pisos tocándola, como en edificiolatorre.com. Saco: el color original.
    Los personajes y La Torre son GLB con Draco (achicados en Blender); el saco de
    Saurium se arma en código, igual que en sauriumchukum.com, con sus dos texturas. */
 import * as THREE from "three";
@@ -125,6 +125,7 @@ async function mostrar(id, posterUrl) {
     if (!obj) { obj = await def.armar(); cache.set(id, obj); }
     if (n !== pedido) return;
     if (actual) escena.remove(actual);
+    if (id === "torre") prepararTorre(obj);
     actual = obj; escena.add(obj);
     controles.autoRotate = !reduce;
     encuadrar(obj, def.op);
@@ -146,11 +147,11 @@ function pedir() { if (!raf && visible && !document.hidden) raf = requestAnimati
 function cuadro() {
   raf = 0;
   const antes = camara.position.clone();
-  if (!andando) controles.update();
+  const anima = animar();
+  controles.update();
   renderer.render(escena, camara);
   quietos = camara.position.distanceToSquared(antes) < 1e-10 ? quietos + 1 : 0;
-  if (andando && empuje) andarCuadro();
-  if (controles.autoRotate || (andando && empuje) || quietos < 3) pedir();
+  if (controles.autoRotate || anima || quietos < 3) pedir();
 }
 
 function medir() {
@@ -164,135 +165,153 @@ new IntersectionObserver((es) => { visible = es[0].isIntersecting; if (visible) 
 document.addEventListener("visibilitychange", pedir);
 
 let modo = raiz.dataset.inicio || "personajes";
+const reloj = new THREE.Clock();
+
+/* Día y noche. De noche baja la luz, el fondo se oscurece y las ventanas y las plantas se prenden
+   (cada unidad con su brillo, como las ventanas de edificiolatorre.com). */
 const LUCES = {
-  dia: { cielo: [0xfff6ee, 0x8a8f99, 1.6], sol: [0xffffff, 2.2], expo: 1.15 },
-  tarde: { cielo: [0xffc9a0, 0x6a4f63, 1.1], sol: [0xff9a5a, 2.6], expo: 1.05 },
-  noche: { cielo: [0x7f93c9, 0x1b2133, 0.55], sol: [0xa9c4ff, 0.9], expo: 1.25 },
+  dia: { cielo: [0xfff6ee, 0x8a8f99, 1.6], sol: [0xffffff, 2.2], relleno: 0.7, expo: 1.15 },
+  noche: { cielo: [0x7d8fc4, 0x1b2236, 0.6], sol: [0x9fb2d6, 0.5], relleno: 0.2, expo: 1.25 },
 };
+let noche = false;
 function luz(id) {
   const l = LUCES[id];
+  noche = id === "noche";
   cielo.color.set(l.cielo[0]); cielo.groundColor.set(l.cielo[1]); cielo.intensity = l.cielo[2];
-  sol.color.set(l.sol[0]); sol.intensity = l.sol[1]; renderer.toneMappingExposure = l.expo; pedir();
+  sol.color.set(l.sol[0]); sol.intensity = l.sol[1]; relleno.intensity = l.relleno;
+  renderer.toneMappingExposure = l.expo;
+  raiz.classList.toggle("v3-noche", noche);
+  prender(); pedir();
 }
 
-/* La Torre: el corte por piso usa los muros interiores y las plantas que ya trae el GLB */
-const LOSA = (n) => (n === 0 ? 0.1 : 3.2 + 2.8 * (n - 1));
-const UNIDADES = { A: { z0: 3.4, z1: 10.2, mira: -1 }, B: { z0: -10.2, z1: -3.6, mira: 1 } };
-const corte = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0);
-let piso = -1, andando = null;
-function cortar(n) {
-  piso = n;
-  if (n < 0) { renderer.clippingPlanes = []; encuadrar(actual, MODELOS.torre.op); pedir(); return; }
-  corte.constant = LOSA(n) + 1.4;
-  renderer.clippingPlanes = [corte];
-  controles.autoRotate = false;
-  const mira = new THREE.Vector3(0, LOSA(n), 0);
-  controles.target.copy(mira);
-  camara.position.copy(mira).add(new THREE.Vector3(16, 30, 22).multiplyScalar(camara.aspect < 1 ? 1.5 : 1));
-  controles.update(); pedir();
+/* La Torre se ordena una vez por piso: cada pieza va al nivel donde apoya. Lo que sube de PB a la
+   azotea (medianeras, pilares, parasoles, el vecino) es la cáscara: se esconde con el edificio abierto. */
+const ALTO_PB = 3.2, ALTO_PISO = 2.8, NIVELES = 8; // PB, pisos 1 a 6 y la azotea
+const NOMBRE_PISO = (i) => (i === 0 ? ["Planta baja", "Ground floor"] : i === 7 ? ["Azotea", "Roof"] : [`Piso ${i}`, `Floor ${i}`]);
+const SEPARA = 2.6, DESPEJE = 6;
+let torre = null, abierto = false, elegido = null, apertura = 0, objetivo = 0, animCam = null;
+function nivelDe(y) { return y < ALTO_PB - 0.15 ? 0 : Math.min(7, 1 + Math.floor((y - ALTO_PB + 0.15) / ALTO_PISO)); }
+function prepararTorre(obj) {
+  if (torre) return;
+  obj.updateMatrixWorld(true);
+  const caja = new THREE.Box3(), grupos = [], cascara = [], ventanas = [], plantas = [];
+  for (let i = 0; i < NIVELES; i++) { const g = new THREE.Group(); g.userData.nivel = i; grupos.push(g); }
+  const piezas = []; obj.traverse((o) => { if (o.isMesh) piezas.push(o); });
+  for (const m of piezas) {
+    caja.setFromObject(m);
+    const alto = caja.max.y - caja.min.y;
+    if (alto > 3.5) { cascara.push(m); continue; }
+    const n = nivelDe(caja.min.y + Math.min(0.3, alto / 2));
+    const mat = m.material.clone(); mat.userData.op0 = mat.opacity; mat.userData.dw0 = mat.depthWrite; mat.transparent = true; m.material = mat;
+    if (/vidrio/i.test(mat.name)) { mat.emissive = new THREE.Color(0xffc477); mat.userData.brillo = 0.55 + ((n * 7 + ventanas.length * 3) % 5) / 8; ventanas.push(mat); }
+    if (/^planta/i.test(mat.name) && mat.map) { mat.emissive = new THREE.Color(0xffd29a); mat.emissiveMap = mat.map; plantas.push(mat); }
+    grupos[n].attach(m);
+  }
+  grupos.forEach((g) => { g.userData.y0 = g.position.y; obj.add(g); });
+  torre = { obj, grupos, cascara, ventanas, plantas };
+  prender();
 }
-function entrar(unidad) {
-  if (piso < 1) marcarPiso(1), cortar(1);
-  const u = UNIDADES[unidad];
-  andando = { unidad, x: 0, z: (u.z0 + u.z1) / 2, giro: u.mira > 0 ? 0 : Math.PI, cabeceo: 0 };
-  corte.constant = LOSA(piso) + 2.5; renderer.clippingPlanes = [corte];
-  controles.enabled = false; controles.autoRotate = false;
-  camara.fov = 70; camara.near = 0.05; camara.far = 400; camara.updateProjectionMatrix();
-  botonesAndar(true); ubicar();
+function prender() {
+  if (!torre) return;
+  for (const v of torre.ventanas) { v.emissiveIntensity = noche ? 2.2 * v.userData.brillo : 0; v.needsUpdate = true; }
+  for (const p of torre.plantas) { p.emissiveIntensity = noche ? 0.55 : 0; p.needsUpdate = true; }
 }
-function salir() {
-  andando = null; controles.enabled = true; botonesAndar(false);
-  camara.fov = MODELOS.torre.op.fov; camara.updateProjectionMatrix(); cortar(piso);
+function acomodar() {
+  torre.grupos.forEach((g, i) => {
+    g.position.y = apertura * SEPARA * i + (elegido !== null && i > elegido ? apertura * DESPEJE : 0);
+    const propio = elegido === null || elegido === i;
+    const op = 1 - apertura * (propio ? 0 : 0.8);
+    g.traverse((o) => { if (o.isMesh) { const m = o.material; m.opacity = m.userData.op0 * op; m.depthWrite = m.userData.dw0 && op > 0.5; } });
+  });
+  torre.cascara.forEach((m) => { m.visible = apertura < 0.05; });
 }
-function ubicar() {
-  const a = andando, ojo = LOSA(piso) + 1.6;
-  camara.position.set(a.x, ojo, a.z);
-  camara.lookAt(a.x - Math.sin(a.giro) * Math.cos(a.cabeceo), ojo + Math.sin(a.cabeceo), a.z - Math.cos(a.giro) * Math.cos(a.cabeceo));
-  raiz.dataset.andando = `${piso}${a.unidad}`;
+function irA(pos, mira) {
+  animCam = { t: 0, p0: camara.position.clone(), p1: pos, o0: controles.target.clone(), o1: mira };
+  controles.autoRotate = false; pedir();
+}
+function camaraDePiso(i) {
+  const y = i * SEPARA + (i === 0 ? 0 : ALTO_PB + (i - 1) * ALTO_PISO);
+  const lejos = camara.aspect < 1 ? 1.55 : 1.35;
+  const dir = camara.position.clone().sub(controles.target).setY(0).normalize();
+  return { pos: new THREE.Vector3(0, y + 1, 0).addScaledVector(dir, 32 * lejos).add(new THREE.Vector3(0, 25 * lejos, 0)), mira: new THREE.Vector3(0, y + 1, 0) };
+}
+const marcador = raiz.querySelector(".v3-marcador");
+const entero = raiz.querySelector("[data-entero]");
+function elegirPiso(i) {
+  abierto = true; objetivo = 1; elegido = i;
+  const c = camaraDePiso(i); irA(c.pos, c.mira);
+  marcador.textContent = NOMBRE_PISO(i)[lang === "en" ? 1 : 0]; marcador.hidden = false;
+  if (entero) entero.hidden = false;
+  raiz.dataset.piso = i; raiz.classList.add("v3-usado");
+}
+function cerrarPisos(mover = true) {
+  if (!abierto) return;
+  abierto = false; objetivo = 0; elegido = null;
+  marcador.hidden = true; if (entero) entero.hidden = true;
+  delete raiz.dataset.piso;
+  if (mover && actual === torre?.obj) {
+    const guardada = camara.position.clone(), mira = controles.target.clone();
+    encuadrar(actual, MODELOS.torre.op);
+    const p1 = camara.position.clone(), o1 = controles.target.clone();
+    camara.position.copy(guardada); controles.target.copy(mira); controles.update();
+    irA(p1, o1);
+  }
   pedir();
 }
-/* Colisión: rayos horizontales a la altura de la rodilla y del pecho contra los muros del GLB.
-   Cada eje se prueba por separado, así el cuerpo desliza a lo largo de la pared en vez de frenar en seco. */
-const CUERPO = 0.3, rayoMuro = new THREE.Raycaster();
-const _o = new THREE.Vector3(), _d = new THREE.Vector3();
-function libre(x, z, dx, dz) {
-  const largo = Math.hypot(dx, dz); if (!largo || !actual) return true;
-  _d.set(dx / largo, 0, dz / largo);
-  rayoMuro.far = largo + CUERPO;
-  for (const h of [0.45, 1.2]) {
-    _o.set(x, LOSA(piso) + h, z); rayoMuro.set(_o, _d);
-    if (rayoMuro.intersectObject(actual, true).length) return false;
+/* Lo que se mueve solo: la apertura de los pisos y la cámara que viaja al piso elegido */
+function animar() {
+  const dt = Math.min(0.05, reloj.getDelta());
+  let sigue = false;
+  if (torre && apertura !== objetivo) {
+    apertura = reduce ? objetivo : THREE.MathUtils.clamp(apertura + (objetivo - apertura) * Math.min(1, dt * 4) + Math.sign(objetivo - apertura) * dt * 0.05, 0, 1);
+    if (Math.abs(apertura - objetivo) < 0.004) apertura = objetivo;
+    acomodar(); sigue = true;
+  } else if (torre && elegido !== null) acomodar();
+  if (animCam) {
+    animCam.t = Math.min(1, animCam.t + dt * (reduce ? 6 : 1.1));
+    const e = 1 - Math.pow(1 - animCam.t, 3);
+    camara.position.lerpVectors(animCam.p0, animCam.p1, e);
+    controles.target.lerpVectors(animCam.o0, animCam.o1, e);
+    if (animCam.t >= 1) animCam = null; else sigue = true;
   }
-  return true;
-}
-function paso(dx, dz) {
-  const a = andando, u = UNIDADES[a.unidad];
-  if (libre(a.x, a.z, dx, 0)) a.x = THREE.MathUtils.clamp(a.x + dx, -3.2, 3.2);
-  if (libre(a.x, a.z, 0, dz)) a.z = THREE.MathUtils.clamp(a.z + dz, u.z0, u.z1);
-  ubicar();
-}
-/* Mover según hacia dónde se mira: adelante (f) y de costado (c), en metros */
-function caminar(f, c) {
-  const s = Math.sin(andando.giro), k = Math.cos(andando.giro);
-  paso(-s * f + k * c, -k * f - s * c);
-}
-let mirar = null;
-renderer.domElement.addEventListener("pointerdown", (e) => { if (andando) { mirar = { x: e.clientX, y: e.clientY, id: e.pointerId }; renderer.domElement.setPointerCapture(e.pointerId); } });
-renderer.domElement.addEventListener("pointermove", (e) => {
-  if (!andando || !mirar || mirar.id !== e.pointerId) return;
-  andando.giro += (e.clientX - mirar.x) * 0.006;
-  andando.cabeceo = THREE.MathUtils.clamp(andando.cabeceo + (e.clientY - mirar.y) * 0.004, -0.9, 0.9);
-  mirar = { x: e.clientX, y: e.clientY, id: e.pointerId }; ubicar(); yaUso();
-});
-addEventListener("pointerup", (e) => { if (mirar && mirar.id === e.pointerId) mirar = null; });
-
-/* Joystick: abajo a la izquierda, el pulgar empuja la perilla y se camina mientras se sostiene */
-const palanca = raiz.querySelector(".v3-palanca"), perilla = raiz.querySelector(".v3-perilla");
-const ayudaAndar = raiz.querySelector(".v3-ayuda-andar");
-let empuje = null, ultimo = 0;
-function yaUso() { if (!ayudaAndar.hidden) { ayudaAndar.hidden = true; try { localStorage.setItem("dt-v3-andar", "1"); } catch (e) {} } }
-function moverPerilla(e) {
-  const r = palanca.getBoundingClientRect(), radio = r.width / 2;
-  let x = e.clientX - (r.left + radio), y = e.clientY - (r.top + radio);
-  const l = Math.hypot(x, y), tope = radio * 0.6;
-  if (l > tope) { x *= tope / l; y *= tope / l; }
-  empuje.x = x / tope; empuje.y = y / tope;
-  perilla.style.transform = `translate(${x}px, ${y}px)`;
-}
-palanca.addEventListener("pointerdown", (e) => {
-  e.preventDefault(); palanca.setPointerCapture(e.pointerId);
-  empuje = { x: 0, y: 0, id: e.pointerId }; ultimo = performance.now(); moverPerilla(e); yaUso(); pedir();
-});
-palanca.addEventListener("pointermove", (e) => { if (empuje && empuje.id === e.pointerId) moverPerilla(e); });
-const soltar = (e) => { if (empuje && empuje.id === e.pointerId) { empuje = null; perilla.style.transform = ""; } };
-palanca.addEventListener("pointerup", soltar); palanca.addEventListener("pointercancel", soltar);
-function andarCuadro() {
-  const ahora = performance.now(), dt = Math.min(0.05, (ahora - ultimo) / 1000); ultimo = ahora;
-  const v = 1.6 * dt;
-  if (Math.abs(empuje.x) > 0.12 || Math.abs(empuje.y) > 0.12) caminar(-empuje.y * v, empuje.x * v * 0.7);
+  return sigue;
 }
 
-addEventListener("keydown", (e) => {
-  if (!andando) return;
-  const k = { ArrowUp: () => caminar(0.5, 0), w: () => caminar(0.5, 0), ArrowDown: () => caminar(-0.5, 0), s: () => caminar(-0.5, 0),
-    ArrowLeft: () => { andando.giro += 0.2; ubicar(); }, ArrowRight: () => { andando.giro -= 0.2; ubicar(); },
-    a: () => caminar(0, -0.4), d: () => caminar(0, 0.4), Escape: () => salir() }[e.key];
-  if (k) { e.preventDefault(); k(); yaUso(); }
-});
-const andar = raiz.querySelectorAll("[data-andar]");
-function botonesAndar(si) {
-  andar.forEach((b) => { b.hidden = (b.dataset.andar === "entrar") === si; });
-  palanca.hidden = !si; empuje = null; perilla.style.transform = "";
-  let visto = false; try { visto = !!localStorage.getItem("dt-v3-andar"); } catch (e) {}
-  ayudaAndar.hidden = !si || visto;
-  raiz.classList.toggle("v3-andando", si); if (!si) delete raiz.dataset.andando;
+/* Tocar el edificio abre ese piso. Se distingue el toque del arrastre: girar no abre nada. */
+const rayo = new THREE.Raycaster(), puntero = new THREE.Vector2();
+function pisoTocado(e) {
+  if (!torre || actual !== torre.obj) return null;
+  const r = renderer.domElement.getBoundingClientRect();
+  puntero.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  rayo.setFromCamera(puntero, camara);
+  const visibles = torre.grupos.filter((g) => abierto || g.visible).concat(abierto ? [] : torre.cascara);
+  for (const h of rayo.intersectObjects(visibles, true)) {
+    if (abierto && h.object.material.opacity < 0.5) continue;
+    let o = h.object; while (o && o.userData.nivel === undefined && o !== actual) o = o.parent;
+    if (o && o.userData.nivel !== undefined) return o.userData.nivel;
+    // la cáscara: el piso sale de la altura del toque
+    return nivelDe(h.point.y);
+  }
+  return null;
 }
-andar.forEach((b) => b.addEventListener("click", () => {
-  const a = b.dataset.andar;
-  if (a === "entrar") entrar("A");
-  else if (a === "salir") salir();
-  else if (a === "unidad") entrar(andando.unidad === "A" ? "B" : "A");
-}));
+let abajo = null;
+renderer.domElement.addEventListener("pointerdown", (e) => { abajo = { x: e.clientX, y: e.clientY, id: e.pointerId }; });
+renderer.domElement.addEventListener("pointerup", (e) => {
+  if (!abajo || abajo.id !== e.pointerId) return;
+  const movio = Math.hypot(e.clientX - abajo.x, e.clientY - abajo.y) > 7; abajo = null;
+  if (movio || modo !== "torre") return;
+  const i = pisoTocado(e);
+  if (i !== null && i !== elegido) elegirPiso(i);
+  else if (i === null && abierto) cerrarPisos();
+});
+if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  renderer.domElement.addEventListener("pointermove", (e) => {
+    if (abajo || modo !== "torre") return;
+    renderer.domElement.style.cursor = pisoTocado(e) !== null ? "pointer" : "";
+  });
+}
+addEventListener("keydown", (e) => { if (e.key === "Escape" && abierto) cerrarPisos(); });
+if (entero) entero.addEventListener("click", () => cerrarPisos());
 
 /* Selectores */
 const chips = raiz.querySelectorAll("[data-ver]");
@@ -301,30 +320,28 @@ const porModo = raiz.querySelectorAll("[data-modo]");
 const elenco = raiz.querySelector('[data-panel="personajes"] .v3-elenco');
 let personajeActual = elenco?.querySelector("[aria-pressed=true]")?.dataset.personaje || "director";
 function marcar(lista, el) { lista.forEach((c) => c.setAttribute("aria-pressed", c === el ? "true" : "false")); }
-const pisoBtns = raiz.querySelectorAll("[data-piso]");
-function marcarPiso(n) { marcar(pisoBtns, raiz.querySelector(`[data-piso="${n}"]`)); }
+const luces = raiz.querySelectorAll("[data-luz]");
 chips.forEach((c) => c.addEventListener("click", () => {
+  if (c.getAttribute("aria-pressed") === "true") return;
   marcar(chips, c);
   const ver = c.dataset.ver;
-  if (andando) salir();
-  renderer.clippingPlanes = []; piso = -1; marcarPiso(-1);
+  cerrarPisos(false); apertura = 0; if (torre) acomodar(); animCam = null;
   modo = ver; raiz.dataset.modo = ver;
-  luz("dia"); marcar(raiz.querySelectorAll("[data-luz]"), raiz.querySelector('[data-luz="dia"]'));
+  luz("dia"); marcar(luces, raiz.querySelector('[data-luz="dia"]'));
+  controles.enablePan = ver === "torre";
   paneles.forEach((p) => { p.hidden = p.dataset.panel !== ver; });
   porModo.forEach((p) => { p.hidden = p.dataset.modo !== ver; });
   const cara = elenco?.querySelector(`[data-personaje="${personajeActual}"]`);
-  mostrar(ver === "personajes" ? personajeActual : ver, ver === "personajes" ? cara.dataset.poster : c.dataset.poster);
+  mostrar(ver === "personajes" ? personajeActual : ver, ver === "personajes" ? cara?.dataset.poster : c.dataset.poster);
 }));
 const caras = elenco ? elenco.querySelectorAll("[data-personaje]") : [];
 caras.forEach((c) => c.addEventListener("click", () => { marcar(caras, c); personajeActual = c.dataset.personaje; mostrar(personajeActual, c.dataset.poster); }));
-const luces = raiz.querySelectorAll("[data-luz]");
 luces.forEach((b) => b.addEventListener("click", () => { marcar(luces, b); luz(b.dataset.luz); }));
-pisoBtns.forEach((b) => b.addEventListener("click", () => {
-  if (raiz.dataset.cargado !== "torre") return;
-  marcar(pisoBtns, b); const n = +b.dataset.piso;
-  if (andando) { if (n < 1) { salir(); cortar(n); } else { piso = n; entrar(andando.unidad); } } else cortar(n);
-}));
-const api = { raiz, escena, cielo, sol, luz, cortar, LUCES,  camara, controles, renderer, prueba: () => ({ andando, piso, empuje, libre: [libre(andando.x, andando.z, 0, -0.1), libre(andando.x, andando.z, 0, 0.1), libre(andando.x, andando.z, 0.1, 0), libre(andando.x, andando.z, -0.1, 0)], golpes: (() => { _o.set(andando.x, LOSA(piso) + 0.45, andando.z); rayoMuro.set(_o, new THREE.Vector3(0, 0, andando.unidad === "A" ? -1 : 1)); rayoMuro.far = 50; return rayoMuro.intersectObject(actual, true).slice(0, 4).map((h) => [h.object.name, +h.distance.toFixed(2)]); })() }) };
+controles.enablePan = modo === "torre";
+controles.screenSpacePanning = true;
+const api = { raiz, escena, cielo, sol, luz, camara, controles, renderer, elegirPiso, cerrarPisos,
+  prueba: () => ({ modo, noche, abierto, elegido, apertura, niveles: torre ? torre.grupos.map((g) => g.children.length) : null,
+    ventanas: torre ? torre.ventanas.length : 0, brillo: torre ? +(torre.ventanas.reduce((a, v) => a + v.emissiveIntensity, 0)).toFixed(2) : 0 }) };
 window.__visores.push(api); window.__visor3d ||= api;
 medir();
 mostrar(modo === "personajes" ? personajeActual : modo);

@@ -8,10 +8,9 @@
 /* El elenco es una fila que se desliza dentro de su caja: nunca empuja la página */
 .v3-elenco { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: 2px; margin: -2px; }
 .v3-elenco::-webkit-scrollbar { display: none; }
-.v3-elenco[hidden], .v3-panel[hidden], .v3-fila [hidden], .v3-ayuda[hidden], .v3-cta[hidden], .v3-marcador[hidden] { display: none; }
+.v3-elenco[hidden], .v3-panel[hidden], .v3-fila[hidden], .v3-fila [hidden], .v3-ayuda[hidden], .v3-cta[hidden], .v3-marcador[hidden] { display: none; }
 .v3-panel { display: grid; gap: 8px; min-width: 0; }
 .v3-fila { display: flex; flex-wrap: wrap; gap: 8px; }
-.v3-andando .v3-escena { cursor: move; }
 .v3-marcador {
   position: absolute; right: 12px; top: 12px; margin: 0; padding: 8px 14px; border-radius: 999px;
   background: var(--bg); color: var(--text); font: 500 var(--t-min)/1 var(--font-mono); font-variant-numeric: tabular-nums; pointer-events: none;
@@ -55,24 +54,9 @@
   .v3-chip, .v3-cara, .v3-poster, .v3-canvas, .v3-ayuda { transition: none; }
 }
 
-/* Recorrido: joystick abajo a la izquierda y ayuda de la primera vez */
-.v3-palanca[hidden], .v3-ayuda-andar[hidden] { display: none; }
-.v3-palanca {
-  position: absolute; left: 16px; bottom: 16px; width: 112px; height: 112px; border-radius: 50%;
-  z-index: 1; display: grid; place-items: center; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none;
-  background: color-mix(in oklch, var(--bg) 70%, transparent); border: 1px solid var(--card-border);
-}
-.v3-perilla { width: 48px; height: 48px; border-radius: 50%; background: var(--text); opacity: 0.85; pointer-events: none; }
-.v3-ayuda-andar {
-  position: absolute; left: 50%; top: 12px; transform: translateX(-50%); margin: 0; width: max-content; max-width: calc(100% - 24px);
-  z-index: 1; padding: 8px 14px; border-radius: 16px; background: var(--bg); color: var(--text); font-size: 0.8125rem; text-align: center; pointer-events: none;
-}
-.v3-andando .v3-fila { flex-wrap: nowrap; }
-
-/* Video del edificio, debajo del modo Edificio */
-.v3-video[hidden] { display: none; }
-.v3-video { margin: 8px 0 0; display: grid; gap: 8px; }
-.v3-video video { width: 100%; max-width: 480px; aspect-ratio: 4 / 5; height: auto; border-radius: 24px; background: var(--card); border: 1px solid var(--card-border); display: block; }
-.v3-video figcaption { color: var(--muted); font-size: 0.875rem; }
-.v3-sec-modos, .v3-sec-pj { padding-top: clamp(24px, 4vw, 48px); }
-.v3-sec-pj .v3-escena { max-width: 560px; }
+/* Edificio: de noche el fondo se apaga para que se vean las ventanas prendidas */
+.v3-escena { transition: background var(--fx-medio) var(--fx-ease); }
+.v3-noche .v3-escena { background: oklch(0.22 0.03 262); border-color: oklch(0.3 0.03 262); }
+.v3-noche .v3-estado { background: oklch(0.3 0.03 262); color: oklch(0.9 0.01 262); }
+.v3-fila [data-entero][hidden] { display: none; }
+.v3-sec-modos { padding-top: clamp(24px, 4vw, 48px); }
