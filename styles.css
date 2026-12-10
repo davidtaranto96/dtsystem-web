@@ -2854,3 +2854,7 @@ html.nav-lejos .hdr-pill {
 @media (max-width: 720px) { .founder-hace { display: none; } }
 .pie-logo { white-space: nowrap; }
 @media (min-width: 981px) { .pie-teclado { grid-template-columns: minmax(230px, 0.45fr) minmax(0, 2.55fr); } }
+
+/* herramientas propias en Apps y juegos: chip Propio a la derecha y captura en lugar de telefonos */
+.app-cab .origen { margin-left: auto; align-self: flex-start; }
+.app-mac-chica { margin-top: 22px; }
