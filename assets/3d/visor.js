@@ -144,7 +144,8 @@ function cuadro() {
   renderer.render(escena, camara);
   quietos = camara.position.distanceToSquared(antes) < 1e-10 ? quietos + 1 : 0;
   if (salto) animarSalto();
-  if (controles.autoRotate || salto || quietos < 3) pedir();
+  if (andando && empuje) andarCuadro();
+  if (controles.autoRotate || salto || (andando && empuje) || quietos < 3) pedir();
 }
 
 function medir() {
@@ -237,34 +238,87 @@ function ubicar() {
   raiz.dataset.andando = `${piso}${a.unidad}`;
   pedir();
 }
-function paso(d) {
+/* Colisión: rayos horizontales a la altura de la rodilla y del pecho contra los muros del GLB.
+   Cada eje se prueba por separado, así el cuerpo desliza a lo largo de la pared en vez de frenar en seco. */
+const CUERPO = 0.3, rayoMuro = new THREE.Raycaster();
+const _o = new THREE.Vector3(), _d = new THREE.Vector3();
+function libre(x, z, dx, dz) {
+  const largo = Math.hypot(dx, dz); if (!largo || !actual) return true;
+  _d.set(dx / largo, 0, dz / largo);
+  rayoMuro.far = largo + CUERPO;
+  for (const h of [0.45, 1.2]) {
+    _o.set(x, LOSA(piso) + h, z); rayoMuro.set(_o, _d);
+    if (rayoMuro.intersectObject(actual, true).length) return false;
+  }
+  return true;
+}
+function paso(dx, dz) {
   const a = andando, u = UNIDADES[a.unidad];
-  a.x = THREE.MathUtils.clamp(a.x - Math.sin(a.giro) * d, -3.2, 3.2);
-  a.z = THREE.MathUtils.clamp(a.z - Math.cos(a.giro) * d, u.z0, u.z1);
+  if (libre(a.x, a.z, dx, 0)) a.x = THREE.MathUtils.clamp(a.x + dx, -3.2, 3.2);
+  if (libre(a.x, a.z, 0, dz)) a.z = THREE.MathUtils.clamp(a.z + dz, u.z0, u.z1);
   ubicar();
 }
+/* Mover según hacia dónde se mira: adelante (f) y de costado (c), en metros */
+function caminar(f, c) {
+  const s = Math.sin(andando.giro), k = Math.cos(andando.giro);
+  paso(-s * f + k * c, -k * f - s * c);
+}
 let mirar = null;
-renderer.domElement.addEventListener("pointerdown", (e) => { if (andando) { mirar = { x: e.clientX, y: e.clientY }; renderer.domElement.setPointerCapture(e.pointerId); } });
+renderer.domElement.addEventListener("pointerdown", (e) => { if (andando) { mirar = { x: e.clientX, y: e.clientY, id: e.pointerId }; renderer.domElement.setPointerCapture(e.pointerId); } });
 renderer.domElement.addEventListener("pointermove", (e) => {
-  if (!andando || !mirar) return;
+  if (!andando || !mirar || mirar.id !== e.pointerId) return;
   andando.giro += (e.clientX - mirar.x) * 0.006;
   andando.cabeceo = THREE.MathUtils.clamp(andando.cabeceo + (e.clientY - mirar.y) * 0.004, -0.9, 0.9);
-  mirar = { x: e.clientX, y: e.clientY }; ubicar();
+  mirar = { x: e.clientX, y: e.clientY, id: e.pointerId }; ubicar(); yaUso();
 });
-addEventListener("pointerup", () => { mirar = null; });
+addEventListener("pointerup", (e) => { if (mirar && mirar.id === e.pointerId) mirar = null; });
+
+/* Joystick: abajo a la izquierda, el pulgar empuja la perilla y se camina mientras se sostiene */
+const palanca = raiz.querySelector(".v3-palanca"), perilla = raiz.querySelector(".v3-perilla");
+const ayudaAndar = raiz.querySelector(".v3-ayuda-andar");
+let empuje = null, ultimo = 0;
+function yaUso() { if (!ayudaAndar.hidden) { ayudaAndar.hidden = true; try { localStorage.setItem("dt-v3-andar", "1"); } catch (e) {} } }
+function moverPerilla(e) {
+  const r = palanca.getBoundingClientRect(), radio = r.width / 2;
+  let x = e.clientX - (r.left + radio), y = e.clientY - (r.top + radio);
+  const l = Math.hypot(x, y), tope = radio * 0.6;
+  if (l > tope) { x *= tope / l; y *= tope / l; }
+  empuje.x = x / tope; empuje.y = y / tope;
+  perilla.style.transform = `translate(${x}px, ${y}px)`;
+}
+palanca.addEventListener("pointerdown", (e) => {
+  e.preventDefault(); palanca.setPointerCapture(e.pointerId);
+  empuje = { x: 0, y: 0, id: e.pointerId }; ultimo = performance.now(); moverPerilla(e); yaUso(); pedir();
+});
+palanca.addEventListener("pointermove", (e) => { if (empuje && empuje.id === e.pointerId) moverPerilla(e); });
+const soltar = (e) => { if (empuje && empuje.id === e.pointerId) { empuje = null; perilla.style.transform = ""; } };
+palanca.addEventListener("pointerup", soltar); palanca.addEventListener("pointercancel", soltar);
+function andarCuadro() {
+  const ahora = performance.now(), dt = Math.min(0.05, (ahora - ultimo) / 1000); ultimo = ahora;
+  const v = 1.6 * dt;
+  if (Math.abs(empuje.x) > 0.12 || Math.abs(empuje.y) > 0.12) caminar(-empuje.y * v, empuje.x * v * 0.7);
+}
+
 addEventListener("keydown", (e) => {
   if (!andando) return;
-  const k = { ArrowUp: () => paso(0.6), ArrowDown: () => paso(-0.6), ArrowLeft: () => { andando.giro += 0.2; ubicar(); }, ArrowRight: () => { andando.giro -= 0.2; ubicar(); } }[e.key];
-  if (k) { e.preventDefault(); k(); }
+  const k = { ArrowUp: () => caminar(0.5, 0), w: () => caminar(0.5, 0), ArrowDown: () => caminar(-0.5, 0), s: () => caminar(-0.5, 0),
+    ArrowLeft: () => { andando.giro += 0.2; ubicar(); }, ArrowRight: () => { andando.giro -= 0.2; ubicar(); },
+    a: () => caminar(0, -0.4), d: () => caminar(0, 0.4), Escape: () => salir() }[e.key];
+  if (k) { e.preventDefault(); k(); yaUso(); }
 });
 const andar = raiz.querySelectorAll("[data-andar]");
-function botonesAndar(si) { andar.forEach((b) => { b.hidden = (b.dataset.andar === "entrar") === si; }); raiz.classList.toggle("v3-andando", si); if (!si) delete raiz.dataset.andando; }
+function botonesAndar(si) {
+  andar.forEach((b) => { b.hidden = (b.dataset.andar === "entrar") === si; });
+  palanca.hidden = !si; empuje = null; perilla.style.transform = "";
+  let visto = false; try { visto = !!localStorage.getItem("dt-v3-andar"); } catch (e) {}
+  ayudaAndar.hidden = !si || visto;
+  raiz.classList.toggle("v3-andando", si); if (!si) delete raiz.dataset.andando;
+}
 andar.forEach((b) => b.addEventListener("click", () => {
   const a = b.dataset.andar;
   if (a === "entrar") entrar("A");
   else if (a === "salir") salir();
   else if (a === "unidad") entrar(andando.unidad === "A" ? "B" : "A");
-  else paso(a === "adelante" ? 0.8 : -0.8);
 }));
 
 /* Saco: color y terminación sobre las mismas texturas */

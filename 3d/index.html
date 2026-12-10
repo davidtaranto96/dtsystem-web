@@ -31,10 +31,10 @@
       document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
     })();
   </script>
-  <link rel="stylesheet" href="/assets/3d/visor.css?v=20261210c">
+  <link rel="stylesheet" href="/assets/3d/visor.css?v=20261210d">
   <link rel="modulepreload" href="/assets/vendor/three-0.160.0.module.min.js">
   <script type="importmap">{"imports": {"three": "/assets/vendor/three-0.160.0.module.min.js"}}</script>
-  <script type="module" src="/assets/3d/visor.js?v=20261210c"></script>
+  <script type="module" src="/assets/3d/visor.js?v=20261210d"></script>
 </head>
 <body class="svc-page">
   <a class="skip" href="#main">Saltar al contenido</a>
@@ -123,10 +123,8 @@
             </div>
             <div class="v3-fila">
               <button type="button" class="v3-cara" data-andar="entrar" data-en="Walk inside">Recorrer por dentro</button>
-              <button type="button" class="v3-cara" data-andar="adelante" hidden data-en="Forward">Avanzar</button>
-              <button type="button" class="v3-cara" data-andar="atras" hidden data-en="Back">Retroceder</button>
               <button type="button" class="v3-cara" data-andar="unidad" hidden data-en="Other unit">Otra unidad</button>
-              <button type="button" class="v3-cara" data-andar="salir" hidden data-en="Exit">Salir</button>
+              <button type="button" class="v3-cara" data-andar="salir" hidden data-en="Exit walk">Salir del recorrido</button>
             </div>
           </div>
           <div class="v3-panel" data-panel="saco" hidden>
@@ -145,6 +143,8 @@
             <img class="v3-poster" src="/assets/3d/posters/director.webp" alt="" width="800" height="1000" decoding="async">
             <p class="v3-estado" role="status" data-en="Loading model">Cargando el modelo</p>
             <p class="v3-marcador" aria-live="polite" hidden></p>
+            <div class="v3-palanca" hidden role="img" aria-label="Palanca para caminar: empujala hacia donde quieras ir" data-en-label="Walk stick: push it where you want to go"><span class="v3-perilla"></span></div>
+            <p class="v3-ayuda-andar" hidden data-en="Push the circle to walk, drag the rest to look around">Empujá el círculo para caminar, arrastrá el resto para mirar</p>
           </div>
           <p class="v3-ayuda" data-modo="personajes" data-en="Tap the character to make it jump. Drag to turn it and try another light.">Tocá al personaje para hacerlo saltar. Arrastrá para girarlo y probá otra luz.</p>
           <p class="v3-ayuda" data-modo="torre" hidden data-en="Pick a floor to cut the building and see its plan. Walls and plans come from the architects' drawings; no furniture.">Elegí un piso para cortar el edificio y ver la planta. Los muros y las plantas salen de los planos del estudio; no tiene muebles.</p>
