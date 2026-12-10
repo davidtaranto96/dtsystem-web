@@ -951,10 +951,17 @@
     f_role: "Founder · DT System",
     cs_h: "Good things in motion.",
     cs_sub: "Websites, systems, games and apps.",
-    tab_linea: "Live",
+    tab_web: "Web design",
+    tab_tienda: "Online stores",
+    tab_sys: "Management systems",
+    tab_juegos: "Apps & games",
+    tab_ia: "Automation",
+    tab_td: "3D projects",
     tab_wip: "Coming soon",
-    tab_sys: "Systems",
-    tab_juegos: "Games & apps",
+    tienda_h: "Online stores",
+    tienda_sub: "Live stores and stores I'm building right now.",
+    ia_h: "Automation",
+    ia_sub: "Workflows that connect a team's tools and do the repetitive work on their own.",
     cs_f0: "All", cs_f1: "Sites & stores", cs_f2: "Management systems",
     cs_f3: "Mobile apps", cs_f4: "Automation",
     // CASOS:INICIO
@@ -1964,7 +1971,7 @@
   });
 
   /* ---------- Todos los proyectos en pestanas ----------
-     En linea, Por salir, Sistemas y Juegos y apps. Sin JS la barra queda
+     Las categorias del pie (las genera portfolio.py) y Por salir al final. Sin JS la barra queda
      escondida y se ven todos los paneles; una pestana sin panel (un bloque
      que hoy no tiene casos) se saca. Flechas para moverse entre pestanas. */
   (() => {

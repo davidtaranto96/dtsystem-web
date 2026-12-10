@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://dtsystem.com.ar/proyectos/">
   <meta property="og:site_name" content="DT System">
   <meta property="og:locale" content="es_AR">
-  <meta property="og:image" content="https://dtsystem.com.ar/assets/og.png?v=20261210a">
+  <meta property="og:image" content="https://dtsystem.com.ar/assets/og.png?v=20261210c">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -23,8 +23,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;700&family=Geist+Mono:wght@400;700&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&text=ABCDEFGHIJKLMNOPQRSTUVWXYZ%C3%81%C3%89%C3%8D%C3%93%C3%9A%C3%91%20&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=20261210a">
-  <link rel="stylesheet" href="/celular.css?v=20261210a" media="(max-width: 720px)">
+  <link rel="stylesheet" href="/styles.css?v=20261210c">
+  <link rel="stylesheet" href="/celular.css?v=20261210c" media="(max-width: 720px)">
   <script>
     (function () {
       var t = null; try { t = localStorage.getItem("dt-theme"); } catch (e) {}
@@ -87,21 +87,18 @@
 
 
         <div class="tabs" role="tablist" aria-label="Proyectos por tipo" data-i18n-aria="tabs" hidden>
-          <button class="tab" type="button" role="tab" id="t-linea" aria-controls="p-linea" aria-selected="true"><span data-i18n="tab_linea">En línea</span><span class="tab-n"></span></button>
-          <button class="tab" type="button" role="tab" id="t-sys" aria-controls="p-sys" aria-selected="false" tabindex="-1"><span data-i18n="tab_sys">Sistemas</span><span class="tab-n"></span></button>
-          <button class="tab" type="button" role="tab" id="t-juegos" aria-controls="p-juegos" aria-selected="false" tabindex="-1"><span data-i18n="tab_juegos">Juegos y apps</span><span class="tab-n"></span></button>
+          <!-- TABS:INICIO -->
+          <button class="tab" type="button" role="tab" id="t-web" aria-controls="p-web" aria-selected="true"><span data-i18n="tab_web">Diseño web</span><span class="tab-n"></span></button>
+          <button class="tab" type="button" role="tab" id="t-tienda" aria-controls="p-tienda" aria-selected="false" tabindex="-1"><span data-i18n="tab_tienda">Tiendas online</span><span class="tab-n"></span></button>
+          <button class="tab" type="button" role="tab" id="t-sys" aria-controls="p-sys" aria-selected="false" tabindex="-1"><span data-i18n="tab_sys">Sistemas de gestión</span><span class="tab-n"></span></button>
+          <button class="tab" type="button" role="tab" id="t-juegos" aria-controls="p-juegos" aria-selected="false" tabindex="-1"><span data-i18n="tab_juegos">Apps y juegos</span><span class="tab-n"></span></button>
+          <button class="tab" type="button" role="tab" id="t-td" aria-controls="p-td" aria-selected="false" tabindex="-1"><span data-i18n="tab_td">Proyectos 3D</span><span class="tab-n"></span></button>
           <button class="tab" type="button" role="tab" id="t-wip" aria-controls="p-wip" aria-selected="false" tabindex="-1"><span data-i18n="tab_wip">Por salir</span><span class="tab-n"></span></button>
+          <!-- TABS:FIN -->
         </div>
 
-        <div class="tab-panel" id="p-linea" role="tabpanel" aria-labelledby="t-linea">
+        <div class="tab-panel" id="p-web" role="tabpanel" aria-labelledby="t-web">
 
-        <div class="af-chips cs-filter" id="csFilter" role="group" aria-label="Filtrar proyectos por tipo" data-i18n-aria="cs_filtro">
-          <button type="button" aria-pressed="true" class="af-chip on" data-f="all" data-i18n="cs_f0">Todos</button>
-          <button type="button" aria-pressed="false" class="af-chip" data-f="web" data-i18n="cs_f1">Webs y tiendas</button>
-          <button type="button" aria-pressed="false" class="af-chip" data-f="sys" data-i18n="cs_f2">Sistemas de gestión</button>
-          <button type="button" aria-pressed="false" class="af-chip" data-f="app" data-i18n="cs_f3">Apps móviles</button>
-          <button type="button" aria-pressed="false" class="af-chip" data-f="ia" data-i18n="cs_f4">Automatizaciones</button>
-        </div>
 
         <div class="demo-grid cs-grid" id="csGrid">
           <!-- CASOS:INICIO -->
@@ -139,26 +136,6 @@
             <div class="demo-shot" data-full="/assets/casos/full-melou.webp?v=b7fc7817"><img src="/assets/casos/case-melou.jpg?v=0babf257" width="960" height="600" alt="Sitio de melou, retiros de bienestar en Salta" loading="lazy"></div>
             <div class="demo-info">
               <div><h3>melou.</h3><small data-i18n="c1s">Web + reservas · retiros en Salta</small></div>
-              <span class="live"><i aria-hidden="true"></i> <span data-i18n="st_live">En línea</span></span>
-              <span class="demo-ir" aria-hidden="true">↗</span>
-            </div>
-            <div class="demo-ov" aria-hidden="true"><span>Visitar ↗</span></div>
-          </a>
-
-          <a class="demo" data-cat="web" data-cursor="Visitar ↗" data-cursor-en="Visit ↗" href="https://baza.com.ar" target="_blank" rel="noopener">
-            <div class="demo-shot" data-full="/assets/casos/full-baza.webp?v=14bb727f"><img src="/assets/casos/case-baza.jpg?v=701b2541" width="960" height="600" alt="Tienda online de BAZA, atelier de cuero de Salta" loading="lazy"></div>
-            <div class="demo-info">
-              <div><h3>BAZA</h3><small data-i18n="c2s">Tienda a medida · atelier de cuero</small></div>
-              <span class="live"><i aria-hidden="true"></i> <span data-i18n="st_live">En línea</span></span>
-              <span class="demo-ir" aria-hidden="true">↗</span>
-            </div>
-            <div class="demo-ov" aria-hidden="true"><span>Visitar ↗</span></div>
-          </a>
-
-          <a class="demo" data-cat="web" data-cursor="Visitar ↗" data-cursor-en="Visit ↗" href="https://josicompagnucci.com" target="_blank" rel="noopener">
-            <div class="demo-shot" data-full="/assets/casos/full-josi.webp?v=3bb483a5"><img src="/assets/casos/case-josi.jpg?v=b97ae96c" width="960" height="600" alt="Tienda online de la artista Josi Compagnucci, obra original desde Barcelona" loading="lazy"></div>
-            <div class="demo-info">
-              <div><h3>Josi Compagnucci</h3><small data-i18n="c33s">Tienda de obra original · Barcelona</small></div>
               <span class="live"><i aria-hidden="true"></i> <span data-i18n="st_live">En línea</span></span>
               <span class="demo-ir" aria-hidden="true">↗</span>
             </div>
@@ -241,27 +218,31 @@
         </div>
 
         <!-- BLOQUES:INICIO -->
-        <div class="tab-panel" id="p-wip" role="tabpanel" aria-labelledby="t-wip">
+        <div class="tab-panel" id="p-tienda" role="tabpanel" aria-labelledby="t-tienda">
         <div class="sys-head" data-rv="fade">
-          <h3 class="sys-h" data-i18n="wip_h">Próximos en salir</h3>
-          <p class="sub" data-i18n="wip_sub">Trabajos para clientes que estoy haciendo ahora.</p>
+          <h3 class="sys-h" data-i18n="tienda_h">Tiendas online</h3>
+          <p class="sub" data-i18n="tienda_sub">Tiendas en línea y tiendas que estoy armando ahora.</p>
         </div>
-        <div class="demo-grid cs-grid sys-grid" id="wipGrid">
-          <div class="demo" data-cat="web">
-            <div class="demo-shot" data-video="/assets/casos/video-casamiento.mp4"><img src="/assets/casos/case-casamiento.jpg?v=ac182e42" width="960" height="600" alt="Invitación web de casamiento con confirmación de asistencia" loading="lazy"></div>
+        <div class="demo-grid cs-grid sys-grid" id="tiendaGrid">
+          <a class="demo" data-cat="web" data-cursor="Visitar ↗" data-cursor-en="Visit ↗" href="https://baza.com.ar" target="_blank" rel="noopener">
+            <div class="demo-shot" data-full="/assets/casos/full-baza.webp?v=14bb727f"><img src="/assets/casos/case-baza.jpg?v=701b2541" width="960" height="600" alt="Tienda online de BAZA, atelier de cuero de Salta" loading="lazy"></div>
             <div class="demo-info">
-              <div><h3>Nos Casamos</h3><small data-i18n="c22s">Invitaciones digitales para casamientos</small></div>
-              <span class="live es-wip"><i class="obra" aria-hidden="true"></i><span data-i18n="st_wip">En desarrollo</span></span>
+              <div><h3>BAZA</h3><small data-i18n="c2s">Tienda a medida · atelier de cuero</small></div>
+              <span class="live"><i aria-hidden="true"></i> <span data-i18n="st_live">En línea</span></span>
+              <span class="demo-ir" aria-hidden="true">↗</span>
             </div>
-          </div>
+            <div class="demo-ov" aria-hidden="true"><span>Visitar ↗</span></div>
+          </a>
 
-          <div class="demo" data-cat="web">
-            <div class="demo-shot" data-full="/assets/casos/full-kawsay.webp?v=de70bf0e"><img src="/assets/casos/case-kawsay.jpg?v=966910e3" width="960" height="600" alt="Sitio de Kawsay Apart, departamentos en El Prado, La Paz, con reserva directa" loading="lazy"></div>
+          <a class="demo" data-cat="web" data-cursor="Visitar ↗" data-cursor-en="Visit ↗" href="https://josicompagnucci.com" target="_blank" rel="noopener">
+            <div class="demo-shot" data-full="/assets/casos/full-josi.webp?v=c065b865"><img src="/assets/casos/case-josi.jpg?v=d30b97c5" width="960" height="600" alt="Tienda online de la artista Josi Compagnucci, obra original desde Barcelona" loading="lazy"></div>
             <div class="demo-info">
-              <div><h3>Kawsay Apart</h3><small data-i18n="c31s">Departamentos y reservas · La Paz</small></div>
-              <span class="live es-wip"><i class="obra" aria-hidden="true"></i><span data-i18n="st_wip">En desarrollo</span></span>
+              <div><h3>Josi Compagnucci</h3><small data-i18n="c33s">Tienda de obra original · Barcelona</small></div>
+              <span class="live"><i aria-hidden="true"></i> <span data-i18n="st_live">En línea</span></span>
+              <span class="demo-ir" aria-hidden="true">↗</span>
             </div>
-          </div>
+            <div class="demo-ov" aria-hidden="true"><span>Visitar ↗</span></div>
+          </a>
         </div>
         </div>
 
@@ -292,6 +273,48 @@
             <div class="demo-info">
               <div><h3>Sistema de una imprenta</h3><small data-i18n="c30s">Imprenta gráfica · Orán</small></div>
               <span class="live"><i aria-hidden="true"></i> <span data-i18n="st_uso">En uso</span></span>
+            </div>
+          </div>
+        </div>
+        </div>
+
+        <div class="tab-panel" id="p-td" role="tabpanel" aria-labelledby="t-td">
+        <div class="sys-head" data-rv="fade">
+          <h3 class="sys-h" data-i18n="td_h">Proyectos en 3D</h3>
+          <p class="sub" data-i18n="td_sub">Maquetas que se recorren en el navegador, armadas desde los planos.</p>
+        </div>
+        <div class="demo-grid cs-grid sys-grid" id="tdGrid">
+          <a class="demo" data-cat="3d" data-cursor="Recorrer ↗" data-cursor-en="Explore ↗" href="https://edificiolatorre.com/3d/" target="_blank" rel="noopener">
+            <div class="demo-shot"><img src="/assets/casos/case-latorre-3d.jpg?v=15d3122e" width="960" height="600" alt="Maqueta 3D del Edificio La Torre, con vistas de cámara y el estado de cada unidad" loading="lazy"></div>
+            <div class="demo-info">
+              <div><h3>La Torre en 3D</h3><small data-i18n="c3d1">Maqueta 3D con el estado de cada unidad</small></div>
+              <span class="live"><i aria-hidden="true"></i> <span data-i18n="st_live">En línea</span></span>
+              <span class="demo-ir" aria-hidden="true">↗</span>
+            </div>
+            <div class="demo-ov" aria-hidden="true"><span>Recorrer ↗</span></div>
+          </a>
+        </div>
+        </div>
+
+        <div class="tab-panel" id="p-wip" role="tabpanel" aria-labelledby="t-wip">
+        <div class="sys-head" data-rv="fade">
+          <h3 class="sys-h" data-i18n="wip_h">Próximos en salir</h3>
+          <p class="sub" data-i18n="wip_sub">Trabajos para clientes que estoy haciendo ahora.</p>
+        </div>
+        <div class="demo-grid cs-grid sys-grid" id="wipGrid">
+          <div class="demo" data-cat="web">
+            <div class="demo-shot" data-video="/assets/casos/video-casamiento.mp4"><img src="/assets/casos/case-casamiento.jpg?v=ac182e42" width="960" height="600" alt="Invitación web de casamiento con confirmación de asistencia" loading="lazy"></div>
+            <div class="demo-info">
+              <div><h3>Nos Casamos</h3><small data-i18n="c22s">Invitaciones digitales para casamientos</small></div>
+              <span class="live es-wip"><i class="obra" aria-hidden="true"></i><span data-i18n="st_wip">En desarrollo</span></span>
+            </div>
+          </div>
+
+          <div class="demo" data-cat="web">
+            <div class="demo-shot" data-full="/assets/casos/full-kawsay.webp?v=de70bf0e"><img src="/assets/casos/case-kawsay.jpg?v=966910e3" width="960" height="600" alt="Sitio de Kawsay Apart, departamentos en El Prado, La Paz, con reserva directa" loading="lazy"></div>
+            <div class="demo-info">
+              <div><h3>Kawsay Apart</h3><small data-i18n="c31s">Departamentos y reservas · La Paz</small></div>
+              <span class="live es-wip"><i class="obra" aria-hidden="true"></i><span data-i18n="st_wip">En desarrollo</span></span>
             </div>
           </div>
         </div>
@@ -458,9 +481,9 @@
       try { localStorage.setItem("dt-theme", t); } catch (e) {}
     });
   </script>
-  <script src="/servicios.js?v=20261210a" defer></script>
-  <script src="/previas.js?v=20261210a" defer></script>
-  <script src="/teclas.js?v=20261210a" defer></script>
-  <script src="/medicion.js?v=20261210a" defer></script>
+  <script src="/servicios.js?v=20261210c" defer></script>
+  <script src="/previas.js?v=20261210c" defer></script>
+  <script src="/teclas.js?v=20261210c" defer></script>
+  <script src="/medicion.js?v=20261210c" defer></script>
 </body>
 </html>

@@ -50,3 +50,41 @@
   new MutationObserver(todo).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
   chico.addEventListener("change", todo);
 })();
+
+/* Pestanas de "Todos los proyectos" en /proyectos/: lo mismo que la portada
+   (main.js) sin i18n. Sin JS la barra queda escondida y se ven todos los paneles. */
+(() => {
+  "use strict";
+  const todos = document.getElementById("todos"), barra = todos && todos.querySelector(".tabs");
+  if (!barra) return;
+  const panel = (t) => document.getElementById(t.getAttribute("aria-controls"));
+  barra.querySelectorAll('[role="tab"]').forEach((t) => {
+    const p = panel(t);
+    if (!p) { t.remove(); return; }
+    const n = p.querySelectorAll(".demo, .previa, .app").length;
+    const s = t.querySelector(".tab-n"); if (s && n) s.textContent = n;
+  });
+  const pestanas = [...barra.querySelectorAll('[role="tab"]')];
+  if (!pestanas.length) return;
+  const elegir = (t, foco) => {
+    pestanas.forEach((x) => {
+      const on = x === t;
+      x.setAttribute("aria-selected", String(on));
+      x.tabIndex = on ? 0 : -1;
+      panel(x).hidden = !on;
+    });
+    if (foco) t.focus();
+  };
+  pestanas.forEach((t) => t.addEventListener("click", () => elegir(t)));
+  barra.addEventListener("keydown", (e) => {
+    const i = pestanas.indexOf(document.activeElement);
+    if (i < 0) return;
+    const j = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : e.key === "Home" ? 0 : e.key === "End" ? pestanas.length - 1 : null;
+    if (j === null) return;
+    e.preventDefault();
+    elegir(pestanas[(j + pestanas.length) % pestanas.length], true);
+  });
+  barra.hidden = false;
+  todos.classList.add("tabs-on");
+  elegir(pestanas[0]);
+})();

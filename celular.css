@@ -164,9 +164,9 @@ section#servicios { padding-block: 52px 44px; }
 /* ---------- 10. Todos los proyectos: en el celular viven en su pagina (/proyectos/) ---------- */
 .todos-sec { padding-block: 40px 36px; }
 /* las pestanas se pasan con el dedo si no entran */
-.tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin: 4px -20px 22px; padding: 2px 20px; scrollbar-width: none; }
+.tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: 20px; margin: 4px -20px 22px; padding: 2px 20px; scrollbar-width: none; }
 .tabs::-webkit-scrollbar { display: none; }
-.tab { flex: none; padding: 0 15px; font-size: var(--t-2); }
+.tab { flex: none; padding: 0 15px; font-size: var(--t-2); scroll-snap-align: start; }
 .todos-sec .marcas-sec { padding: 22px 0 18px !important; }
 .todos-sec .marcas-carrusel .marcas { zoom: 1; }
 /* la maqueta 3D es apaisada: que se vea la pantalla */
