@@ -34,6 +34,10 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Maquetas 3D interactivas para edificios, loteos y casas", "serviceType": "Proyectos en 3D", "description": "Maquetas 3D que se recorren en el navegador, armadas desde los planos, con cada unidad o lote y su estado al día. Para desarrolladoras, ingenieros e inmobiliarias. David Taranto, Salta.", "url": "https://dtsystem.com.ar/proyectos-3d/", "areaServed": [{"@type": "Country", "name": "Argentina"}], "provider": {"@type": "ProfessionalService", "name": "DT System", "url": "https://dtsystem.com.ar/", "founder": {"@type": "Person", "name": "David Taranto"}, "address": {"@type": "PostalAddress", "addressLocality": "Salta", "addressCountry": "AR"}}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://dtsystem.com.ar/"}, {"@type": "ListItem", "position": 2, "name": "Proyectos en 3D", "item": "https://dtsystem.com.ar/proyectos-3d/"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué incluye?", "acceptedAnswer": {"@type": "Answer", "text": "La maqueta armada desde los planos, que se recorre desde el navegador, con vistas preparadas, cada unidad o lote con su estado, de día y de noche."}}, {"@type": "Question", "name": "¿Cómo trabajamos?", "acceptedAnswer": {"@type": "Answer", "text": "Primero charlamos. Te paso un presupuesto por etapas, con lo que incluye, el plazo y el pago en tres partes. Al cerrar cada etapa ves esa parte funcionando, y al final te dejo todo andando y te muestro cómo usarlo."}}, {"@type": "Question", "name": "¿Qué necesito para empezar?", "acceptedAnswer": {"@type": "Answer", "text": "Los planos del proyecto: plantas, alzados y corte. Si hay renders, sirven para ajustar materiales y colores."}}, {"@type": "Question", "name": "¿La maqueta reemplaza a los planos?", "acceptedAnswer": {"@type": "Answer", "text": "No. Es un volumen para ubicarse y elegir una unidad; las medidas se verifican en los planos."}}, {"@type": "Question", "name": "¿Sirve para un loteo o una casa?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. En un loteo se muestra el terreno con cada lote y su estado; en una casa, el volumen con sus vistas."}}]}</script>
+  <link rel="stylesheet" href="/assets/3d/visor.css?v=20261210a">
+  <link rel="modulepreload" href="/assets/vendor/three-0.160.0.module.min.js">
+  <script type="importmap">{"imports": {"three": "/assets/vendor/three-0.160.0.module.min.js"}}</script>
+  <script type="module" src="/assets/3d/visor.js?v=20261210a"></script>
 </head>
 <body class="svc-page">
   <a class="skip" href="#main">Saltar al contenido</a>
@@ -94,10 +98,44 @@
     </section>
 
 
+    <section class="svc-sec v3-sec" id="visor">
+      <div class="wrap">
+        <h2 class="h2">Girá los modelos.</h2>
+        <p class="sub">Los personajes de la oficina, el saco de Saurium y La Torre, para explorar acá mismo.</p>
+        <div class="v3" data-visor>
+          <div class="v3-chips" role="group" aria-label="Modelo" data-en-label="Model">
+            <button type="button" class="v3-chip" data-ver="personajes" data-poster="/assets/3d/posters/director.webp" aria-pressed="true" data-en="Characters">Personajes</button>
+            <button type="button" class="v3-chip" data-ver="saco" data-poster="/assets/3d/posters/saco.webp" aria-pressed="false" data-en="Saurium bag">Saco Saurium</button>
+            <button type="button" class="v3-chip" data-ver="torre" data-poster="/assets/3d/posters/torre.webp" aria-pressed="false">La Torre</button>
+          </div>
+          <div class="v3-elenco" role="group" aria-label="Personaje" data-en-label="Character">
+            <button type="button" class="v3-cara" data-personaje="director" data-poster="/assets/3d/posters/director.webp" data-en="Director" aria-pressed="true">Director</button>
+            <button type="button" class="v3-cara" data-personaje="buscador" data-poster="/assets/3d/posters/buscador.webp" data-en="Scout" aria-pressed="false">Buscador</button>
+            <button type="button" class="v3-cara" data-personaje="contador" data-poster="/assets/3d/posters/contador.webp" data-en="Accountant" aria-pressed="false">Contador</button>
+            <button type="button" class="v3-cara" data-personaje="demos" data-poster="/assets/3d/posters/demos.webp" data-en="Demos" aria-pressed="false">Demos</button>
+            <button type="button" class="v3-cara" data-personaje="presupuestos" data-poster="/assets/3d/posters/presupuestos.webp" data-en="Quotes" aria-pressed="false">Presupuestos</button>
+            <button type="button" class="v3-cara" data-personaje="seguimiento" data-poster="/assets/3d/posters/seguimiento.webp" data-en="Follow-up" aria-pressed="false">Seguimiento</button>
+            <button type="button" class="v3-cara" data-personaje="sistemas" data-poster="/assets/3d/posters/sistemas.webp" data-en="Systems" aria-pressed="false">Sistemas</button>
+            <button type="button" class="v3-cara" data-personaje="qa" data-poster="/assets/3d/posters/qa.webp" data-en="QA" aria-pressed="false">QA</button>
+            <button type="button" class="v3-cara" data-personaje="juez-diseno" data-poster="/assets/3d/posters/juez-diseno.webp" data-en="Design judge" aria-pressed="false">Juez de diseño</button>
+            <button type="button" class="v3-cara" data-personaje="juez-marketing" data-poster="/assets/3d/posters/juez-marketing.webp" data-en="Marketing judge" aria-pressed="false">Juez de marketing</button>
+            <button type="button" class="v3-cara" data-personaje="juez-tecnico" data-poster="/assets/3d/posters/juez-tecnico.webp" data-en="Tech judge" aria-pressed="false">Juez técnico</button>
+            <button type="button" class="v3-cara" data-personaje="juez-ventas" data-poster="/assets/3d/posters/juez-ventas.webp" data-en="Sales judge" aria-pressed="false">Juez de ventas</button>
+          </div>
+          <div class="v3-escena">
+            <img class="v3-poster" src="/assets/3d/posters/director.webp" alt="" width="800" height="1000" decoding="async">
+            <p class="v3-estado" role="status" data-en="Loading model">Cargando el modelo</p>
+          </div>
+          <p class="v3-ayuda" data-en="Drag to rotate. Pinch or use the wheel to zoom.">Arrastrá para girar. Pellizcá o usá la rueda para acercar.</p>
+          <noscript><p class="v3-ayuda">El visor necesita JavaScript.</p></noscript>
+        </div>
+      </div>
+    </section>
+
     <section class="svc-sec" id="casos">
       <div class="wrap">
         <h2 class="h2">Proyectos.</h2>
-        <p class="sub">La maqueta de La Torre está en línea y muestra el estado real de cada unidad. También producto en 3D. Los modelos se pueden girar en el <a href="/3d/">visor 3D</a>.</p>
+        <p class="sub">La maqueta de La Torre está en línea y muestra el estado real de cada unidad. También producto en 3D. Arriba los podés girar.</p>
         <div class="demo-grid cs-grid">
           <a class="demo" data-cat="web" data-cursor="Recorrer ↗" data-cursor-en="Explore ↗" href="https://edificiolatorre.com/3d/" target="_blank" rel="noopener">
             <div class="demo-shot"><img src="/assets/casos/case-latorre-3d.jpg?v=15d3122e" width="960" height="600" alt="Maqueta 3D del Edificio La Torre, con vistas de cámara y el estado de cada unidad" loading="lazy"></div>
@@ -128,6 +166,14 @@
             </div>
             <div class="demo-ov" aria-hidden="true"><span>Girar ↗</span></div>
           </a>
+
+          <div class="demo">
+            <div class="demo-shot"><video class="lazy-vid" muted loop playsinline preload="none" poster="/assets/casos/proto-oficina.jpg?v=a3332851" data-src="/assets/casos/proto-oficina.mp4" width="960" height="600" aria-label="Recorrido por una oficina 3D modelada en Blender, con personajes animados"></video></div>
+            <div class="demo-info">
+              <div><h3>Oficina en 3D</h3><small>Diorama modelado en Blender, con personajes</small></div>
+              <span class="live es-wip es-proto"><i class="obra" aria-hidden="true"></i><span>Prototipo</span></span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
