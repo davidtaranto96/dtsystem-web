@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Visor 3D: personajes, producto y edificio | DT System</title>
+  <meta name="description" content="Modelos 3D que se giran en el navegador: los personajes de la oficina, el saco de Saurium y el edificio La Torre. David Taranto, Salta.">
+  <link rel="canonical" href="https://dtsystem.com.ar/3d/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Visor 3D · DT System">
+  <meta property="og:description" content="Modelos 3D que se giran en el navegador: los personajes de la oficina, el saco de Saurium y el edificio La Torre. David Taranto, Salta.">
+  <meta property="og:url" content="https://dtsystem.com.ar/3d/">
+  <meta property="og:site_name" content="DT System">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:image" content="https://dtsystem.com.ar/assets/og.png?v=20261210d">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/brand/favicon-64.png?v=2" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="/assets/brand/logo-dt.png?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;700&family=Geist+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&text=ABCDEFGHIJKLMNOPQRSTUVWXYZ%C3%81%C3%89%C3%8D%C3%93%C3%9A%C3%91%20&display=swap">
+  <link rel="stylesheet" href="/styles.css?v=20261210d">
+  <link rel="stylesheet" href="/celular.css?v=20261210d" media="(max-width: 720px)">
+  <script>
+    (function () {
+      var t = null; try { t = localStorage.getItem("dt-theme"); } catch (e) {}
+      document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/3d/visor.css?v=20261210a">
+  <link rel="modulepreload" href="/assets/vendor/three-0.160.0.module.min.js">
+  <script type="importmap">{"imports": {"three": "/assets/vendor/three-0.160.0.module.min.js"}}</script>
+  <script type="module" src="/assets/3d/visor.js?v=20261210a"></script>
+</head>
+<body class="svc-page">
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <div class="fx" aria-hidden="true"><div class="fx-grid"></div></div>
+  <div class="top">
+    <header class="hdr">
+      <div class="hdr-pill">
+        <a class="logo" href="/">dt<b>/</b>system</a>
+        <nav class="nav" aria-label="Principal">
+          <a href="/"><span class="nl"><span>Inicio</span><span aria-hidden="true">Inicio</span></span></a>
+          <a href="/#servicios"><span class="nl"><span>Servicios</span><span aria-hidden="true">Servicios</span></span></a>
+          <a href="/#proyectos"><span class="nl"><span>Proyectos</span><span aria-hidden="true">Proyectos</span></span></a>
+          <a href="/#sobre-mi"><span class="nl"><span>Sobre mí</span><span aria-hidden="true">Sobre mí</span></span></a>
+          <a href="/#contacto"><span class="nl"><span>Contacto</span><span aria-hidden="true">Contacto</span></span></a>
+        </nav>
+      <div class="hdr-right">
+        <button class="tgl" id="themeToggle" aria-label="Cambiar tema claro/oscuro">
+          <svg class="sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/></svg>
+          <svg class="moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        </button>
+        <a class="hdr-cta" href="https://wa.me/5493875454070" target="_blank" rel="noopener"><span>Consultar</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </a>
+        <details class="menu">
+          <summary aria-label="Abrir menú">
+            <svg class="ico-abrir" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="ico-cerrar" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </summary>
+          <div class="menu-pop">
+            <a href="/" style="--i:0">Inicio</a>
+            <a href="/#servicios" style="--i:1">Servicios</a>
+            <a href="/#proyectos" style="--i:2">Proyectos</a>
+            <a href="/#sobre-mi" style="--i:3">Sobre mí</a>
+            <a href="/#contacto" style="--i:4">Contacto</a>
+          </div>
+        </details>
+      </div>
+      </div>
+    </header>
+  </div>
+
+  <main id="main">
+    <section class="svc-sec v3-sec">
+      <div class="wrap">
+        <nav class="svc-bread" aria-label="Ruta"><a href="/">Inicio</a> <span aria-hidden="true">/</span> <span aria-current="page">Visor 3D</span></nav>
+        <h1 class="svc-h1" data-en="Turn the models around.">Girá los modelos.</h1>
+        <p class="svc-lead" data-en="Three 3D pieces you can explore right here: the office characters, the Saurium bag and the La Torre building.">Tres trabajos en 3D para explorar acá mismo: los personajes de la oficina, el saco de Saurium y el edificio La Torre.</p>
+
+        <div class="v3" data-visor>
+          <div class="v3-chips" role="group" aria-label="Modelo" data-en-label="Model">
+            <button type="button" class="v3-chip" data-ver="personajes" data-poster="/assets/3d/posters/director.webp" aria-pressed="true" data-en="Characters">Personajes</button>
+            <button type="button" class="v3-chip" data-ver="saco" data-poster="/assets/3d/posters/saco.webp" aria-pressed="false" data-en="Saurium bag">Saco Saurium</button>
+            <button type="button" class="v3-chip" data-ver="torre" data-poster="/assets/3d/posters/torre.webp" aria-pressed="false">La Torre</button>
+          </div>
+          <div class="v3-elenco" role="group" aria-label="Personaje" data-en-label="Character">
+            <button type="button" class="v3-cara" data-personaje="director" data-poster="/assets/3d/posters/director.webp" data-en="Director" aria-pressed="true">Director</button>
+            <button type="button" class="v3-cara" data-personaje="buscador" data-poster="/assets/3d/posters/buscador.webp" data-en="Scout" aria-pressed="false">Buscador</button>
+            <button type="button" class="v3-cara" data-personaje="contador" data-poster="/assets/3d/posters/contador.webp" data-en="Accountant" aria-pressed="false">Contador</button>
+            <button type="button" class="v3-cara" data-personaje="demos" data-poster="/assets/3d/posters/demos.webp" data-en="Demos" aria-pressed="false">Demos</button>
+            <button type="button" class="v3-cara" data-personaje="presupuestos" data-poster="/assets/3d/posters/presupuestos.webp" data-en="Quotes" aria-pressed="false">Presupuestos</button>
+            <button type="button" class="v3-cara" data-personaje="seguimiento" data-poster="/assets/3d/posters/seguimiento.webp" data-en="Follow-up" aria-pressed="false">Seguimiento</button>
+            <button type="button" class="v3-cara" data-personaje="sistemas" data-poster="/assets/3d/posters/sistemas.webp" data-en="Systems" aria-pressed="false">Sistemas</button>
+            <button type="button" class="v3-cara" data-personaje="qa" data-poster="/assets/3d/posters/qa.webp" data-en="QA" aria-pressed="false">QA</button>
+            <button type="button" class="v3-cara" data-personaje="juez-diseno" data-poster="/assets/3d/posters/juez-diseno.webp" data-en="Design judge" aria-pressed="false">Juez de diseño</button>
+            <button type="button" class="v3-cara" data-personaje="juez-marketing" data-poster="/assets/3d/posters/juez-marketing.webp" data-en="Marketing judge" aria-pressed="false">Juez de marketing</button>
+            <button type="button" class="v3-cara" data-personaje="juez-tecnico" data-poster="/assets/3d/posters/juez-tecnico.webp" data-en="Tech judge" aria-pressed="false">Juez técnico</button>
+            <button type="button" class="v3-cara" data-personaje="juez-ventas" data-poster="/assets/3d/posters/juez-ventas.webp" data-en="Sales judge" aria-pressed="false">Juez de ventas</button>
+          </div>
+          <div class="v3-escena">
+            <img class="v3-poster" src="/assets/3d/posters/director.webp" alt="" width="800" height="1000" decoding="async">
+            <p class="v3-estado" role="status" data-en="Loading model">Cargando el modelo</p>
+          </div>
+          <p class="v3-ayuda" data-en="Drag to rotate. Pinch or use the wheel to zoom.">Arrastrá para girar. Pellizcá o usá la rueda para acercar.</p>
+          <noscript><p class="v3-ayuda">El visor necesita JavaScript.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="svc-sec">
+      <div class="wrap">
+        <h2 class="h2" data-en="Where they come from.">De dónde salen.</h2>
+        <div class="demo-grid cs-grid">
+          <div class="demo">
+            <div class="demo-shot"><video class="lazy-vid" muted loop playsinline preload="none" poster="/assets/casos/proto-oficina.jpg?v=a3332851" data-src="/assets/casos/proto-oficina.mp4" width="960" height="600" aria-label="Recorrido por una oficina 3D modelada en Blender, con personajes animados"></video></div>
+            <div class="demo-info">
+              <div><h3>Oficina en 3D</h3><small>Diorama modelado en Blender, con personajes</small></div>
+              <span class="live es-wip es-proto"><i class="obra" aria-hidden="true"></i><span>Prototipo</span></span>
+            </div>
+          </div>
+          <a class="demo v3-link" href="https://sauriumchukum.com/#material" target="_blank" rel="noopener">
+            <div class="demo-info"><div><h3>Saco 3D de Saurium</h3><small>Producto en 3D, en el sitio de la marca · Yucatán</small></div><span class="live"><i aria-hidden="true"></i> <span>En línea</span></span></div>
+          </a>
+          <a class="demo v3-link" href="/proyectos-3d/">
+            <div class="demo-info"><div><h3>La Torre en 3D</h3><small>Maqueta con el estado de cada unidad · Salta</small></div><span class="live"><i aria-hidden="true"></i> <span>En línea</span></span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="svc-sec svc-fin">
+      <div class="wrap">
+        <h2 class="h2">Contame qué necesitás.</h2>
+        <p class="sub">Te respondo por WhatsApp y, si tiene sentido, armamos una llamada.</p>
+        <div class="svc-ctas">
+          <a class="btn btn-pri" href="https://wa.me/5493875454070" target="_blank" rel="noopener">Hablar por WhatsApp →</a>
+          <a class="btn btn-sec" href="/proyectos-3d/">Ver Proyectos en 3D</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-cols pie-teclado">
+        <div class="f-brand">
+          <a class="logo pie-logo" href="/">dt<b>/</b>system</a>
+          <p>Webs, tiendas y sistemas a medida, hechos desde Salta.</p>
+          <p class="pie-juego">Las teclas de abajo se mueven. Probá.</p>
+        </div>
+        <nav class="teclado" aria-label="Pie">
+          <div class="fila">
+            <h3 class="fila-n">Servicios</h3>
+            <div class="fila-teclas">
+              <a class="tecla" href="/diseno-web/">Diseño web</a>
+              <a class="tecla t-gris" href="/tiendas-online/">Tiendas online</a>
+              <a class="tecla" href="/sistemas-de-gestion/">Sistemas de gestión</a>
+              <a class="tecla t-gris" href="/apps-y-juegos/">Apps y juegos</a>
+              <a class="tecla" href="/automatizaciones/">Automatizaciones</a>
+              <a class="tecla t-gris" href="/proyectos-3d/">Proyectos en 3D</a>
+              <a class="tecla t-celeste" href="/3d/" aria-current="page">Visor 3D</a>
+            </div>
+          </div>
+          <div class="fila">
+            <h3 class="fila-n">Contacto</h3>
+            <div class="fila-teclas">
+              <a class="tecla t-celeste" href="https://wa.me/5493875454070" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a8.4 8.4 0 0 0-7.3 12.6L3.6 20.4l4.4-1.1A8.4 8.4 0 1 0 12 3.5z"/><path fill="currentColor" stroke="none" transform="translate(8.05 7.95) scale(.33)" d="M20 15.4c-1.2 0-2.4-.2-3.5-.6a1 1 0 0 0-1 .3l-1.6 2c-2.8-1.4-5.5-3.9-6.9-6.9l2-1.7c.3-.3.3-.7.2-1-.4-1.1-.6-2.3-.6-3.5 0-.5-.4-1-1-1H4.2C3.6 3 3 3.2 3 4c0 9.3 7.7 17 17 17 .7 0 1-.6 1-1.2v-3.4c0-.6-.5-1-1-1z"/></svg><span>WhatsApp</span></a>
+              <a class="tecla" href="mailto:contacto@dtsystem.com.ar"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4.6 7.6 12 13l7.4-5.4"/></svg><span>Correo</span></a>
+              <a class="tecla" href="https://www.instagram.com/david.taranto/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.9"/><circle cx="17.1" cy="6.9" r=".95" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>
+              <a class="tecla" href="https://www.linkedin.com/in/david-taranto/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M8.4 10.6v5.9M11.9 16.5v-5.9M11.9 13.3c0-1.6 1.1-2.7 2.45-2.7s2.2 1 2.2 2.55v3.35"/><circle cx="8.4" cy="7.75" r=".95" fill="currentColor" stroke="none"/></svg><span>LinkedIn</span></a>
+              <a class="tecla t-grafito" href="/cv/"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h7l4 4v13h-11z"/><path d="M13.5 3.5v4h4M9 12.5h6M9 16h6"/></svg><span>CV</span></a>
+            </div>
+          </div>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 David Taranto</span>
+        <span class="made">Hecho en Salta, Argentina</span>
+      </div>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("themeToggle").addEventListener("click", function () {
+      var t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = t;
+      try { localStorage.setItem("dt-theme", t); } catch (e) {}
+    });
+  </script>
+  <script src="/servicios.js?v=20261210d" defer></script>
+  <script src="/previas.js?v=20261210d" defer></script>
+  <script src="/teclas.js?v=20261210d" defer></script>
+  <script src="/medicion.js?v=20261210d" defer></script>
+</body>
+</html>

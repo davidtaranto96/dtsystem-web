@@ -1025,6 +1025,7 @@
     f_juego: "The keys below move. Give it a try.",
     f_mail: "Email",
     f_apps: "Apps & games",
+    f_3d: "3D viewer",
     lk_app: "About this service",
     nl_ph: "you@email.com",
     f_cont: "Contact",
