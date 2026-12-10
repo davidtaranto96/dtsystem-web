@@ -59,12 +59,12 @@
 .v3-palanca[hidden], .v3-ayuda-andar[hidden] { display: none; }
 .v3-palanca {
   position: absolute; left: 16px; bottom: 16px; width: 112px; height: 112px; border-radius: 50%;
-  display: grid; place-items: center; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none;
+  z-index: 1; display: grid; place-items: center; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none;
   background: color-mix(in oklch, var(--bg) 70%, transparent); border: 1px solid var(--card-border);
 }
 .v3-perilla { width: 48px; height: 48px; border-radius: 50%; background: var(--text); opacity: 0.85; pointer-events: none; }
 .v3-ayuda-andar {
   position: absolute; left: 50%; top: 12px; transform: translateX(-50%); margin: 0; width: max-content; max-width: calc(100% - 24px);
-  padding: 8px 14px; border-radius: 16px; background: var(--bg); color: var(--text); font-size: 0.8125rem; text-align: center; pointer-events: none;
+  z-index: 1; padding: 8px 14px; border-radius: 16px; background: var(--bg); color: var(--text); font-size: 0.8125rem; text-align: center; pointer-events: none;
 }
 .v3-andando .v3-fila { flex-wrap: nowrap; }

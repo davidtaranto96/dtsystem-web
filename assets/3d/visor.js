@@ -369,6 +369,6 @@ let lang = "es"; try { lang = localStorage.getItem("dt-lang") || "es"; } catch (
 if (lang === "en") document.querySelectorAll("[data-en]").forEach((el) => { el.textContent = el.dataset.en; });
 if (lang === "en") document.querySelectorAll("[data-en-label]").forEach((el) => el.setAttribute("aria-label", el.dataset.enLabel));
 
-window.__visor3d = { camara, controles, renderer };
+window.__visor3d = { camara, controles, renderer, prueba: () => ({ andando, piso, empuje, libre: [libre(andando.x, andando.z, 0, -0.1), libre(andando.x, andando.z, 0, 0.1), libre(andando.x, andando.z, 0.1, 0), libre(andando.x, andando.z, -0.1, 0)], golpes: (() => { _o.set(andando.x, LOSA(piso) + 0.45, andando.z); rayoMuro.set(_o, new THREE.Vector3(0, 0, andando.unidad === "A" ? -1 : 1)); rayoMuro.far = 50; return rayoMuro.intersectObject(actual, true).slice(0, 4).map((h) => [h.object.name, +h.distance.toFixed(2)]); })() }) };
 medir();
 mostrar(personajeActual);
