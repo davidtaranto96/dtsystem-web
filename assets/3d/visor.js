@@ -1,4 +1,6 @@
-/* Visor 3D de /3d/: un solo modelo por vez, three.js servido desde el sitio.
+/* Visor 3D de /3d/ y /proyectos-3d/: tres pruebas, un modelo por vez, three.js servido desde el sitio.
+   Personajes: un toque los hace saltar y la luz cambia. La Torre: corte por piso con los muros
+   y plantas que trae el GLB, y un recorrido en primera persona. Saco: color y terminación.
    Los personajes y La Torre son GLB con Draco (achicados en Blender); el saco de
    Saurium se arma en código, igual que en sauriumchukum.com, con sus dos texturas. */
 import * as THREE from "three";
@@ -12,6 +14,7 @@ const raiz = document.querySelector("[data-visor]");
 const escenario = raiz.querySelector(".v3-escena");
 const poster = raiz.querySelector(".v3-poster");
 const estado = raiz.querySelector(".v3-estado");
+const marcador = raiz.querySelector(".v3-marcador");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
@@ -23,7 +26,7 @@ renderer.domElement.className = "v3-canvas";
 escenario.appendChild(renderer.domElement);
 
 const escena = new THREE.Scene();
-escena.add(new THREE.HemisphereLight(0xfff6ee, 0x8a8f99, 1.6));
+const cielo = new THREE.HemisphereLight(0xfff6ee, 0x8a8f99, 1.6); escena.add(cielo);
 const sol = new THREE.DirectionalLight(0xffffff, 2.2); sol.position.set(3, 5, 4); escena.add(sol);
 const relleno = new THREE.DirectionalLight(0xcfe0ee, 0.7); relleno.position.set(-4, 2, -3); escena.add(relleno);
 
@@ -79,7 +82,8 @@ async function armarSaco() {
   const p = cuerpo.attributes.position;
   for (let i = 0; i < p.count; i++) { const z = p.getZ(i); p.setZ(i, z + (z >= 0 ? 1 : -1) * 0.085 * bulto(p.getX(i), p.getY(i))); }
   cuerpo.computeVertexNormals();
-  saco.add(new THREE.Mesh(cuerpo, new THREE.MeshStandardMaterial({ map: lado, roughness: 0.9 })));
+  const matCuerpo = new THREE.MeshStandardMaterial({ map: lado, roughness: 0.9 });
+  saco.add(new THREE.Mesh(cuerpo, matCuerpo));
   const cara = () => {
     const g = new THREE.PlaneGeometry(1.40, 1.98, 32, 40); const q = g.attributes.position;
     for (let i = 0; i < q.count; i++) q.setZ(i, 0.237 + 0.088 * bulto(q.getX(i), q.getY(i)));
@@ -90,6 +94,7 @@ async function armarSaco() {
   const atras = new THREE.Mesh(cara(), matCara); atras.rotation.y = Math.PI; saco.add(atras);
   const matCostura = new THREE.MeshStandardMaterial({ map: lado, roughness: 0.96 });
   for (const y of [1.02, -1.02]) { const c = new THREE.Mesh(new RoundedBoxGeometry(1.44, 0.08, 0.12, 3, 0.035), matCostura); c.position.y = y; saco.add(c); }
+  saco.userData.mats = [matCuerpo, matCara, matCostura];
   return saco;
 }
 
@@ -99,7 +104,7 @@ const MODELOS = {
 };
 
 function personaje(id) {
-  return { armar: async () => { const m = await cargarGLB(id + ".glb"); m.rotation.y = -Math.PI / 2; return m; }, op: { dir: [0, 0.12, 1], cerca: 0.3 } };
+  return { armar: async () => { const m = await cargarGLB(id + ".glb"); m.rotation.y = -Math.PI / 2; const g = new THREE.Group(); g.add(m); return g; }, op: { dir: [0, 0.12, 1], cerca: 0.3 } };
 }
 
 async function mostrar(id, posterUrl) {
@@ -138,7 +143,8 @@ function cuadro() {
   controles.update();
   renderer.render(escena, camara);
   quietos = camara.position.distanceToSquared(antes) < 1e-10 ? quietos + 1 : 0;
-  if (controles.autoRotate || quietos < 3) pedir();
+  if (salto) animarSalto();
+  if (controles.autoRotate || salto || quietos < 3) pedir();
 }
 
 function medir() {
@@ -151,26 +157,164 @@ new ResizeObserver(medir).observe(escenario);
 new IntersectionObserver((es) => { visible = es[0].isIntersecting; if (visible) pedir(); }).observe(escenario);
 document.addEventListener("visibilitychange", pedir);
 
+/* Personajes: un toque (no un arrastre) los hace saltar y girar */
+let salto = null, saltos = 0, modo = "personajes";
+const rayo = new THREE.Raycaster(), puntero = new THREE.Vector2();
+let toque = null;
+renderer.domElement.addEventListener("pointerdown", (e) => { toque = { x: e.clientX, y: e.clientY }; });
+renderer.domElement.addEventListener("pointerup", (e) => {
+  if (!toque || Math.hypot(e.clientX - toque.x, e.clientY - toque.y) > 8) return;
+  toque = null;
+  if (modo !== "personajes" || !actual || salto) return;
+  const r = renderer.domElement.getBoundingClientRect();
+  puntero.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  rayo.setFromCamera(puntero, camara);
+  if (!rayo.intersectObject(actual, true).length) return;
+  saltar();
+});
+function saltar() {
+  saltos++;
+  marcador.hidden = false;
+  marcador.textContent = (lang === "en" ? "Jumps: " : "Saltos: ") + saltos;
+  raiz.dataset.saltos = saltos;
+  if (reduce) return;
+  const alto = new THREE.Box3().setFromObject(actual).getSize(new THREE.Vector3()).y;
+  salto = { t0: performance.now(), alto: alto * 0.22, obj: actual };
+  pedir();
+}
+function animarSalto() {
+  const t = Math.min(1, (performance.now() - salto.t0) / 650), o = salto.obj;
+  o.position.y = Math.sin(t * Math.PI) * salto.alto;
+  o.rotation.y = t * Math.PI * 2;
+  const aplaste = t < 0.12 ? 1 - Math.sin(t / 0.12 * Math.PI) * 0.08 : 1;
+  o.scale.set(2 - aplaste, aplaste, 2 - aplaste);
+  if (t >= 1) { o.position.y = 0; o.rotation.y = 0; o.scale.set(1, 1, 1); salto = null; }
+}
+const LUCES = {
+  dia: { cielo: [0xfff6ee, 0x8a8f99, 1.6], sol: [0xffffff, 2.2], expo: 1.15 },
+  tarde: { cielo: [0xffc9a0, 0x6a4f63, 1.1], sol: [0xff9a5a, 2.6], expo: 1.05 },
+  noche: { cielo: [0x7f93c9, 0x1b2133, 0.55], sol: [0xa9c4ff, 0.9], expo: 1.25 },
+};
+function luz(id) {
+  const l = LUCES[id];
+  cielo.color.set(l.cielo[0]); cielo.groundColor.set(l.cielo[1]); cielo.intensity = l.cielo[2];
+  sol.color.set(l.sol[0]); sol.intensity = l.sol[1]; renderer.toneMappingExposure = l.expo; pedir();
+}
+
+/* La Torre: el corte por piso usa los muros interiores y las plantas que ya trae el GLB */
+const LOSA = (n) => (n === 0 ? 0.1 : 3.2 + 2.8 * (n - 1));
+const UNIDADES = { A: { z0: 3.4, z1: 10.2, mira: -1 }, B: { z0: -10.2, z1: -3.6, mira: 1 } };
+const corte = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0);
+let piso = -1, andando = null;
+function cortar(n) {
+  piso = n;
+  if (n < 0) { renderer.clippingPlanes = []; encuadrar(actual, MODELOS.torre.op); pedir(); return; }
+  corte.constant = LOSA(n) + 1.4;
+  renderer.clippingPlanes = [corte];
+  controles.autoRotate = false;
+  const mira = new THREE.Vector3(0, LOSA(n), 0);
+  controles.target.copy(mira);
+  camara.position.copy(mira).add(new THREE.Vector3(14, 26, 20));
+  controles.update(); pedir();
+}
+function entrar(unidad) {
+  if (piso < 1) marcarPiso(1), cortar(1);
+  const u = UNIDADES[unidad];
+  andando = { unidad, x: 0, z: (u.z0 + u.z1) / 2, giro: u.mira > 0 ? 0 : Math.PI, cabeceo: 0 };
+  corte.constant = LOSA(piso) + 2.5; renderer.clippingPlanes = [corte];
+  controles.enabled = false; controles.autoRotate = false;
+  camara.fov = 70; camara.near = 0.05; camara.far = 400; camara.updateProjectionMatrix();
+  botonesAndar(true); ubicar();
+}
+function salir() {
+  andando = null; controles.enabled = true; botonesAndar(false);
+  camara.fov = MODELOS.torre.op.fov; camara.updateProjectionMatrix(); cortar(piso);
+}
+function ubicar() {
+  const a = andando, ojo = LOSA(piso) + 1.6;
+  camara.position.set(a.x, ojo, a.z);
+  camara.lookAt(a.x - Math.sin(a.giro) * Math.cos(a.cabeceo), ojo + Math.sin(a.cabeceo), a.z - Math.cos(a.giro) * Math.cos(a.cabeceo));
+  raiz.dataset.andando = `${piso}${a.unidad}`;
+  pedir();
+}
+function paso(d) {
+  const a = andando, u = UNIDADES[a.unidad];
+  a.x = THREE.MathUtils.clamp(a.x - Math.sin(a.giro) * d, -3.2, 3.2);
+  a.z = THREE.MathUtils.clamp(a.z - Math.cos(a.giro) * d, u.z0, u.z1);
+  ubicar();
+}
+let mirar = null;
+renderer.domElement.addEventListener("pointerdown", (e) => { if (andando) { mirar = { x: e.clientX, y: e.clientY }; renderer.domElement.setPointerCapture(e.pointerId); } });
+renderer.domElement.addEventListener("pointermove", (e) => {
+  if (!andando || !mirar) return;
+  andando.giro += (e.clientX - mirar.x) * 0.006;
+  andando.cabeceo = THREE.MathUtils.clamp(andando.cabeceo + (e.clientY - mirar.y) * 0.004, -0.9, 0.9);
+  mirar = { x: e.clientX, y: e.clientY }; ubicar();
+});
+addEventListener("pointerup", () => { mirar = null; });
+addEventListener("keydown", (e) => {
+  if (!andando) return;
+  const k = { ArrowUp: () => paso(0.6), ArrowDown: () => paso(-0.6), ArrowLeft: () => { andando.giro += 0.2; ubicar(); }, ArrowRight: () => { andando.giro -= 0.2; ubicar(); } }[e.key];
+  if (k) { e.preventDefault(); k(); }
+});
+const andar = raiz.querySelectorAll("[data-andar]");
+function botonesAndar(si) { andar.forEach((b) => { b.hidden = (b.dataset.andar === "entrar") === si; }); raiz.classList.toggle("v3-andando", si); if (!si) delete raiz.dataset.andando; }
+andar.forEach((b) => b.addEventListener("click", () => {
+  const a = b.dataset.andar;
+  if (a === "entrar") entrar("A");
+  else if (a === "salir") salir();
+  else if (a === "unidad") entrar(andando.unidad === "A" ? "B" : "A");
+  else paso(a === "adelante" ? 0.8 : -0.8);
+}));
+
+/* Saco: color y terminación sobre las mismas texturas */
+const COLORES = { original: 0xffffff, arena: 0xe8d2b0, oliva: 0xa7b08a, carbon: 0x6b6b70 };
+function vestir(color, acabado) {
+  const s = cache.get("saco"); if (!s) return;
+  s.userData.mats.forEach((m) => { if (color) m.color.set(COLORES[color]); if (acabado) m.roughness = acabado === "encerado" ? 0.42 : 0.9; m.needsUpdate = true; });
+  pedir();
+}
+
 /* Selectores */
 const chips = raiz.querySelectorAll("[data-ver]");
-const elenco = raiz.querySelector(".v3-elenco");
+const paneles = raiz.querySelectorAll("[data-panel]");
+const porModo = raiz.querySelectorAll("[data-modo]");
+const elenco = raiz.querySelector('[data-panel="personajes"] .v3-elenco');
 let personajeActual = elenco.querySelector("[aria-pressed=true]")?.dataset.personaje || "director";
 function marcar(lista, el) { lista.forEach((c) => c.setAttribute("aria-pressed", c === el ? "true" : "false")); }
+const pisoBtns = raiz.querySelectorAll("[data-piso]");
+function marcarPiso(n) { marcar(pisoBtns, raiz.querySelector(`[data-piso="${n}"]`)); }
 chips.forEach((c) => c.addEventListener("click", () => {
   marcar(chips, c);
   const ver = c.dataset.ver;
-  elenco.hidden = ver !== "personajes";
+  if (andando) salir();
+  renderer.clippingPlanes = []; piso = -1; marcarPiso(-1);
+  modo = ver; raiz.dataset.modo = ver;
+  luz("dia"); marcar(raiz.querySelectorAll("[data-luz]"), raiz.querySelector('[data-luz="dia"]'));
+  paneles.forEach((p) => { p.hidden = p.dataset.panel !== ver; });
+  porModo.forEach((p) => { p.hidden = p.dataset.modo !== ver; });
+  marcador.hidden = ver !== "personajes" || !saltos;
   const cara = elenco.querySelector(`[data-personaje="${personajeActual}"]`);
   mostrar(ver === "personajes" ? personajeActual : ver, ver === "personajes" ? cara.dataset.poster : c.dataset.poster);
 }));
 const caras = elenco.querySelectorAll("[data-personaje]");
 caras.forEach((c) => c.addEventListener("click", () => { marcar(caras, c); personajeActual = c.dataset.personaje; mostrar(personajeActual, c.dataset.poster); }));
+const luces = raiz.querySelectorAll("[data-luz]");
+luces.forEach((b) => b.addEventListener("click", () => { marcar(luces, b); luz(b.dataset.luz); }));
+pisoBtns.forEach((b) => b.addEventListener("click", () => {
+  if (raiz.dataset.cargado !== "torre") return;
+  marcar(pisoBtns, b); const n = +b.dataset.piso;
+  if (andando) { if (n < 1) { salir(); cortar(n); } else { piso = n; entrar(andando.unidad); } } else cortar(n);
+}));
+const colores = raiz.querySelectorAll("[data-color]"), acabados = raiz.querySelectorAll("[data-acabado]");
+colores.forEach((b) => b.addEventListener("click", () => { marcar(colores, b); vestir(b.dataset.color); raiz.dataset.color = b.dataset.color; }));
+acabados.forEach((b) => b.addEventListener("click", () => { marcar(acabados, b); vestir(null, b.dataset.acabado); raiz.dataset.acabado = b.dataset.acabado; }));
 
 /* Inglés: el mismo dt-lang que usa la portada */
 let lang = "es"; try { lang = localStorage.getItem("dt-lang") || "es"; } catch (e) {}
 if (lang === "en") document.querySelectorAll("[data-en]").forEach((el) => { el.textContent = el.dataset.en; });
 if (lang === "en") document.querySelectorAll("[data-en-label]").forEach((el) => el.setAttribute("aria-label", el.dataset.enLabel));
 
-window.__visor3d = { camara, controles };
+window.__visor3d = { camara, controles, renderer };
 medir();
 mostrar(personajeActual);
