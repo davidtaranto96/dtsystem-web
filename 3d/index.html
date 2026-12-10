@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <title>Visor 3D: personajes, producto y edificio | DT System</title>
-  <meta name="description" content="Pruebas en 3D en el navegador: personajes que saltan, el edificio La Torre por dentro, piso por piso, y un producto al que se le cambia el color. David Taranto, Salta.">
+  <meta name="description" content="Pruebas en 3D en el navegador: el edificio La Torre por dentro, piso por piso, un producto y los personajes de la oficina. David Taranto, Salta.">
   <link rel="canonical" href="https://dtsystem.com.ar/3d/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Visor 3D · DT System">
-  <meta property="og:description" content="Pruebas en 3D en el navegador: personajes que saltan, el edificio La Torre por dentro, piso por piso, y un producto al que se le cambia el color. David Taranto, Salta.">
+  <meta property="og:description" content="Pruebas en 3D en el navegador: el edificio La Torre por dentro, piso por piso, un producto y los personajes de la oficina. David Taranto, Salta.">
   <meta property="og:url" content="https://dtsystem.com.ar/3d/">
   <meta property="og:site_name" content="DT System">
   <meta property="og:locale" content="es_AR">
@@ -31,10 +31,10 @@
       document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
     })();
   </script>
-  <link rel="stylesheet" href="/assets/3d/visor.css?v=20261210e">
+  <link rel="stylesheet" href="/assets/3d/visor.css?v=20261210f">
   <link rel="modulepreload" href="/assets/vendor/three-0.160.0.module.min.js">
   <script type="importmap">{"imports": {"three": "/assets/vendor/three-0.160.0.module.min.js"}}</script>
-  <script type="module" src="/assets/3d/visor.js?v=20261210e"></script>
+  <script type="module" src="/assets/3d/visor.js?v=20261210f"></script>
 </head>
 <body class="svc-page">
   <a class="skip" href="#main">Saltar al contenido</a>
@@ -80,37 +80,15 @@
     <section class="svc-sec v3-sec">
       <div class="wrap">
         <nav class="svc-bread" aria-label="Ruta"><a href="/">Inicio</a> <span aria-hidden="true">/</span> <span aria-current="page">Visor 3D</span></nav>
-        <h1 class="svc-h1" data-en="Try the models.">Probá los modelos.</h1>
-        <p class="svc-lead" data-en="Three 3D tests to play with right here: make the office characters jump, walk into La Torre floor by floor and recolor the Saurium bag.">Tres pruebas en 3D para tocar acá mismo: hacé saltar a los personajes de la oficina, entrá a La Torre piso por piso y cambiale el color al saco de Saurium.</p>
+        <h1 class="svc-h1" data-en="Show it in 3D.">Mostralo en 3D.</h1>
+        <p class="svc-lead" data-en="Walk into La Torre floor by floor and turn a product in 3D.">Entrá a La Torre piso por piso y girá un producto en 3D.</p>
 
-        <div class="v3" data-visor>
-          <div class="v3-chips" role="group" aria-label="Prueba" data-en-label="Test">
-            <button type="button" class="v3-chip" data-ver="personajes" data-poster="/assets/3d/posters/director.webp" aria-pressed="true" data-en="Characters">Personajes</button>
-            <button type="button" class="v3-chip" data-ver="torre" data-poster="/assets/3d/posters/torre.webp" aria-pressed="false" data-en="La Torre inside">La Torre por dentro</button>
+        <div class="v3" data-visor data-inicio="torre">
+          <div class="v3-chips" role="group" aria-label="Modo" data-en-label="Mode">
+            <button type="button" class="v3-chip" data-ver="torre" data-poster="/assets/3d/posters/torre.webp" aria-pressed="true" data-en="Building in 3D">Edificio en 3D</button>
             <button type="button" class="v3-chip" data-ver="saco" data-poster="/assets/3d/posters/saco.webp" aria-pressed="false" data-en="Your product in 3D">Tu producto en 3D</button>
           </div>
-          <div class="v3-panel" data-panel="personajes">
-            <div class="v3-elenco" role="group" aria-label="Personaje" data-en-label="Character">
-            <button type="button" class="v3-cara" data-personaje="director" data-poster="/assets/3d/posters/director.webp" data-en="Director" aria-pressed="true">Director</button>
-            <button type="button" class="v3-cara" data-personaje="buscador" data-poster="/assets/3d/posters/buscador.webp" data-en="Scout" aria-pressed="false">Buscador</button>
-            <button type="button" class="v3-cara" data-personaje="contador" data-poster="/assets/3d/posters/contador.webp" data-en="Accountant" aria-pressed="false">Contador</button>
-            <button type="button" class="v3-cara" data-personaje="demos" data-poster="/assets/3d/posters/demos.webp" data-en="Demos" aria-pressed="false">Demos</button>
-            <button type="button" class="v3-cara" data-personaje="presupuestos" data-poster="/assets/3d/posters/presupuestos.webp" data-en="Quotes" aria-pressed="false">Presupuestos</button>
-            <button type="button" class="v3-cara" data-personaje="seguimiento" data-poster="/assets/3d/posters/seguimiento.webp" data-en="Follow-up" aria-pressed="false">Seguimiento</button>
-            <button type="button" class="v3-cara" data-personaje="sistemas" data-poster="/assets/3d/posters/sistemas.webp" data-en="Systems" aria-pressed="false">Sistemas</button>
-            <button type="button" class="v3-cara" data-personaje="qa" data-poster="/assets/3d/posters/qa.webp" data-en="QA" aria-pressed="false">QA</button>
-            <button type="button" class="v3-cara" data-personaje="juez-diseno" data-poster="/assets/3d/posters/juez-diseno.webp" data-en="Design judge" aria-pressed="false">Juez de diseño</button>
-            <button type="button" class="v3-cara" data-personaje="juez-marketing" data-poster="/assets/3d/posters/juez-marketing.webp" data-en="Marketing judge" aria-pressed="false">Juez de marketing</button>
-            <button type="button" class="v3-cara" data-personaje="juez-tecnico" data-poster="/assets/3d/posters/juez-tecnico.webp" data-en="Tech judge" aria-pressed="false">Juez técnico</button>
-            <button type="button" class="v3-cara" data-personaje="juez-ventas" data-poster="/assets/3d/posters/juez-ventas.webp" data-en="Sales judge" aria-pressed="false">Juez de ventas</button>
-            </div>
-            <div class="v3-fila" role="group" aria-label="Luz" data-en-label="Light">
-              <button type="button" class="v3-cara" data-luz="dia" aria-pressed="true" data-en="Day">Día</button>
-              <button type="button" class="v3-cara" data-luz="tarde" aria-pressed="false" data-en="Sunset">Tarde</button>
-              <button type="button" class="v3-cara" data-luz="noche" aria-pressed="false" data-en="Night">Noche</button>
-            </div>
-          </div>
-          <div class="v3-panel" data-panel="torre" hidden>
+          <div class="v3-panel" data-panel="torre">
             <div class="v3-elenco" role="group" aria-label="Piso" data-en-label="Floor">
             <button type="button" class="v3-cara" data-piso="-1" aria-pressed="true" data-en="Building">Edificio</button>
             <button type="button" class="v3-cara" data-piso="0" aria-pressed="false" data-en="Ground">PB</button>
@@ -127,32 +105,47 @@
               <button type="button" class="v3-cara" data-andar="salir" hidden data-en="Exit walk">Salir del recorrido</button>
             </div>
           </div>
-          <div class="v3-panel" data-panel="saco" hidden>
-            <div class="v3-fila" role="group" aria-label="Color" data-en-label="Color">
-              <button type="button" class="v3-cara" data-color="original" aria-pressed="true" data-en="Original">Original</button>
-              <button type="button" class="v3-cara" data-color="arena" aria-pressed="false" data-en="Sand">Arena</button>
-              <button type="button" class="v3-cara" data-color="oliva" aria-pressed="false" data-en="Olive">Oliva</button>
-              <button type="button" class="v3-cara" data-color="carbon" aria-pressed="false" data-en="Charcoal">Carbón</button>
-            </div>
-            <div class="v3-fila" role="group" aria-label="Terminación" data-en-label="Finish">
-              <button type="button" class="v3-cara" data-acabado="tela" aria-pressed="true" data-en="Fabric">Tela</button>
-              <button type="button" class="v3-cara" data-acabado="encerado" aria-pressed="false" data-en="Waxed canvas">Lona encerada</button>
+          <div class="v3-panel" data-panel="saco" hidden></div>
+          <div class="v3-escena">
+            <img class="v3-poster" src="/assets/3d/posters/torre.webp" alt="" width="800" height="1000" decoding="async">
+            <p class="v3-estado" role="status" data-en="Loading model">Cargando el modelo</p>
+            <div class="v3-palanca" hidden role="img" aria-label="Palanca para caminar: empujala hacia donde quieras ir" data-en-label="Walk stick: push it where you want to go"><span class="v3-perilla"></span></div>
+            <p class="v3-ayuda-andar" hidden data-en="Push the circle to walk, drag the rest to look around">Empujá el círculo para caminar, arrastrá el resto para mirar</p>
+          </div>
+          <p class="v3-ayuda" data-modo="torre" data-en="Pick a floor to see its plan, or walk inside. Built from the architects' drawings.">Elegí un piso para ver la planta o recorrelo por dentro. Sale de los planos del estudio.</p>
+          <p class="v3-ayuda" data-modo="saco" hidden data-en="Drag to turn it. The same can be done with your product.">Arrastrá para girarlo. Lo mismo se arma con tu producto.</p>
+          <div class="v3-cta" data-modo="saco" hidden>
+            <a class="btn btn-pri" href="https://wa.me/5493875454070?text=Hola%20David%2C%20quiero%20consultar%20por%20mi%20producto%20en%203D." target="_blank" rel="noopener" data-en="Ask about your product in 3D">Consultar por tu producto en 3D</a>
+          </div>
+          <figure class="v3-video" data-modo="torre">
+            <video src="/assets/3d/la-torre.mp4" poster="/assets/3d/la-torre.webp" width="720" height="900" muted loop playsinline autoplay preload="metadata" aria-label="La Torre de día a noche, abriéndose por pisos" data-en-label="La Torre from day to night, opening floor by floor"></video>
+            <figcaption data-en="La Torre, from day to night, floor by floor.">La Torre, de día a noche y piso por piso.</figcaption>
+          </figure>
+          <noscript><p class="v3-ayuda">El visor necesita JavaScript.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="svc-sec v3-sec v3-sec-pj" id="personajes">
+      <div class="wrap">
+        <h2 class="h2" data-en="3D characters.">Personajes 3D.</h2>
+        <p class="sub" data-en="The agents of my office, modeled in 3D. Each one has a job: finding clients, quoting, reviewing the design.">Los agentes de mi oficina, modelados en 3D. Cada uno tiene una tarea: buscar clientes, presupuestar, revisar el diseño.</p>
+        <div class="v3" data-visor data-inicio="personajes">
+          <div class="v3-panel" data-panel="personajes">
+            <div class="v3-elenco" role="group" aria-label="Personaje" data-en-label="Character">
+            <button type="button" class="v3-cara" data-personaje="director" data-poster="/assets/3d/posters/director.webp" data-en="Director" aria-pressed="true">Director</button>
+            <button type="button" class="v3-cara" data-personaje="contador" data-poster="/assets/3d/posters/contador.webp" data-en="Accountant" aria-pressed="false">Contador</button>
+            <button type="button" class="v3-cara" data-personaje="qa" data-poster="/assets/3d/posters/qa.webp" data-en="QA" aria-pressed="false">QA</button>
+            <button type="button" class="v3-cara" data-personaje="juez-diseno" data-poster="/assets/3d/posters/juez-diseno.webp" data-en="Design judge" aria-pressed="false">Juez de diseño</button>
             </div>
           </div>
           <div class="v3-escena">
             <img class="v3-poster" src="/assets/3d/posters/director.webp" alt="" width="800" height="1000" decoding="async">
             <p class="v3-estado" role="status" data-en="Loading model">Cargando el modelo</p>
-            <p class="v3-marcador" aria-live="polite" hidden></p>
-            <div class="v3-palanca" hidden role="img" aria-label="Palanca para caminar: empujala hacia donde quieras ir" data-en-label="Walk stick: push it where you want to go"><span class="v3-perilla"></span></div>
-            <p class="v3-ayuda-andar" hidden data-en="Push the circle to walk, drag the rest to look around">Empujá el círculo para caminar, arrastrá el resto para mirar</p>
+            <div class="v3-palanca" hidden><span class="v3-perilla"></span></div>
+            <p class="v3-ayuda-andar" hidden></p>
           </div>
-          <p class="v3-ayuda" data-modo="personajes" data-en="Tap the character to make it jump. Drag to turn it and try another light.">Tocá al personaje para hacerlo saltar. Arrastrá para girarlo y probá otra luz.</p>
-          <p class="v3-ayuda" data-modo="torre" hidden data-en="Pick a floor to cut the building and see its plan. Walls and plans come from the architects' drawings; no furniture.">Elegí un piso para cortar el edificio y ver la planta. Los muros y las plantas salen de los planos del estudio; no tiene muebles.</p>
-          <p class="v3-ayuda" data-modo="saco" hidden data-en="Turn the bag and try colors and finishes. The same works with your product.">Girá el saco y probá colores y terminaciones. Lo mismo se arma con tu producto.</p>
-          <div class="v3-cta" data-modo="saco" hidden>
-            <a class="btn btn-pri" href="https://wa.me/5493875454070?text=Hola%20David%2C%20quiero%20consultar%20por%20mi%20producto%20en%203D." target="_blank" rel="noopener" data-en="Ask about your product in 3D">Consultar por tu producto en 3D</a>
-          </div>
-          <noscript><p class="v3-ayuda">El visor necesita JavaScript.</p></noscript>
+          <p class="v3-ayuda" data-modo="personajes" data-en="Drag to turn it.">Arrastrá para girarlo.</p>
         </div>
       </div>
     </section>

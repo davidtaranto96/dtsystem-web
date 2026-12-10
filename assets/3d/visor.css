@@ -68,3 +68,11 @@
   z-index: 1; padding: 8px 14px; border-radius: 16px; background: var(--bg); color: var(--text); font-size: 0.8125rem; text-align: center; pointer-events: none;
 }
 .v3-andando .v3-fila { flex-wrap: nowrap; }
+
+/* Video del edificio, debajo del modo Edificio */
+.v3-video[hidden] { display: none; }
+.v3-video { margin: 8px 0 0; display: grid; gap: 8px; }
+.v3-video video { width: 100%; max-width: 480px; aspect-ratio: 4 / 5; height: auto; border-radius: 24px; background: var(--card); border: 1px solid var(--card-border); display: block; }
+.v3-video figcaption { color: var(--muted); font-size: 0.875rem; }
+.v3-sec-modos, .v3-sec-pj { padding-top: clamp(24px, 4vw, 48px); }
+.v3-sec-pj .v3-escena { max-width: 560px; }

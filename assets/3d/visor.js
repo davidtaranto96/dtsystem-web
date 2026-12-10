@@ -1,6 +1,6 @@
-/* Visor 3D de /3d/ y /proyectos-3d/: tres pruebas, un modelo por vez, three.js servido desde el sitio.
-   Personajes: un toque los hace saltar y la luz cambia. La Torre: corte por piso con los muros
-   y plantas que trae el GLB, y un recorrido en primera persona. Saco: color y terminación.
+/* Visor 3D de /3d/ y /proyectos-3d/: un modelo por vez, three.js servido desde el sitio.
+   Puede haber varios visores por página. Personajes: se giran. La Torre: corte por piso con los muros
+   y plantas que trae el GLB, y un recorrido en primera persona. Saco: el color original.
    Los personajes y La Torre son GLB con Draco (achicados en Blender); el saco de
    Saurium se arma en código, igual que en sauriumchukum.com, con sus dos texturas. */
 import * as THREE from "three";
@@ -10,11 +10,17 @@ import { DRACOLoader } from "/assets/vendor/three-addons/loaders/DRACOLoader.js"
 import { RoundedBoxGeometry } from "/assets/vendor/three-addons/geometries/RoundedBoxGeometry.js";
 
 const BASE = "/assets/3d/modelos/";
-const raiz = document.querySelector("[data-visor]");
+let lang = "es"; try { lang = localStorage.getItem("dt-lang") || "es"; } catch (e) {}
+window.__visores = [];
+document.querySelectorAll("[data-visor]").forEach(iniciar);
+if (lang === "en") document.querySelectorAll("[data-en]").forEach((el) => { el.textContent = el.dataset.en; });
+if (lang === "en") document.querySelectorAll("[data-en-label]").forEach((el) => el.setAttribute("aria-label", el.dataset.enLabel));
+
+/* Cada [data-visor] de la página es un visor aparte, con su escena y su modo de arranque (data-inicio) */
+function iniciar(raiz) {
 const escenario = raiz.querySelector(".v3-escena");
 const poster = raiz.querySelector(".v3-poster");
 const estado = raiz.querySelector(".v3-estado");
-const marcador = raiz.querySelector(".v3-marcador");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
@@ -143,9 +149,8 @@ function cuadro() {
   if (!andando) controles.update();
   renderer.render(escena, camara);
   quietos = camara.position.distanceToSquared(antes) < 1e-10 ? quietos + 1 : 0;
-  if (salto) animarSalto();
   if (andando && empuje) andarCuadro();
-  if (controles.autoRotate || salto || (andando && empuje) || quietos < 3) pedir();
+  if (controles.autoRotate || (andando && empuje) || quietos < 3) pedir();
 }
 
 function medir() {
@@ -158,39 +163,7 @@ new ResizeObserver(medir).observe(escenario);
 new IntersectionObserver((es) => { visible = es[0].isIntersecting; if (visible) pedir(); }).observe(escenario);
 document.addEventListener("visibilitychange", pedir);
 
-/* Personajes: un toque (no un arrastre) los hace saltar y girar */
-let salto = null, saltos = 0, modo = "personajes";
-const rayo = new THREE.Raycaster(), puntero = new THREE.Vector2();
-let toque = null;
-renderer.domElement.addEventListener("pointerdown", (e) => { toque = { x: e.clientX, y: e.clientY }; });
-renderer.domElement.addEventListener("pointerup", (e) => {
-  if (!toque || Math.hypot(e.clientX - toque.x, e.clientY - toque.y) > 8) return;
-  toque = null;
-  if (modo !== "personajes" || !actual || salto) return;
-  const r = renderer.domElement.getBoundingClientRect();
-  puntero.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
-  rayo.setFromCamera(puntero, camara);
-  if (!rayo.intersectObject(actual, true).length) return;
-  saltar();
-});
-function saltar() {
-  saltos++;
-  marcador.hidden = false;
-  marcador.textContent = (lang === "en" ? "Jumps: " : "Saltos: ") + saltos;
-  raiz.dataset.saltos = saltos;
-  if (reduce) return;
-  const alto = new THREE.Box3().setFromObject(actual).getSize(new THREE.Vector3()).y;
-  salto = { t0: performance.now(), alto: alto * 0.22, obj: actual };
-  pedir();
-}
-function animarSalto() {
-  const t = Math.min(1, (performance.now() - salto.t0) / 650), o = salto.obj;
-  o.position.y = Math.sin(t * Math.PI) * salto.alto;
-  o.rotation.y = t * Math.PI * 2;
-  const aplaste = t < 0.12 ? 1 - Math.sin(t / 0.12 * Math.PI) * 0.08 : 1;
-  o.scale.set(2 - aplaste, aplaste, 2 - aplaste);
-  if (t >= 1) { o.position.y = 0; o.rotation.y = 0; o.scale.set(1, 1, 1); salto = null; }
-}
+let modo = raiz.dataset.inicio || "personajes";
 const LUCES = {
   dia: { cielo: [0xfff6ee, 0x8a8f99, 1.6], sol: [0xffffff, 2.2], expo: 1.15 },
   tarde: { cielo: [0xffc9a0, 0x6a4f63, 1.1], sol: [0xff9a5a, 2.6], expo: 1.05 },
@@ -321,20 +294,12 @@ andar.forEach((b) => b.addEventListener("click", () => {
   else if (a === "unidad") entrar(andando.unidad === "A" ? "B" : "A");
 }));
 
-/* Saco: color y terminación sobre las mismas texturas */
-const COLORES = { original: 0xffffff, arena: 0xe8d2b0, oliva: 0xa7b08a, carbon: 0x6b6b70 };
-function vestir(color, acabado) {
-  const s = cache.get("saco"); if (!s) return;
-  s.userData.mats.forEach((m) => { if (color) m.color.set(COLORES[color]); if (acabado) m.roughness = acabado === "encerado" ? 0.42 : 0.9; m.needsUpdate = true; });
-  pedir();
-}
-
 /* Selectores */
 const chips = raiz.querySelectorAll("[data-ver]");
 const paneles = raiz.querySelectorAll("[data-panel]");
 const porModo = raiz.querySelectorAll("[data-modo]");
 const elenco = raiz.querySelector('[data-panel="personajes"] .v3-elenco');
-let personajeActual = elenco.querySelector("[aria-pressed=true]")?.dataset.personaje || "director";
+let personajeActual = elenco?.querySelector("[aria-pressed=true]")?.dataset.personaje || "director";
 function marcar(lista, el) { lista.forEach((c) => c.setAttribute("aria-pressed", c === el ? "true" : "false")); }
 const pisoBtns = raiz.querySelectorAll("[data-piso]");
 function marcarPiso(n) { marcar(pisoBtns, raiz.querySelector(`[data-piso="${n}"]`)); }
@@ -347,11 +312,10 @@ chips.forEach((c) => c.addEventListener("click", () => {
   luz("dia"); marcar(raiz.querySelectorAll("[data-luz]"), raiz.querySelector('[data-luz="dia"]'));
   paneles.forEach((p) => { p.hidden = p.dataset.panel !== ver; });
   porModo.forEach((p) => { p.hidden = p.dataset.modo !== ver; });
-  marcador.hidden = ver !== "personajes" || !saltos;
-  const cara = elenco.querySelector(`[data-personaje="${personajeActual}"]`);
+  const cara = elenco?.querySelector(`[data-personaje="${personajeActual}"]`);
   mostrar(ver === "personajes" ? personajeActual : ver, ver === "personajes" ? cara.dataset.poster : c.dataset.poster);
 }));
-const caras = elenco.querySelectorAll("[data-personaje]");
+const caras = elenco ? elenco.querySelectorAll("[data-personaje]") : [];
 caras.forEach((c) => c.addEventListener("click", () => { marcar(caras, c); personajeActual = c.dataset.personaje; mostrar(personajeActual, c.dataset.poster); }));
 const luces = raiz.querySelectorAll("[data-luz]");
 luces.forEach((b) => b.addEventListener("click", () => { marcar(luces, b); luz(b.dataset.luz); }));
@@ -360,15 +324,8 @@ pisoBtns.forEach((b) => b.addEventListener("click", () => {
   marcar(pisoBtns, b); const n = +b.dataset.piso;
   if (andando) { if (n < 1) { salir(); cortar(n); } else { piso = n; entrar(andando.unidad); } } else cortar(n);
 }));
-const colores = raiz.querySelectorAll("[data-color]"), acabados = raiz.querySelectorAll("[data-acabado]");
-colores.forEach((b) => b.addEventListener("click", () => { marcar(colores, b); vestir(b.dataset.color); raiz.dataset.color = b.dataset.color; }));
-acabados.forEach((b) => b.addEventListener("click", () => { marcar(acabados, b); vestir(null, b.dataset.acabado); raiz.dataset.acabado = b.dataset.acabado; }));
-
-/* Inglés: el mismo dt-lang que usa la portada */
-let lang = "es"; try { lang = localStorage.getItem("dt-lang") || "es"; } catch (e) {}
-if (lang === "en") document.querySelectorAll("[data-en]").forEach((el) => { el.textContent = el.dataset.en; });
-if (lang === "en") document.querySelectorAll("[data-en-label]").forEach((el) => el.setAttribute("aria-label", el.dataset.enLabel));
-
-window.__visor3d = { camara, controles, renderer, prueba: () => ({ andando, piso, empuje, libre: [libre(andando.x, andando.z, 0, -0.1), libre(andando.x, andando.z, 0, 0.1), libre(andando.x, andando.z, 0.1, 0), libre(andando.x, andando.z, -0.1, 0)], golpes: (() => { _o.set(andando.x, LOSA(piso) + 0.45, andando.z); rayoMuro.set(_o, new THREE.Vector3(0, 0, andando.unidad === "A" ? -1 : 1)); rayoMuro.far = 50; return rayoMuro.intersectObject(actual, true).slice(0, 4).map((h) => [h.object.name, +h.distance.toFixed(2)]); })() }) };
+const api = { raiz, escena, cielo, sol, luz, cortar, LUCES,  camara, controles, renderer, prueba: () => ({ andando, piso, empuje, libre: [libre(andando.x, andando.z, 0, -0.1), libre(andando.x, andando.z, 0, 0.1), libre(andando.x, andando.z, 0.1, 0), libre(andando.x, andando.z, -0.1, 0)], golpes: (() => { _o.set(andando.x, LOSA(piso) + 0.45, andando.z); rayoMuro.set(_o, new THREE.Vector3(0, 0, andando.unidad === "A" ? -1 : 1)); rayoMuro.far = 50; return rayoMuro.intersectObject(actual, true).slice(0, 4).map((h) => [h.object.name, +h.distance.toFixed(2)]); })() }) };
+window.__visores.push(api); window.__visor3d ||= api;
 medir();
-mostrar(personajeActual);
+mostrar(modo === "personajes" ? personajeActual : modo);
+}
