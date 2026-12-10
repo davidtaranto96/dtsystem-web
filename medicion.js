@@ -11,6 +11,30 @@
   // En local no se mide: ensuciaría los números con las pruebas.
   var local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === 'file:';
 
+  // Medidor propio (sin cookies): cada página vista y cada clic que sale del sitio.
+  // text/plain para que sendBeacon no pida preflight. Solo en el dominio real.
+  var MEDIDOR = 'https://visitas.dtsystem.com.ar/v';
+  if (/^(www\.)?dtsystem\.com\.ar$/.test(location.hostname)) {
+    var medir = function (d) {
+      try {
+        d.l = navigator.language || '';
+        if (navigator.webdriver) d.w = 1;
+        var cuerpo = JSON.stringify(d);
+        if (!(navigator.sendBeacon && navigator.sendBeacon(MEDIDOR, new Blob([cuerpo], { type: 'text/plain' })))) {
+          fetch(MEDIDOR, { method: 'POST', body: cuerpo, keepalive: true, mode: 'no-cors' }).catch(function () {});
+        }
+      } catch (e) { /* el medidor nunca rompe la página */ }
+    };
+    var vino = document.referrer && new URL(document.referrer).hostname.replace(/^www\./, '') === 'dtsystem.com.ar';
+    medir(vino ? { t: 'vista', r: location.pathname, i: 1 } : { t: 'vista', r: location.pathname, o: document.referrer });
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a || !/^https?:/.test(a.href)) return;
+      var u = new URL(a.href, location.href);
+      if (u.hostname.replace(/^www\./, '') !== 'dtsystem.com.ar') medir({ t: 'salida', r: location.pathname, d: u.href });
+    }, true);
+  }
+
   if (CF_TOKEN && !local) {
     var cf = document.createElement('script');
     cf.defer = true;
