@@ -140,7 +140,7 @@ function pedir() { if (!raf && visible && !document.hidden) raf = requestAnimati
 function cuadro() {
   raf = 0;
   const antes = camara.position.clone();
-  controles.update();
+  if (!andando) controles.update();
   renderer.render(escena, camara);
   quietos = camara.position.distanceToSquared(antes) < 1e-10 ? quietos + 1 : 0;
   if (salto) animarSalto();
@@ -214,7 +214,7 @@ function cortar(n) {
   controles.autoRotate = false;
   const mira = new THREE.Vector3(0, LOSA(n), 0);
   controles.target.copy(mira);
-  camara.position.copy(mira).add(new THREE.Vector3(14, 26, 20));
+  camara.position.copy(mira).add(new THREE.Vector3(16, 30, 22).multiplyScalar(camara.aspect < 1 ? 1.5 : 1));
   controles.update(); pedir();
 }
 function entrar(unidad) {
