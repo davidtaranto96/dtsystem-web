@@ -1963,7 +1963,7 @@
      ahorro de datos queda la imagen quieta. */
   (() => {
     // tambien el de Marcador (apps a medida); en el celular baja la version chica
-    const vids = $$(".previa-vid, .app-vid");
+    const vids = $$("video.previa-vid, video.app-vid"); // hay apps con foto en vez de video
     if (!vids.length || reduced || navigator.connection?.saveData || !("IntersectionObserver" in window)) return;
     const chico = matchMedia("(max-width: 720px)").matches;
     const io = new IntersectionObserver((es) => es.forEach((e) => {
