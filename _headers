@@ -1,0 +1,5 @@
+# Lo lee Cloudflare Pages. La dirección de prueba no va a Google: la buena es dtsystem.com.ar.
+https://:proyecto.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.:proyecto.pages.dev/*
+  X-Robots-Tag: noindex

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex">
+  <title>Esa página no existe | DT System</title>
+  <link rel="icon" href="/assets/brand/favicon-64.png?v=2" type="image/png" sizes="64x64">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;700&family=Geist+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="/styles.css?v=20261210d">
+  <style>
+    .no-existe { min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 24px; padding: 32px 24px; text-align: center; }
+    .no-existe .logo { margin-inline: auto; font-family: var(--font-mono); font-size: var(--t-3); }
+    .no-existe h1 { margin: 0; font-family: var(--font-head); font-size: var(--t-7); text-wrap: balance; }
+    .no-existe p { margin: 0; max-width: 40ch; color: var(--muted); font-size: var(--t-4); text-wrap: pretty; }
+    .no-existe-b { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .no-existe-b .btn { min-height: 44px; }
+  </style>
+  <script>
+    (function () {
+      var t = null; try { t = localStorage.getItem("dt-theme"); } catch (e) {}
+      document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    })();
+  </script>
+</head>
+<body>
+  <main class="no-existe">
+    <a class="logo" href="/">dt<b>/</b>system</a>
+    <h1>Esa página no existe</h1>
+    <p>Puede que el enlace esté mal escrito o que la haya movido.</p>
+    <div class="no-existe-b">
+      <a class="btn btn-pri" href="/">Ir al inicio</a>
+      <a class="btn btn-sec" href="/proyectos/">Ver proyectos</a>
+    </div>
+  </main>
+</body>
+</html>
