@@ -125,16 +125,9 @@
   }
 
   /* ---------- 4b. Portada de autor ----------
-     Hora de Salta en vivo, letras del nombre que se levantan cerca del
+     Letras del nombre que se levantan cerca del
      puntero, foto que se inclina y vista previa de los trabajos. */
   (() => {
-    const hora = $("#haHora");
-    if (hora) {
-      const fmt = new Intl.DateTimeFormat("es-AR", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "America/Argentina/Salta" });
-      const tic = () => { hora.textContent = fmt.format(new Date()); };
-      tic();
-      setInterval(tic, 20000);
-    }
     const nombre = $("#haNombre");
     if (nombre) {
       let i = 0;
@@ -336,23 +329,31 @@
   }
   /* sin mouse, los recorridos arrancan al tocar la tarjeta: previas.js (18/11) */
 
-  /* ---------- 5. PARALLAX de los screenshots flotantes ----------
-     data-depth 2..4 → desplazamiento máx ~18px. Batched con rAF. */
-  const floats = $$(".float");
-  if (floats.length && !reduced && matchMedia("(hover: hover)").matches) {
-    let mx = 0, my = 0, raf = null;
-    addEventListener("mousemove", (e) => {
-      mx = e.clientX / innerWidth - 0.5;   // -0.5 .. 0.5
-      my = e.clientY / innerHeight - 0.5;
-      if (!raf) raf = requestAnimationFrame(() => {
-        raf = null;
-        for (const f of floats) {
-          const d = +f.dataset.depth || 2;          // 2..4
-          f.style.setProperty("--px", (-mx * d * 9).toFixed(1) + "px"); // 4*9*0.5 = 18px máx
-          f.style.setProperty("--py", (-my * d * 9).toFixed(1) + "px");
+  /* ---------- 5. Webs de clientes de la portada ----------
+     Se corren apenas con el puntero, cada una segun su profundidad, y dejan de
+     flotar cuando la portada quedo tapada: como queda fija detras, para el
+     navegador sigue visible, y por eso se mira el scroll. */
+  const portada = $(".pf-hero");
+  if (portada) {
+    const tapada = () => portada.classList.toggle("pf-quieta", scrollY > innerHeight);
+    addEventListener("scroll", tapada, { passive: true });
+    tapada();
+    if (!reduced && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      const piezas = $$(".pf", portada);
+      let x = 0, y = 0, cuadro = 0;
+      const pintar = () => {
+        cuadro = 0;
+        for (const p of piezas) {
+          const k = Number(p.dataset.prof);
+          p.style.setProperty("--px", (-x * k * 5).toFixed(1) + "px");
+          p.style.setProperty("--py", (-y * k * 4).toFixed(1) + "px");
         }
+      };
+      portada.addEventListener("pointermove", (e) => {
+        x = e.clientX / innerWidth - 0.5; y = e.clientY / innerHeight - 0.5;
+        if (!cuadro) cuadro = requestAnimationFrame(pintar);
       });
-    }, { passive: true });
+    }
   }
 
   /* ---------- 6. SPOTLIGHT de cursor (rAF) ---------- */
@@ -834,12 +835,10 @@
     acc_casos: "See projects",
     hero_foto: "Founder of DT System",
     hero_casos: "Recent projects",
-    hero_sub: "Custom websites, online stores and management systems for companies and ventures. I handle everything, from the first sketch to launch, and I stick around after.",
     cta_hero: "Chat on WhatsApp \u2192",
     cta_work: "See projects",
     cta_cot: "Get a quote",
     cta_cont: "Contact",
-    bajar: "Scroll for more",
     dest_sub: "Some of the sites I built, live and in use.",
     mob_h: "Built for the phone first.",
     srv_h: "Choose where to start.",
@@ -1050,7 +1049,7 @@
     // la pestaña y la descripción también cambian de idioma
     const desc = $('meta[name="description"]');
     if (titleEs === undefined) { titleEs = document.title; descEs = desc?.content; }
-    document.title = l === "en" ? "David Taranto" : titleEs;
+    document.title = l === "en" ? "Websites, online stores and custom systems | DT System, Salta" : titleEs;
     if (desc) desc.content = l === "en" ? "Custom websites, online stores and management systems for companies and ventures. I take care of the whole project, from the first sketch to support. Made in Salta, Argentina." : descEs;
     $$("[data-i18n]").forEach((el) => {
       const k = el.dataset.i18n;
@@ -1064,7 +1063,9 @@
       el.placeholder = l === "en" ? (EN[el.dataset.i18nPh] ?? el.dataset.esPh) : el.dataset.esPh;
     });
     // Etiquetas para lectores de pantalla (data-i18n-aria = clave)
-    const ARIA_EN = { nav: "Main", bar_x: "Close announcement", theme: "Toggle light/dark theme", menu: "Open menu", af_via: "Send via", af_tipo: "Project type", cs_filtro: "Filter projects by type" };
+    const ARIA_EN = { nav: "Main", bar_x: "Close announcement", theme: "Toggle light/dark theme", menu: "Open menu", af_via: "Send via", af_tipo: "Project type", cs_filtro: "Filter projects by type",
+      pf_pora: "Casa Porã website, countryside lodge in Misiones", pf_gnarra: "Juan Gnarra website, journalist and radio host",
+      pf_josi: "Josi Compagnucci online store, original art", pf_melou: "melou website, retreats in Salta" };
     $$("[data-i18n-aria]").forEach((el) => {
       if (el.dataset.esAria === undefined) el.dataset.esAria = el.getAttribute("aria-label") || "";
       el.setAttribute("aria-label", l === "en" ? (ARIA_EN[el.dataset.i18nAria] ?? el.dataset.esAria) : el.dataset.esAria);
@@ -1502,36 +1503,6 @@
     scrollTo({ top: Math.max(0, y), behavior: reduced ? "auto" : "smooth" });
     history.pushState(null, "", a.getAttribute("href"));
   });
-
-  /* ---------- 22c. Escultura "dt/" de la portada ----------
-     Imagen con fondo transparente. Con mouse se inclina hacia el puntero con un
-     resorte sin rebote (arranca desde donde esta, se puede cortar y revertir). */
-  const dt3d = $(".dt3d");
-  // Apagado el 12/11 (grabacion 15:55, 0:00): la escultura queda quieta, fija
-  if (false && dt3d) {
-    const hero = dt3d.closest(".hero");
-    const v = { rx: 0, ry: 0 }, o = { rx: 0, ry: 0 }, vel = { rx: 0, ry: 0 };
-    let raf = 0, t0 = 0;
-    const paso = (t) => {
-      const dt = Math.min(0.032, (t - (t0 || t)) / 1000) || 0.016; t0 = t;
-      const w = 2 * Math.PI / 0.5; let quieto = true;
-      for (const k of ["rx", "ry"]) {
-        vel[k] += (w * w * (o[k] - v[k]) - 2 * w * vel[k]) * dt; v[k] += vel[k] * dt;
-        if (Math.abs(o[k] - v[k]) > 0.01 || Math.abs(vel[k]) > 0.01) quieto = false;
-      }
-      dt3d.style.setProperty("--rx", v.rx.toFixed(2) + "deg");
-      dt3d.style.setProperty("--ry", v.ry.toFixed(2) + "deg");
-      raf = quieto ? 0 : requestAnimationFrame(paso);
-    };
-    const mover = () => { if (!raf) { t0 = 0; raf = requestAnimationFrame(paso); } };
-    hero.addEventListener("pointermove", (e) => {
-      const r = dt3d.getBoundingClientRect();
-      const x = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width)));
-      const y = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height)));
-      o.ry = x * 16; o.rx = -y * 10; mover();
-    });
-    hero.addEventListener("pointerleave", () => { o.rx = o.ry = 0; mover(); });
-  }
 
   /* ---------- 22. Objetos animados del acordeon ----------
      Desde el 2026-11-12 son videos generados con Higgsfield (imagen con GPT

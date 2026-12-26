@@ -380,16 +380,6 @@ section { padding: clamp(72px, 9vw, 128px) 0; }
    puntero y tres trabajos con nombre propio. En el celular la foto pasa a
    avatar junto al lugar y los trabajos llevan su miniatura. */
 .hero { position: relative; padding: 132px 0 76px; }
-.ha-grid {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 580px);
-  grid-template-areas: "txt foto" "casos casos";
-  column-gap: clamp(32px, 4vw, 64px); row-gap: 72px; align-items: center;
-}
-.ha-txt { grid-area: txt; }
-.ha-lugar { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: var(--t-2); color: var(--muted); margin-bottom: 22px; }
-.ha-lugar:has(.ha-hora:empty) .ha-sep { display: none; }
-.ha-hora { font-variant-numeric: tabular-nums; }
-.ha-avatar { display: none; width: 40px; height: 40px; border-radius: 50%; object-fit: cover; object-position: 50% 25%; }
 .ha h1 { font-size: inherit; margin-bottom: 24px; }
 .ha-nombre { display: block; font-size: var(--t-8); line-height: 0.95; letter-spacing: -0.035em; font-weight: 500; }
 .ha-nombre .l {
@@ -404,7 +394,6 @@ section { padding: clamp(72px, 9vw, 128px) 0; }
    reserva el ancho de la palabra mas larga: si no entra, baja entera al
    renglon de abajo siempre igual, y al cambiar de palabra nada se corre */
 .ha .tw-linea { display: inline-block; white-space: nowrap; min-height: 1.1em; }
-.ha .ha-sub { margin: 0 0 30px; max-width: 52ch; }
 .ha .hero-ctas { justify-content: flex-start; }
 .ha-show { grid-area: foto; display: grid; padding-top: 40px; }
 .ha-win {
@@ -456,9 +445,7 @@ section { padding: clamp(72px, 9vw, 128px) 0; }
   .ha-casos a:hover .ha-fl { transform: translate(3px, -3px); }
 }
 @media (max-width: 980px) {
-  .ha-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "txt" "foto" "casos"; row-gap: 44px; }
   .ha-show { padding-top: 30px; width: 100%; max-width: 560px; justify-self: center; }
-  .ha-avatar { display: block; }
   .ha-casos ul { grid-template-columns: minmax(0, 1fr); }
   .ha-casos li + li a { padding-left: 0; border-left: 0; }
   .ha-casos a {
@@ -493,38 +480,6 @@ section { padding: clamp(72px, 9vw, 128px) 0; }
 }
 @keyframes blink { 50% { opacity: 0; } }
 .hero-ctas { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-
-/* Screenshots flotantes en las esquinas.
-   Cada .float es absolute dentro de su margen de la grilla (columna 1 o 3;
-   con una sola línea, un absolute llega hasta el borde del padding):
-   --x/--r es la distancia al borde de la pantalla y --w el ancho de diseño.
-   Si no entra, primero se acerca al borde y después se achica; 36 px de aire
-   cubren lo que asoma la tarjeta girada y el parallax (18 px como máximo).
-   Parallax --px/--py (JS, según data-depth), rotación --rot y bob propios. */
-.float {
-  --off: clamp(1vw, var(--x), 100% - var(--w) - 36px);
-  position: absolute; grid-column: 1 / 2; left: var(--off); top: var(--y); z-index: 1;
-  width: min(var(--w), 100% - var(--off) - 36px);
-  transform: translate3d(var(--px, 0), var(--py, 0), 0);
-  will-change: transform;
-}
-.float.der {
-  --off: clamp(1vw, var(--r) - var(--w), 100% - var(--w) - 36px);
-  grid-column: 3 / 4; left: auto; right: var(--off);
-}
-/* Hasta 1100 px los márgenes dejan tarjetas de menos de 145 px y antes
-   tapaban el título: hero limpio, solo tipografía, como en el celular */
-@media (max-width: 1100px) { .float { display: none; } }
-.float-card {
-  border-radius: 14px; overflow: hidden;
-  border: 1px solid var(--card-border);
-  box-shadow: var(--shadow);
-  background: var(--card);
-  transform: rotate(var(--rot, 0deg));
-  animation: bob var(--dur, 6s) ease-in-out var(--delay, 0s) infinite alternate;
-}
-.float-card img { width: 100%; height: auto; }
-@keyframes bob { from { translate: 0 -7px; } to { translate: 0 7px; } }
 
 /* ---------- 7. Mobile showcase (marquees de teléfonos) ---------- */
 .mobile-sec { overflow: clip; }
@@ -2076,18 +2031,15 @@ html.nav-lejos .hdr-pill {
 
 /* ============================================================
    PORTADA COMO LA DE WEARESTOKT.COM (grabación del 12/11, 14:42)
-   Titulo y botones a la izquierda, la escultura "dt/" a la derecha,
-   "Bajá para ver más" abajo, y la portada queda fija mientras los
-   clientes y los destacados suben tapándola.
+   La portada queda fija mientras los clientes y los destacados suben
+   tapándola.
    ============================================================ */
 .tapa { position: relative; }
 .tapa > .hero {
   position: sticky; top: 0; z-index: 0;
   /* arranca debajo de la barra y el menu (119 px): asi entra justa en la primera vista */
-  min-height: calc(100svh - 120px); display: flex; flex-direction: column; justify-content: center;
-  padding: 24px 0 84px;
+  min-height: calc(100svh - 120px); padding: 0; display: flex; flex-direction: column; overflow: clip;
 }
-.tapa > .hero .ha-grid { row-gap: 0; }
 /* lo que tapa: fondo propio, esquinas de arriba redondeadas y una sombra hacia arriba */
 .tapa > section:not(.hero) { position: relative; z-index: 1; background: var(--bg); }
 /* entre clientes y destacados quedaba una franja de 14 px sin fondo por donde
@@ -2098,32 +2050,6 @@ html.nav-lejos .hdr-pill {
   border-top: 1px solid var(--card-border);
   box-shadow: 0 -24px 60px -28px var(--c-00000047), 0 -1px 0 0 color-mix(in srgb, var(--text) 6%, transparent);
 }
-.ha-grid { grid-template-areas: "txt foto"; align-items: center; }
-.ha-obj { grid-area: foto; position: relative; }
-.dt3d {
-  position: relative; width: 112%; margin-left: -6%;
-  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-}
-@keyframes dt-flota { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
-.dt-img { display: block; width: 100%; height: auto; }
-.dt-oscuro { display: none; }
-[data-theme="dark"] .dt-claro { display: none; }
-[data-theme="dark"] .dt-oscuro { display: block; }
-/* el brillo: una franja de luz que cruza la escultura, recortada con la misma
-   imagen como mascara, asi solo toca el metal y el vidrio */
-.dt-brillo {
-  position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light;
-  background: linear-gradient(105deg, transparent 38%, var(--c-ffffffe6) 48%, transparent 58%) no-repeat;
-  background-size: 260% 100%; background-position: 130% 0;
-  -webkit-mask: url(assets/srv/dt-claro.webp) center / 100% 100% no-repeat;
-          mask: url(assets/srv/dt-claro.webp) center / 100% 100% no-repeat;
-  animation: dt-brillo 6s cubic-bezier(0.4, 0, 0.2, 1) infinite 1s;
-}
-[data-theme="dark"] .dt-brillo {
-  -webkit-mask-image: url(assets/srv/dt-oscuro.webp); mask-image: url(assets/srv/dt-oscuro.webp); mix-blend-mode: overlay;
-}
-@keyframes dt-brillo { 0% { background-position: 130% 0; } 45%, 100% { background-position: -30% 0; } }
-
 /* Botones de pildora: chicos, en mono y mayusculas, con flecha */
 .hero-ctas { justify-content: flex-start; gap: 10px; }
 .pill {
@@ -2143,40 +2069,93 @@ html.nav-lejos .hdr-pill {
 .pill:active { transform: scale(0.97); }
 .pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-/* "Bajá para ver más": abajo a la izquierda, con un vaivén leve */
-.ha-bajar {
-  position: absolute; left: max(20px, calc((100vw - 1320px) / 2 + 20px)); bottom: 28px;
-  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
-  font-size: var(--t-2); color: var(--muted); text-decoration: none;
+/* Cuatro webs de clientes alrededor del nombre: vuelve la idea de la primera
+   version, con volumen y tambien en el celular (pedido de David, 26/12) */
+.pf-escena {
+  flex: 1; width: 100%; max-width: 1760px; margin: 0 auto; padding: 34px clamp(16px, 2.4vw, 56px) 44px;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-rows: 1fr 1fr;
+  grid-template-areas: "a t b" "c t d"; align-items: center;
 }
-.ha-bajar svg { animation: bajar 1.8s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
-@keyframes bajar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
-@media (hover: hover) { .ha-bajar:hover { color: var(--text); } }
+.pf-centro { grid-area: t; text-align: center; padding: 0 clamp(8px, 2vw, 40px); position: relative; z-index: 2; }
+.pf-hero .ha-linea { margin-top: 18px; }
+.pf-hero h1 { margin-bottom: 34px; }
+/* La palabra va en su renglón, como en la v2: al lado de la frase, el ancho reservado para la más larga dejaba un hueco. */
+.ha.pf-hero .tw-linea { display: block; margin-top: 2px; font-size: var(--t-7); line-height: 1.12; min-height: 1.12em; }
+.pf-hero .hero-ctas { flex-direction: row; justify-content: center; }
 
-@media (max-width: 980px) {
-  .ha-grid { grid-template-areas: "foto" "txt"; }
-  .tapa > .hero { min-height: auto; padding-bottom: 88px; }
-  .dt3d { width: 100%; margin-left: 0; }
-  .ha-bajar { left: 20px; bottom: 22px; }
-  /* en el celular la escultura va entre el texto y los botones (pedido de David, 12/11) */
-  .tapa .ha-grid { display: flex; flex-direction: column; align-items: stretch; }
-  .tapa .ha-txt { display: contents; }
-  .tapa .ha-lugar { order: 1; } .tapa .ha h1 { order: 2; } .tapa .ha-sub { order: 3; }
-  .tapa .ha-obj { order: 4; margin: 4px 0 18px; }
-  .tapa .hero-ctas { order: 5; }
-  .tapa .hero-ctas { flex-direction: row; flex-wrap: nowrap; gap: 8px; }
-  .tapa .hero-ctas .pill { padding: 0 14px; flex: 0 0 auto; }
+.pf { position: relative; display: block; width: min(100%, 400px); text-decoration: none; color: var(--text); perspective: 1000px; border-radius: 16px; }
+.pf-a { grid-area: a; align-self: end; justify-self: start; --ry: 24deg; --rx: 8deg; --rz: -5deg; --lado: 1; --dur: 6.5s; }
+.pf-b { grid-area: b; align-self: center; justify-self: end; --ry: -24deg; --rx: 8deg; --rz: 4deg; --lado: -1; --dur: 7.5s; --demora: -2s; }
+.pf-c { grid-area: c; align-self: center; justify-self: center; --ry: 20deg; --rx: -7deg; --rz: 4deg; --lado: 1; --dur: 8s; --demora: -4s; width: min(88%, 340px); }
+.pf-d { grid-area: d; align-self: center; justify-self: center; --ry: -20deg; --rx: -7deg; --rz: -4deg; --lado: -1; --dur: 7s; --demora: -3s; width: min(90%, 350px); }
+.pf-flota { display: block; transform-style: preserve-3d; animation: pf-flota var(--dur) ease-in-out var(--demora, 0s) infinite alternate; }
+@keyframes pf-flota { from { translate: 0 -8px; } to { translate: 0 8px; } }
+.pf-placa {
+  --canto: color-mix(in srgb, var(--text) 26%, var(--card)); --sombra: color-mix(in srgb, var(--text) 34%, transparent);
+  display: block; padding: 5px; border-radius: 16px; background: var(--card);
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0) rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--rz));
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  /* El canto es una sombra corrida de a un píxel: da volumen sin otra capa ni otra imagen. */
+  box-shadow:
+    calc(var(--lado) * -1px) 1px 0 var(--canto), calc(var(--lado) * -2px) 2px 0 var(--canto), calc(var(--lado) * -3px) 3px 0 var(--canto),
+    calc(var(--lado) * -4px) 4px 0 var(--canto), calc(var(--lado) * -5px) 5px 0 var(--canto), calc(var(--lado) * -6px) 6px 0 var(--canto),
+    calc(var(--lado) * -26px) 44px 60px -24px var(--sombra);
 }
-@media (prefers-reduced-motion: reduce) {
-  .tapa > .hero { position: relative; }
-  .ha-bajar svg { animation: none; }
+[data-theme="dark"] .pf-placa { --canto: color-mix(in srgb, var(--text) 30%, var(--bg)); --sombra: oklch(0 0 0 / 0.7); }
+.pf-placa img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.pf-nombre {
+  position: absolute; left: 50%; bottom: -50px; transform: translate(-50%, -6px); white-space: nowrap; opacity: 0;
+  font-size: var(--t-2); font-weight: 500; transition: opacity 0.25s, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
+.pf:focus-visible { outline: 2px solid var(--accent); outline-offset: 10px; }
+.pf:focus-visible .pf-placa { transform: rotateX(0) rotateY(0) rotateZ(0) scale(1.03); }
+.pf:focus-visible .pf-nombre { opacity: 1; transform: translate(-50%, 0); }
+@media (hover: hover) {
+  .pf:hover { z-index: 3; }
+  .pf:hover .pf-flota, .pf:focus-visible .pf-flota { animation-play-state: paused; }
+  .pf:hover .pf-placa { transform: rotateX(0) rotateY(0) rotateZ(0) scale(1.05); }
+  .pf:hover .pf-nombre { opacity: 1; transform: translate(-50%, 0); }
+}
+.pf:active .pf-placa { transform: rotateX(0) rotateY(0) rotateZ(0) scale(0.98); }
+.pf-hero.pf-quieta .pf-flota { animation-play-state: paused; }
+
+/* Pantalla parada (celular, tablet, monitor vertical): dos webs arriba, el nombre en el medio y dos abajo. */
+@media (max-aspect-ratio: 1/1), (max-width: 900px) {
+  .pf-escena {
+    grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto; grid-template-areas: "a b" "t t" "c d";
+    align-content: space-evenly; column-gap: clamp(14px, 4vw, 48px); row-gap: 26px; max-width: 900px; padding: 20px clamp(18px, 5vw, 60px) 40px;
+  }
+  .pf, .pf-c, .pf-d { width: 100%; max-width: 400px; align-self: center; }
+  .pf-a, .pf-c { justify-self: end; } .pf-b, .pf-d { justify-self: start; }
+  .pf-b { margin-top: 22%; } .pf-c { margin-top: 0; } .pf-d { margin-top: 24%; }
+  .pf-centro { padding: 0; }
+}
+@media (max-width: 720px) {
+  .tapa > .hero { min-height: calc(100svh - 70px); }
+  .pf-escena { padding: 10px 18px 96px; row-gap: 20px; }
+  .pf-a, .pf-c { translate: -10px 0; } .pf-b, .pf-d { translate: 10px 0; }
+  .pf-hero h1 { margin-bottom: 24px; } .pf-hero .ha-linea { margin-top: 12px; }
+  .pf-hero .hero-ctas { flex-wrap: nowrap; gap: 8px; } .pf-hero .pill { padding: 0 14px; }
+  .pf-placa { padding: 3px; border-radius: 12px; } .pf-placa img { border-radius: 9px; }
+}
+/* Teléfonos bajitos: las cuatro webs y los botones entran en la primera pantalla. */
+@media (max-width: 720px) and (max-height: 620px) and (max-aspect-ratio: 1/1) {
+  .pf-escena { padding: 4px 18px 20px; row-gap: 8px; }
+  .pf-b { margin-top: 8%; } .pf-d { margin-top: 8%; }
+  .pf-hero h1 { margin-bottom: 14px; }
+}
+/* Celular acostado: no hay alto para dos filas a cada lado. */
+@media (min-aspect-ratio: 1/1) and (max-height: 520px) {
+  .pf-escena { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-rows: 1fr 1fr; grid-template-areas: "a t b" "c t d"; padding: 8px 16px 16px; gap: 8px; }
+  .pf, .pf-c, .pf-d { width: min(100%, 170px); margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .pf-flota { animation: none; } .pf-placa, .pf-nombre { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .tapa > .hero { position: relative; } }
 
 /* Titulo de los celulares: aparece de una, sin la entrada palabra por palabra
    (pedido de David, 12/11 15:12). Las filas de celulares siguen pasando. */
 .h2-quieto .w, html.fx-on .h2-quieto .w { opacity: 1 !important; transform: none !important; transition: none !important; filter: none !important; }
 
-@media (prefers-reduced-motion: reduce) { .dt3d, .dt-brillo { animation: none; } }
 
 /* Texto que rueda al pasar el mouse, como los botones de wearestokt.com: el
    texto sube y la copia (una sombra de texto 1,5em abajo) ocupa su lugar */
