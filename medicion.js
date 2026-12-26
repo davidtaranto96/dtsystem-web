@@ -8,7 +8,7 @@
 (function () {
   var CF_TOKEN = 'a6d136a211a044008a1ca1cdd63266f7';
   var GA4_ID = 'G-7H4HER19FW';
-  var CLARITY_ID = '';
+  var CLARITY_ID = 'zz7cn47hi8';
   // Con Clarity se vuelve a preguntar: quien ya había aceptado no aceptó que se grabe su recorrido.
   var CLAVE = CLARITY_ID ? 'dt-cookies-2' : 'dt-cookies';
   var DIAS = 180;
@@ -88,9 +88,10 @@
 
   if (leer()) { medirConPermiso(); return; }
 
+  var PRIV = 'https://www.microsoft.com/privacy/privacystatement';
   var TXT = CLARITY_ID ? {
-    es: { t: 'Uso cookies para medir las visitas y <b>ver cómo se recorre la página</b>.', b: 'Entendido' },
-    en: { t: 'I use cookies to measure visits and <b>see how the page is browsed</b>.', b: 'Got it' }
+    es: { t: 'Uso cookies de Google y Microsoft Clarity para <b>ver cómo se recorre la página</b>. <a href="' + PRIV + '" target="_blank" rel="noopener">Privacidad</a>', b: 'Entendido' },
+    en: { t: 'I use Google and Microsoft Clarity cookies to <b>see how the page is browsed</b>. <a href="' + PRIV + '" target="_blank" rel="noopener">Privacy</a>', b: 'Got it' }
   } : {
     es: { t: 'Al navegar por este sitio <b>aceptás el uso de cookies</b> para mejorar tu experiencia.', b: 'Entendido' },
     en: { t: 'By browsing this site <b>you accept the use of cookies</b> to improve your experience.', b: 'Got it' }

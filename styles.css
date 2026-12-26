@@ -1936,6 +1936,7 @@ html.nav-lejos .hdr-pill {
 .ck.is-on { transform: none; opacity: 1; }
 .ck-t { margin: 0; flex: 1 1 auto; font-size: var(--t-2); line-height: 1.35; color: var(--muted); }
 .ck-t b { color: var(--text); font-weight: 600; }
+.ck-t a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .ck-ok {
   flex: 0 0 auto; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; cursor: pointer;
   background: var(--accent); color: var(--c-0e0f12); font: 600 0.8125rem/1 var(--font-head);
