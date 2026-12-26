@@ -80,6 +80,12 @@ html { scroll-padding-top: 72px; }
 }
 .dest-card img { object-position: 50% 45%; }
 .dest-info h3 { font-size: var(--t-5); }
+/* el texto va debajo de la foto, no encima */
+.dest-card { display: flex; flex-direction: column; text-decoration: none; }
+.dest-card img { flex: 1 1 0; min-height: 0; }
+.dest-info { position: static; flex: none; padding: 14px 16px 16px; gap: 6px 10px; background: var(--card); color: var(--text); }
+.dest-tags span { background: color-mix(in srgb, var(--text) 8%, transparent); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.dest-linea { font-size: var(--t-2); color: var(--muted); text-shadow: none; }
 
 /* ---------- 6. Celulares: una sola tira, mas baja ---------- */
 .mobile-sec { padding-block: 44px 36px; }
@@ -110,7 +116,8 @@ html { scroll-padding-top: 72px; }
 /* el recorrido de la tarjeta del medio lo hace previas.js (Web Animations), 21/11 */
 
 /* ---------- 8. Servicios: tarjetas grandes y ya abiertas, el objeto arriba y el texto abajo ---------- */
-section#servicios { padding-block: 52px 44px; }
+section#servicios { padding-block: 52px 8px; }
+section#proyectos { padding-block: 44px 40px; }
 #acc .acc-p { flex: 0 0 82vw !important; scroll-snap-align: center; }
 #acc .acc-cover, #acc .acc-tab, #accReset { display: none !important; }
 #acc .acc-body {
@@ -123,6 +130,19 @@ section#servicios { padding-block: 52px 44px; }
 #acc .acc-txt h3 { font-size: var(--t-5); }
 #acc .ribbon { opacity: 1; }
 .srv-it { margin-top: 18px; font-size: var(--t-2); }
+
+/* ---------- 8b. Como trabajo: cuatro renglones, sin tarjetas ---------- */
+.como-sec { padding-block: 44px 48px; }
+.como-pasos { gap: 0; margin-top: 24px; border-top: 1px solid var(--line); }
+.como-pasos li { display: grid; grid-template-columns: 34px 1fr; column-gap: 8px; padding: 14px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none; }
+.como-pasos .svc-n { font-size: var(--t-2); line-height: 1.6; padding: 2px 0 0; }
+.como-pasos h3 { font-size: var(--t-4); margin-bottom: 2px; }
+.como-pasos p { font-size: var(--t-2); }
+.precios { margin-top: 20px; gap: 0; border: 1px solid var(--card-border); border-radius: 18px; background: var(--card); padding: 4px 18px; }
+.precios li { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 2px 12px; padding: 14px 0; border: 0; border-radius: 0; background: none; }
+.precios li + li { border-top: 1px solid var(--line); }
+.precio { margin: 0; font-size: var(--t-4); }
+.precio-nota { grid-column: 1 / -1; margin: 0; }
 
 /* ---------- 9. Sobre mi: el globo primero, cifras en fila, bio plegada ---------- */
 .bento-sec { padding-block: 52px 44px; }

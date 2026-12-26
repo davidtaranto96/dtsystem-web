@@ -278,56 +278,6 @@
     });
   })();
 
-  /* Cards de proyectos: con mouse, la primera vez que el puntero entra se
-     carga la pagina entera y se monta encima de la captura. La duracion
-     del recorrido sale de lo larga que es, para que baje a ritmo parejo. */
-  if (!reduced && matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    $$(".demo-shot[data-full]").forEach((shot) => {
-      shot.closest(".demo").addEventListener("pointerenter", () => {
-        if (shot.querySelector(".full")) return;
-        const im = new Image();
-        im.className = "full"; im.alt = ""; im.decoding = "async";
-        im.onload = () => {
-          const viaje = im.offsetHeight - shot.offsetHeight;
-          shot.style.setProperty("--dur", Math.min(12, Math.max(2.5, viaje / 260)).toFixed(1) + "s");
-          shot.classList.add("lista");
-        };
-        im.src = shot.dataset.full;
-        shot.append(im);
-      });
-    });
-  }
-
-  /* Cards de sistemas: un recorrido grabado del CRM. Con mouse arranca al
-     entrar y se pausa al salir; en el celular, mientras la card está a la
-     vista. El video se pide recién la primera vez, nunca al cargar. */
-  const vidShots = reduced ? [] : $$(".demo-shot[data-video]");
-  const montarVideo = (shot) => {
-    let v = shot.querySelector("video");
-    if (!v) {
-      v = document.createElement("video");
-      v.className = "vid"; v.muted = true; v.loop = true; v.playsInline = true;
-      v.setAttribute("aria-hidden", "true");
-      v.addEventListener("playing", () => shot.classList.add("sonando"));
-      v.src = (matchMedia("(max-width: 720px)").matches && shot.dataset.videoCel) || shot.dataset.video;
-      shot.append(v);
-    }
-    return v;
-  };
-  const sonar = (shot) => { montarVideo(shot).play().catch(() => {}); };
-  const callar = (shot) => {
-    const v = shot.querySelector("video");
-    shot.classList.remove("sonando");
-    if (v) v.pause();
-  };
-  if (vidShots.length && matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    vidShots.forEach((shot) => {
-      const card = shot.closest(".demo");
-      card.addEventListener("pointerenter", (e) => e.pointerType !== "touch" && sonar(shot));
-      card.addEventListener("pointerleave", (e) => e.pointerType !== "touch" && callar(shot));
-    });
-  }
-  /* sin mouse, los recorridos arrancan al tocar la tarjeta: previas.js (18/11) */
 
   /* ---------- 5. Webs de clientes de la portada ----------
      Se corren apenas con el puntero, cada una segun su profundidad, y dejan de
@@ -903,6 +853,15 @@
     leer_mas: "Read more",
     pedir_t: "Got something in mind? I will send you a quote in stages.",
     pedir_cta: "Ask for a quote",
+    como_h: "How I work.", como_sub: "You know the cost and the date before we start.",
+    como_1h: "First chat", como_1: "You tell me what you need, by video call or WhatsApp.",
+    como_2h: "Quote in stages", como_2: "What is included, what is not, the timing of each stage and payment in three parts.",
+    como_3h: "Design and build", como_3: "At the end of each stage you see that part working.",
+    como_4h: "Delivery and support", como_4: "I leave everything running and show you how to use it. If you want, I stay on with a monthly plan.",
+    d_latorre: "Buyers walk through the building in 3D and see which unit is available.",
+    d_baza: "Leather pieces handmade in Salta, with their own store and worldwide shipping.",
+    d_molins: "Every property can be found by type and asked about on WhatsApp in one tap.",
+    d_saurium: "Pick a finish and see it on a façade, a pool or a bathroom before asking for a sample.",
     testi_h: "Don\'t take my word for it",
     testi_ast: "*Take my clients'",
     testi_pista: "Testimonials",
@@ -1204,150 +1163,6 @@
     arrancar();
   }
 
-  /* ---------- 20. Filtro de casos ----------
-     Los chips filtran por data-cat sin tocar el DOM: solo [hidden]. El
-     contador de resultados se lee por lector de pantalla (aria-live). */
-  const csFilter = $("#csFilter"), csGrid = $("#csGrid");
-  if (csFilter && csGrid) {
-    const cards = $$(".demo", csGrid);
-    const chips = $$(".af-chip", csFilter);
-    const status = document.createElement("p");
-    status.className = "sr-only";
-    status.setAttribute("aria-live", "polite");
-    csGrid.parentNode.insertBefore(status, csGrid);
-
-    // la grilla va en medias columnas: 6 = tres casos por fila, 4 = dos, 1 = uno
-    const centrarUltimaFila = () => {
-      const visibles = cards.filter((c) => !c.hidden);
-      visibles.forEach((c) => c.style.removeProperty("--ini"));
-      const porFila = Math.floor(getComputedStyle(csGrid).gridTemplateColumns.split(" ").length / 2);
-      const sobran = porFila > 1 ? visibles.length % porFila : 0;
-      if (sobran) visibles[visibles.length - sobran].style.setProperty("--ini", 1 + porFila - sobran);
-    };
-
-    const apply = (f) => {
-      let n = 0;
-      cards.forEach((c) => {
-        const show = f === "all" || c.dataset.cat === f;
-        c.hidden = !show;
-        if (show) n++;
-      });
-      status.textContent = n + (lang === "en" ? " projects shown" : " proyectos visibles");
-      centrarUltimaFila();
-      // las que quedan visibles se reacomodan: entran con un fundido corto y
-      // escalonado en vez de saltar a su lugar nuevo
-      if (!reduced) {
-        cards.filter((c) => !c.hidden).forEach((c, i) => {
-          c.classList.remove("cs-entra");
-          void c.offsetWidth;   // reinicia la animacion si se cambia de filtro rapido
-          c.style.setProperty("--cs-d", Math.min(i, 7) * 40 + "ms");
-          c.classList.add("cs-entra");
-          c.addEventListener("animationend", () => c.classList.remove("cs-entra"), { once: true });
-        });
-      }
-    };
-    centrarUltimaFila();
-    // en el celular se ven cuatro y el resto queda detrás de un botón;
-    // elegir un filtro también despliega
-    const mas = $("#csMas");
-    if (mas && cards.length > 4) {
-      csGrid.classList.add("plegada");
-      mas.hidden = false;
-      const desplegar = () => { csGrid.classList.remove("plegada"); mas.hidden = true; };
-      mas.addEventListener("click", () => {
-        desplegar();
-        revelarVisibles();
-        (cards[4].matches("a") ? cards[4] : $("a", cards[4]))?.focus();
-      });
-      chips.forEach((c) => c.addEventListener("click", desplegar));
-    }
-    matchMedia("(max-width: 980px)").addEventListener("change", centrarUltimaFila);
-    matchMedia("(max-width: 720px)").addEventListener("change", centrarUltimaFila);
-
-    // un chip cuya categoria no tiene casos hoy se esconde: si mañana
-    // se agrega un caso de esa categoria, reaparece solo
-    chips.forEach((chip) => {
-      const f = chip.dataset.f;
-      if (f !== "all" && !cards.some((c) => c.dataset.cat === f)) chip.hidden = true;
-    });
-    // con una sola categoria el filtro no filtra nada: se esconde hasta que haya dos
-    if (chips.filter((c) => !c.hidden).length <= 2) csFilter.hidden = true;
-    chips.forEach((chip) => {
-      chip.addEventListener("click", () => {
-        chips.forEach((c) => { c.classList.toggle("on", c === chip); c.setAttribute("aria-pressed", String(c === chip)); });
-        apply(chip.dataset.f);
-        revelarVisibles();   // el filtro puede mostrar cards aún sin revelar
-      });
-    });
-  }
-
-  /* ---------- 21. Reveal escalonado de las cards de casos ----------
-     Las 12 cards entraban de golpe. El escalonado se corta a las 8 primeras
-     de cada tanda: más que eso y la última tarda casi medio segundo de más.
-     Dos redes de seguridad, porque el modo de falla de este efecto es dejar
-     contenido invisible para siempre:
-       a) el gate .fx-on (en el <head>): si el JS no corre, todo se ve;
-       b) el barrido de abajo, para el que scrollea rápido o entra por
-          #proyectos — ahí el observer nunca cruza un umbral y no dispara. */
-  let revelarVisibles = () => {};
-  const csCards = $$(".cs-grid .demo");
-  if (csCards.length) {
-    if (reduced) {
-      csCards.forEach((c) => c.classList.add("fx-visto"));
-    } else if ("IntersectionObserver" in window) {
-      let pendientes = csCards.slice();
-      const marcar = (el, i) => {
-        el.style.setProperty("--fx-d", Math.min(i, 7) * 55 + "ms");
-        el.classList.add("fx-visto");
-        rio.unobserve(el);
-      };
-      const rio = new IntersectionObserver((ents) => {
-        let i = 0;
-        ents.forEach((en) => { if (en.isIntersecting) marcar(en.target, i++); });
-        pendientes = pendientes.filter((el) => !el.classList.contains("fx-visto"));
-      }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
-      csCards.forEach((el) => rio.observe(el));
-
-      // Rescate: lo que quedó POR ENCIMA de la pantalla se muestra sin
-      // transición. Si el usuario saltó con #proyectos o scrolleó de golpe,
-      // el observer nunca cruza un umbral y esas cards no se enterarían.
-      // Sólo mira r.bottom < 0: las que están a la vista las maneja el
-      // observer, con su escalonado — rescatarlas acá lo anularía.
-      const rescatarArriba = () => {
-        for (let i = pendientes.length - 1; i >= 0; i--) {
-          const el = pendientes[i];
-          if (el.getBoundingClientRect().bottom < 0) {
-            el.style.setProperty("--fx-d", "0ms");
-            el.classList.add("fx-visto");
-            rio.unobserve(el);
-            pendientes.splice(i, 1);
-          }
-        }
-      };
-      addEventListener("scroll", rescatarArriba, { passive: true });
-      addEventListener("resize", rescatarArriba, { passive: true });
-      rescatarArriba();
-
-      // El filtro puede sacar de [hidden] una card que nunca se reveló: si
-      // ya está en pantalla, el observer no vuelve a dispararse por ella.
-      revelarVisibles = () => {
-        for (let i = pendientes.length - 1; i >= 0; i--) {
-          const el = pendientes[i];
-          if (el.hidden) continue;
-          const r = el.getBoundingClientRect();
-          if (r.top < innerHeight && r.bottom > 0) {
-            el.style.setProperty("--fx-d", "0ms");
-            el.classList.add("fx-visto");
-            rio.unobserve(el);
-            pendientes.splice(i, 1);
-          }
-        }
-      };
-    } else {
-      csCards.forEach((c) => c.classList.add("fx-visto"));
-    }
-  }
-
   /* ---------- 8b. Trabajos destacados que se apilan ----------
      Cada tarjeta queda pegada arriba (sticky); mientras la siguiente sube a
      taparla, esta se achica y se oscurece. --p va de 0 a 1 segun cuanto de
@@ -1458,7 +1273,7 @@
     if (!pista) return;
     let datos = [];
     try { datos = JSON.parse($("#testiDatos").textContent || "[]"); } catch { datos = []; }
-    const muestra = new URLSearchParams(location.search).get("muestra") === "testimonios";
+    const muestra = ["testimonios", "todo"].includes(new URLSearchParams(location.search).get("muestra"));
     if (!datos.length && muestra) {
       const t = "Acá va el texto del cliente: qué necesitaba, cómo fue trabajar juntos y qué cambió en su negocio después.";
       datos = [1, 2, 3, 4, 5].map((n) => ({ texto: t, nombre: "Nombre del cliente", rol: "Negocio · Ciudad", ejemplo: true }));
@@ -1485,6 +1300,42 @@
     pista.addEventListener("pointerup", soltar);
     pista.addEventListener("pointercancel", soltar);
     pista.addEventListener("click", (e) => { if (movio) { e.preventDefault(); e.stopPropagation(); } }, true);
+  })();
+
+  /* La lista completa se mudó a /proyectos/ (26/12): un enlace viejo a la portada va para allá */
+  if (["#todos", "#la-previa", "#apps"].includes(location.hash)) location.replace("/proyectos/" + location.hash);
+
+  /* ---------- 26b. Precios desde ----------
+     Salen del JSON #preciosDatos; vacio, la lista queda escondida. Con
+     ?muestra=precios (o ?muestra=todo) se ven ejemplos sin montos reales. */
+  (() => {
+    const lista = $("#precios");
+    if (!lista) return;
+    let datos = [];
+    try { datos = JSON.parse($("#preciosDatos").textContent || "[]"); } catch { datos = []; }
+    if (!datos.length && ["precios", "todo"].includes(new URLSearchParams(location.search).get("muestra"))) {
+      datos = [
+        { es: "Página web", en: "Website", desde: "USD 000", nota: "Ejemplo: qué incluye, en una línea.", nota_en: "Example: what it includes, in one line." },
+        { es: "Tienda online", en: "Online store", desde: "USD 000", nota: "Ejemplo: qué incluye, en una línea.", nota_en: "Example: what it includes, in one line." },
+        { es: "Plan mensual", en: "Monthly plan", desde: "USD 00", nota: "Ejemplo: mantenimiento, dominio y ajustes.", nota_en: "Example: maintenance, domain and adjustments." },
+      ];
+    }
+    if (!datos.length) return;
+    const pintar = () => {
+      const en = root.lang === "en";
+      lista.replaceChildren(...datos.map((d) => {
+        const li = document.createElement("li");
+        const poner = (tag, txt, clase) => { const e = document.createElement(tag); e.textContent = txt; if (clase) e.className = clase; li.append(e); };
+        poner("h3", (en && d.en) || d.es);
+        poner("p", (en ? "from " : "desde ") + d.desde, "precio");
+        const nota = (en && d.nota_en) || d.nota;
+        if (nota) poner("p", nota, "precio-nota");
+        return li;
+      }));
+    };
+    pintar();
+    new MutationObserver(pintar).observe(root, { attributes: true, attributeFilter: ["lang"] });
+    lista.hidden = false;
   })();
 
   /* ---------- 24. Teclas del pie: viven en teclas.js (las usan tambien las paginas de servicio) ---------- */
@@ -1612,26 +1463,6 @@
       addEventListener("pointerup", () => { if (apretado) { apretado = false; obj.s = escala(); mover(); } });
     });
   }
-
-  /* ---------- 22b. Filas de celulares sin huecos ----------
-     Cada track tiene que medir más que la pantalla más ancha: si no, al final
-     del loop asoma el vacío y parece que la fila se frenó. Se repite el
-     contenido hasta cubrirla y se estira la duración para no acelerar. */
-  $$(".mobile-sec .marquee").forEach((mq) => {
-    const tracks = $$(".mtrack", mq);
-    const base = [...tracks[0].children];
-    const ancho = Math.max(innerWidth, screen.width) + 200;
-    let vueltas = 1;
-    while (tracks[0].scrollWidth < ancho && vueltas < 6) {
-      tracks.forEach((tr, i) => base.forEach((n) => {
-        const copia = n.cloneNode(true);
-        if (i === 0) copia.setAttribute("aria-hidden", "true");
-        tr.append(copia);
-      }));
-      vueltas++;
-    }
-    if (vueltas > 1) mq.style.setProperty("--speed", parseFloat(mq.style.getPropertyValue("--speed")) * vueltas + "s");
-  });
 
   /* ---------- 23. Pausar animaciones fuera del viewport ----------
      Las animaciones CSS siguen corriendo aunque el elemento no se vea: sin
@@ -1774,9 +1605,9 @@
     ink.className = "nav-ink";
     ink.setAttribute("aria-hidden", "true");
     nav.appendChild(ink);
-    // Marcas va debajo de Servicios desde el 2026-11-12 (orden de Stökt: trabajos primero)
-    const alias = { marcas: "top", todos: "proyectos", preguntas: "contacto" };
-    const ids = ["top", "marcas", "proyectos", "servicios", "sobre-mi", "todos", "preguntas", "contacto"];
+    // Servicios antes que los trabajos desde el 2026-12-26
+    const alias = { marcas: "top", testimonios: "proyectos", como: "servicios", preguntas: "contacto" };
+    const ids = ["top", "marcas", "servicios", "proyectos", "testimonios", "como", "sobre-mi", "preguntas", "contacto"];
     const secs = ids.map((id) => document.getElementById(id)).filter(Boolean);
     let actual = "";
     const pintar = (id) => {
@@ -1819,10 +1650,6 @@
     if (document.fonts) document.fonts.ready.then(mover);
     calcular();
   })();
-  /* Tiras del celular: la tarjeta del medio la elige y la mueve previas.js.
-     21/11: este bloque marcaba otra (.activa) y pausaba sus videos; se pisaban. */
-  $$("#csFilter .af-chip").forEach((ch) => ch.addEventListener("click", () => $("#csGrid")?.scrollTo({ left: 0 })));
-
   /* ---------- Cinta de clientes en el celular: se arrastra y no frena ----------
      La cinta pasa a ser un scroll de verdad que avanza sola: el dedo la lleva
      para cualquier lado y, al soltar, sigue. Da la vuelta sin salto porque
@@ -1918,81 +1745,12 @@
       if (!a || !cel.matches) return;
       e.preventDefault(); e.stopImmediatePropagation();
       $("#menu")?.removeAttribute("open");
-      // un boton con data-tipo deja ese tipo elegido (el listener general no llega: lo frena este)
-      const chip = a.dataset.tipo && $(`.af-chip[data-val="${a.dataset.tipo}"]`);
-      if (chip && !chip.classList.contains("on")) chip.click();
       abrir(a);
     }, true);
     addEventListener("popstate", () => cerrar(true));
     addEventListener("keydown", (e) => { if (e.key === "Escape") cerrar(); });
     // quien llega con /#contacto (desde una pagina de servicio) la encuentra abierta
     if (cel.matches && location.hash === "#contacto") setTimeout(() => abrir(null), 500);
-  })();
-
-  /* ---------- La Previa: el video de la previa corre solo mientras se ve ----------
-     Se pide recien cuando el bloque se acerca; con movimiento reducido o
-     ahorro de datos queda la imagen quieta. */
-  (() => {
-    // tambien el de Marcador (apps a medida); en el celular baja la version chica
-    const vids = $$("video.previa-vid, video.app-vid"); // hay apps con foto en vez de video
-    if (!vids.length || reduced || navigator.connection?.saveData || !("IntersectionObserver" in window)) return;
-    const chico = matchMedia("(max-width: 720px)").matches;
-    const io = new IntersectionObserver((es) => es.forEach((e) => {
-      const v = e.target;
-      if (e.isIntersecting) {
-        if (!v.src) v.src = (chico && v.dataset.srcCel) || v.dataset.src;
-        v.play().catch(() => {});
-      } else if (!v.paused) v.pause();
-    }), { rootMargin: "200px 0px" });
-    vids.forEach((v) => io.observe(v));
-  })();
-
-  /* ---------- Un boton que lleva al formulario con el tipo ya elegido ---------- */
-  document.addEventListener("click", (e) => {
-    const a = e.target.closest && e.target.closest("a[data-tipo]");
-    if (!a) return;
-    const chip = $(`.af-chip[data-val="${a.dataset.tipo}"]`);
-    if (chip && !chip.classList.contains("on")) chip.click();
-  });
-
-  /* ---------- Todos los proyectos en pestanas ----------
-     Las categorias del pie (las genera portfolio.py) y Por salir al final. Sin JS la barra queda
-     escondida y se ven todos los paneles; una pestana sin panel (un bloque
-     que hoy no tiene casos) se saca. Flechas para moverse entre pestanas. */
-  (() => {
-    const todos = $("#todos"), barra = todos && $(".tabs", todos);
-    if (!barra) return;
-    const panel = (t) => document.getElementById(t.getAttribute("aria-controls"));
-    $$('[role="tab"]', barra).forEach((t) => {
-      const p = panel(t);
-      if (!p) { t.remove(); return; }
-      const n = $$(".demo", p).length + $$(".previa, .app", p).length;
-      const s = $(".tab-n", t); if (s && n) s.textContent = n;
-    });
-    const pestanas = $$('[role="tab"]', barra);
-    if (!pestanas.length) return;
-    const elegir = (t, foco) => {
-      pestanas.forEach((x) => {
-        const on = x === t;
-        x.setAttribute("aria-selected", String(on));
-        x.tabIndex = on ? 0 : -1;
-        panel(x).hidden = !on;
-      });
-      if (foco) t.focus();
-      revelarVisibles();
-    };
-    pestanas.forEach((t) => t.addEventListener("click", () => elegir(t)));
-    barra.addEventListener("keydown", (e) => {
-      const i = pestanas.indexOf(document.activeElement);
-      if (i < 0) return;
-      const j = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : e.key === "Home" ? 0 : e.key === "End" ? pestanas.length - 1 : null;
-      if (j === null) return;
-      e.preventDefault();
-      elegir(pestanas[(j + pestanas.length) % pestanas.length], true);
-    });
-    barra.hidden = false;
-    todos.classList.add("tabs-on");
-    elegir(pestanas[0]);
   })();
 
   /* ---------- Bio plegada en el celular: "Leer mas" ---------- */

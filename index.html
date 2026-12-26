@@ -38,8 +38,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;700&family=Geist+Mono:wght@400;700&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&text=ABCDEFGHIJKLMNOPQRSTUVWXYZ%C3%81%C3%89%C3%8D%C3%93%C3%9A%C3%91%20&display=swap">
 
-  <link rel="stylesheet" href="styles.css?v=20261226a">
-  <link rel="stylesheet" href="celular.css?v=20261226a" media="(max-width: 720px)">
+  <link rel="stylesheet" href="styles.css?v=20261226b">
+  <link rel="stylesheet" href="celular.css?v=20261226b" media="(max-width: 720px)">
 
   <!-- Tema inicial ANTES del primer paint (evita flash):
        localStorage manda; si no hay, respeta prefers-color-scheme. -->
@@ -172,8 +172,8 @@
         <a class="logo" href="#top">dt<b>/</b>system</a>
         <nav class="nav" aria-label="Principal" data-i18n-aria="nav">
           <a href="#top"><span class="nl"><span data-i18n="nav_inicio">Inicio</span><span aria-hidden="true" data-i18n="nav_inicio">Inicio</span></span></a>
-          <a href="#proyectos"><span class="nl"><span data-i18n="nav_proy">Proyectos</span><span aria-hidden="true" data-i18n="nav_proy">Proyectos</span></span></a>
           <a href="#servicios"><span class="nl"><span data-i18n="nav_prod">Servicios</span><span aria-hidden="true" data-i18n="nav_prod">Servicios</span></span></a>
+          <a href="#proyectos"><span class="nl"><span data-i18n="nav_proy">Proyectos</span><span aria-hidden="true" data-i18n="nav_proy">Proyectos</span></span></a>
           <a href="#sobre-mi"><span class="nl"><span data-i18n="nav_sobre">Sobre mí</span><span aria-hidden="true" data-i18n="nav_sobre">Sobre mí</span></span></a>
           <a href="#contacto"><span class="nl"><span data-i18n="nav_contacto">Contacto</span><span aria-hidden="true" data-i18n="nav_contacto">Contacto</span></span></a>
         </nav>
@@ -198,8 +198,8 @@
           </summary>
           <div class="menu-pop">
             <a href="#top" style="--i:0" data-i18n="nav_inicio">Inicio</a>
-            <a href="#proyectos" style="--i:1" data-i18n="nav_proy">Proyectos</a>
-            <a href="#servicios" style="--i:2" data-i18n="nav_prod">Servicios</a>
+            <a href="#servicios" style="--i:1" data-i18n="nav_prod">Servicios</a>
+            <a href="#proyectos" style="--i:2" data-i18n="nav_proy">Proyectos</a>
             <a href="#sobre-mi" style="--i:3" data-i18n="nav_sobre">Sobre mí</a>
             <a href="#contacto" style="--i:4" data-i18n="nav_contacto">Contacto</a>
             <div class="menu-redes">
@@ -257,10 +257,6 @@
       </div>
     </section>
 
-    <!-- ============ 8. CASOS — TRABAJO ENTREGADO ============
-         Grilla filtrable de proyectos reales. Cada card reusa .demo (misma
-         card que los demos de abajo); el filtro es por data-cat y se aplica
-         con el atributo `hidden` para no romper el flujo del grid. -->
     <!-- ============ CLIENTES: carrusel de una fila despues de la portada, como en wearestokt.com (18/11).
          Al pasar el mouse frena pero no se para (main.js, 25). ============ -->
     <section class="clientes-banda cl-carrusel" aria-label="Clientes" id="marcas">
@@ -270,96 +266,6 @@
       <div class="cl-cinta" aria-label="Algunos de mis clientes" data-i18n-aria="mk_aria">
         <ul class="cl-pista"><li><a href="https://melou.com.ar" target="_blank" rel="noopener" aria-label="melou"><span class="marca m-melou"></span></a></li><li><a href="https://baza.com.ar" target="_blank" rel="noopener" aria-label="BAZA"><span class="marca m-baza"></span></a></li><li><a href="https://canadahumeda.com.ar" target="_blank" rel="noopener" aria-label="Cañada Húmeda"><span class="marca m-canada"></span></a></li><li><a href="https://airesdesanlorenzo.com" target="_blank" rel="noopener" aria-label="Aires de San Lorenzo"><span class="marca m-aires"></span></a></li><li><a href="https://sauriumchukum.com" target="_blank" rel="noopener" aria-label="Saurium"><span class="marca m-saurium"></span></a></li><li><a href="https://edificiolatorre.com" target="_blank" rel="noopener" aria-label="Edificio La Torre"><span class="marca m-latorre"></span></a></li><li><a href="https://franciscomolins.com" target="_blank" rel="noopener" aria-label="Francisco Molins"><span class="marca m-molins"></span></a></li><li><span class="marca-par"><span class="marca m-bf"></span>BF Studio</span></li><li><a href="https://mavenz.com.ar" target="_blank" rel="noopener" aria-label="MAVENZ"><span class="marca m-mavenz"></span></a></li><li><a href="https://josicompagnucci.com" target="_blank" rel="noopener" aria-label="Josi Compagnucci"><span class="marca m-josi"></span></a></li><li><span class="marca m-retazos" role="img" aria-label="RETAZOS"></span></li></ul>
         <ul class="cl-pista" aria-hidden="true" inert><li><a href="https://melou.com.ar" target="_blank" rel="noopener" aria-label="melou"><span class="marca m-melou"></span></a></li><li><a href="https://baza.com.ar" target="_blank" rel="noopener" aria-label="BAZA"><span class="marca m-baza"></span></a></li><li><a href="https://canadahumeda.com.ar" target="_blank" rel="noopener" aria-label="Cañada Húmeda"><span class="marca m-canada"></span></a></li><li><a href="https://airesdesanlorenzo.com" target="_blank" rel="noopener" aria-label="Aires de San Lorenzo"><span class="marca m-aires"></span></a></li><li><a href="https://sauriumchukum.com" target="_blank" rel="noopener" aria-label="Saurium"><span class="marca m-saurium"></span></a></li><li><a href="https://edificiolatorre.com" target="_blank" rel="noopener" aria-label="Edificio La Torre"><span class="marca m-latorre"></span></a></li><li><a href="https://franciscomolins.com" target="_blank" rel="noopener" aria-label="Francisco Molins"><span class="marca m-molins"></span></a></li><li><span class="marca-par"><span class="marca m-bf"></span>BF Studio</span></li><li><a href="https://mavenz.com.ar" target="_blank" rel="noopener" aria-label="MAVENZ"><span class="marca m-mavenz"></span></a></li><li><a href="https://josicompagnucci.com" target="_blank" rel="noopener" aria-label="Josi Compagnucci"><span class="marca m-josi"></span></a></li><li><span class="marca m-retazos" role="img" aria-label="RETAZOS"></span></li></ul>
-      </div>
-    </section>
-
-    <section id="proyectos">
-      <div class="wrap">
-        <div class="sec-head dest-head" data-rv="fade">
-          <p class="cl-rotulo"><span class="cl-izq"><span aria-hidden="true">( </span><span data-i18n="dest_rot">Trabajos destacados</span><span aria-hidden="true"> ) ↓</span></span></p>
-          <h2 class="h2" data-i18n="cs_h">Buenas ideas, en marcha.</h2>
-        </div>
-
-        <!-- Trabajos destacados (como el "Featured work" de wearestokt.com): cada
-             sitio real pegado en una escena generada con Higgsfield
-             (scripts/escena.py) y las tarjetas se apilan al bajar -->
-        <div class="dest" id="dest">
-          <a class="dest-card" style="--i:0;--fx:51%" href="https://edificiolatorre.com" target="_blank" rel="noopener" data-cursor="Visitar ↗" data-cursor-en="Visit ↗">
-            <picture><source media="(max-width: 720px)" srcset="assets/casos/escena-latorre-vert.jpg" width="1100" height="1637"><img src="assets/casos/escena-latorre.jpg?v=2" srcset="assets/casos/escena-latorre-cel.jpg?v=2 800w, assets/casos/escena-latorre.jpg?v=2 1600w" sizes="(max-width: 980px) 100vw, 1320px" width="1600" height="905" alt="Edificio La Torre en pantalla" loading="lazy" decoding="async"></picture>
-            <div class="dest-info"><h3>Edificio La Torre</h3><small data-i18n="c13s">Emprendimiento inmobiliario · Salta</small></div>
-            <span class="dest-ver" aria-hidden="true">↗</span>
-          </a>
-          <a class="dest-card" style="--i:1;--fx:50%" href="https://melou.com.ar" target="_blank" rel="noopener" data-cursor="Visitar ↗" data-cursor-en="Visit ↗">
-            <picture><source media="(max-width: 720px)" srcset="assets/casos/escena-melou-vert.jpg" width="1100" height="1637"><img src="assets/casos/escena-melou.jpg" srcset="assets/casos/escena-melou-cel.jpg 800w, assets/casos/escena-melou.jpg 1600w" sizes="(max-width: 980px) 100vw, 1320px" width="1600" height="905" alt="melou. en pantalla" loading="lazy" decoding="async"></picture>
-            <div class="dest-info"><h3>melou.</h3><small data-i18n="c1s">Web + reservas · retiros en Salta</small></div>
-            <span class="dest-ver" aria-hidden="true">↗</span>
-          </a>
-          <a class="dest-card" style="--i:2;--fx:50%" href="https://baza.com.ar" target="_blank" rel="noopener" data-cursor="Visitar ↗" data-cursor-en="Visit ↗">
-            <picture><source media="(max-width: 720px)" srcset="assets/casos/escena-baza-vert.jpg" width="1100" height="1637"><img src="assets/casos/escena-baza.jpg" srcset="assets/casos/escena-baza-cel.jpg 800w, assets/casos/escena-baza.jpg 1600w" sizes="(max-width: 980px) 100vw, 1320px" width="1600" height="905" alt="BAZA en pantalla" loading="lazy" decoding="async"></picture>
-            <div class="dest-info"><h3>BAZA</h3><small data-i18n="c2s">Tienda a medida · atelier de cuero</small></div>
-            <span class="dest-ver" aria-hidden="true">↗</span>
-          </a>
-          <a class="dest-card" style="--i:3;--fx:62%" href="https://franciscomolins.com" target="_blank" rel="noopener" data-cursor="Visitar ↗" data-cursor-en="Visit ↗">
-            <picture><source media="(max-width: 720px)" srcset="assets/casos/escena-fmolins-vert.jpg" width="1100" height="1637"><img src="assets/casos/escena-fmolins.jpg" srcset="assets/casos/escena-fmolins-cel.jpg 800w, assets/casos/escena-fmolins.jpg 1600w" sizes="(max-width: 980px) 100vw, 1320px" width="1600" height="905" alt="Francisco Molins en pantalla" loading="lazy" decoding="async"></picture>
-            <div class="dest-info"><h3>Francisco Molins</h3><small data-i18n="c14s">Portal inmobiliario · Salta</small></div>
-            <span class="dest-ver" aria-hidden="true">↗</span>
-          </a>
-          <a class="dest-card" style="--i:4;--fx:36%" href="https://sauriumchukum.com" target="_blank" rel="noopener" data-cursor="Visitar ↗" data-cursor-en="Visit ↗">
-            <picture><source media="(max-width: 720px)" srcset="assets/casos/escena-saurium-vert.jpg" width="1100" height="1637"><img src="assets/casos/escena-saurium.jpg" srcset="assets/casos/escena-saurium-cel.jpg 800w, assets/casos/escena-saurium.jpg 1600w" sizes="(max-width: 980px) 100vw, 1320px" width="1600" height="905" alt="Saurium en pantalla" loading="lazy" decoding="async"></picture>
-            <div class="dest-info"><h3>Saurium</h3><small data-i18n="c16s">Chukum de Yucatán · bilingüe</small></div>
-            <span class="dest-ver" aria-hidden="true">↗</span>
-          </a>
-          <a class="dest-card" style="--i:5;--fx:58%" href="https://edificiolatorre.com/3d/" target="_blank" rel="noopener" data-cursor="Recorrer ↗" data-cursor-en="Explore ↗">
-            <img class="d3" src="assets/casos/escena-latorre3d.jpg" srcset="assets/casos/escena-latorre3d-cel.jpg 800w, assets/casos/escena-latorre3d.jpg 1600w" sizes="(max-width: 980px) 100vw, 1320px" width="1600" height="905" alt="La maqueta 3D del Edificio La Torre en pantalla" loading="lazy" decoding="async">
-            <div class="dest-info"><h3>La Torre en 3D</h3><small data-i18n="c3d1">Maqueta 3D con el estado de cada unidad</small></div>
-            <span class="dest-ver" aria-hidden="true">↗</span>
-          </a>
-        </div>
-        <div class="dest-pie"><a class="btn btn-sec" href="/proyectos/" data-i18n="cs_mas">Ver todos los proyectos</a></div>
-      </div>
-    </section>
-    </div>
-
-    <!-- ============ 4. MOBILE SHOWCASE ============ -->
-    <section class="mobile-sec">
-      <div class="mobile-head wrap">
-        <h2 class="h2 h2-quieto" data-i18n="mob_h">Hechas primero para el celular.</h2>
-      </div>
-
-      <!-- Marquee infinito: el track se duplica con aria-hidden="true"
-           y anima translateX(-100%) → loop perfecto sin salto. -->
-      <div class="marquee" style="--speed: 10s;">
-        <div class="mtrack">
-          <div class="phone"><img src="assets/mobile-1.jpg" width="360" height="780" alt="melou en el celular" loading="lazy"></div>
-          <div class="phone"><img src="assets/mobile-5.jpg" width="360" height="780" alt="Edificio La Torre en el celular" loading="lazy"></div>
-          <div class="phone"><img src="assets/mobile-2.jpg" width="360" height="780" alt="Tienda BAZA en el celular" loading="lazy"></div>
-          <div class="phone"><img src="assets/mobile-9.jpg" width="360" height="780" alt="Cañada Húmeda en el celular" loading="lazy"></div>
-          <div class="phone"><img src="assets/mobile-10.jpg" width="360" height="780" alt="MAVENZ en el celular" loading="lazy"></div>
-        </div>
-        <div class="mtrack" aria-hidden="true" inert>
-          <div class="phone"><img src="assets/mobile-1.jpg" width="360" height="780" alt="melou en el celular" loading="lazy"></div>
-          <div class="phone"><img src="assets/mobile-5.jpg" width="360" height="780" alt="Edificio La Torre en el celular" loading="lazy"></div>
-          <div class="phone"><img src="assets/mobile-2.jpg" width="360" height="780" alt="Tienda BAZA en el celular" loading="lazy"></div>
-          <div class="phone"><img src="assets/mobile-9.jpg" width="360" height="780" alt="Cañada Húmeda en el celular" loading="lazy"></div>
-          <div class="phone"><img src="assets/mobile-10.jpg" width="360" height="780" alt="MAVENZ en el celular" loading="lazy"></div>
-        </div>
-      </div>
-      <!-- Segunda fila: otros sitios, dirección opuesta y velocidad distinta -->
-      <div class="marquee rev" style="--speed: 13s;">
-        <div class="mtrack">
-          <div class="phone"><img src="assets/mobile-7.jpg?v=2" width="360" height="780" alt="Saurium en el celular" loading="lazy"></div>
-          <div class="phone"><img src="assets/mobile-8.jpg" width="360" height="780" alt="Portal de Francisco Molins en el celular" loading="lazy"></div>
-          <div class="phone"><img src="assets/mobile-4.jpg" width="360" height="780" alt="Aires de San Lorenzo en el celular" loading="lazy"></div>
-          <div class="phone"><img src="assets/mobile-11.jpg" width="360" height="780" alt="Josi Compagnucci en el celular" loading="lazy"></div>
-          <div class="phone"><img src="assets/mobile-12.jpg" width="360" height="780" alt="RETAZOS en el celular" loading="lazy"></div>
-        </div>
-        <div class="mtrack" aria-hidden="true" inert>
-          <div class="phone"><img src="assets/mobile-7.jpg?v=2" width="360" height="780" alt="Saurium en el celular" loading="lazy"></div>
-          <div class="phone"><img src="assets/mobile-8.jpg" width="360" height="780" alt="Portal de Francisco Molins en el celular" loading="lazy"></div>
-          <div class="phone"><img src="assets/mobile-4.jpg" width="360" height="780" alt="Aires de San Lorenzo en el celular" loading="lazy"></div>
-          <div class="phone"><img src="assets/mobile-11.jpg" width="360" height="780" alt="Josi Compagnucci en el celular" loading="lazy"></div>
-          <div class="phone"><img src="assets/mobile-12.jpg" width="360" height="780" alt="RETAZOS en el celular" loading="lazy"></div>
-        </div>
       </div>
     </section>
 
@@ -498,15 +404,89 @@
             </div>
           </article>
         </div>
-        <!-- Lo técnico alrededor de la web: solo lo que David hace de verdad -->
-        <p class="srv-it" data-rv="fade" data-i18n="srv_it"><b>También me ocupo de la parte técnica:</b> dominio y correos propios, Microsoft 365 o Google Workspace, copias de seguridad y accesos.</p>
+      </div>
+    </section>
+
+    <!-- ============ TRABAJOS DESTACADOS ============ -->
+    <section id="proyectos">
+      <div class="wrap">
+        <div class="sec-head dest-head" data-rv="fade">
+          <p class="cl-rotulo"><span class="cl-izq"><span aria-hidden="true">( </span><span data-i18n="dest_rot">Trabajos destacados</span><span aria-hidden="true"> ) ↓</span></span></p>
+          <h2 class="h2" data-i18n="cs_h">Buenas ideas, en marcha.</h2>
+        </div>
+
+        <!-- Trabajos destacados (como el "Featured work" de wearestokt.com): cada
+             sitio real pegado en una escena generada con Higgsfield
+             (scripts/escena.py) y las tarjetas se apilan al bajar -->
+        <div class="dest" id="dest">
+          <a class="dest-card" style="--i:0;--fx:51%" href="https://edificiolatorre.com" target="_blank" rel="noopener" data-cursor="Visitar ↗" data-cursor-en="Visit ↗">
+            <picture><source media="(max-width: 720px)" srcset="assets/casos/escena-latorre-vert.jpg" width="1100" height="1637"><img src="assets/casos/escena-latorre.jpg?v=2" srcset="assets/casos/escena-latorre-cel.jpg?v=2 800w, assets/casos/escena-latorre.jpg?v=2 1600w" sizes="(max-width: 980px) 100vw, 1320px" width="1600" height="905" alt="Edificio La Torre en pantalla" loading="lazy" decoding="async"></picture>
+            <div class="dest-info"><h3>Edificio La Torre</h3><small data-i18n="c13s">Emprendimiento inmobiliario · Salta</small><p class="dest-linea" data-i18n="d_latorre">El comprador recorre el edificio en 3D y ve qué unidad está libre.</p></div>
+            <span class="dest-ver" aria-hidden="true">↗</span>
+          </a>
+          <a class="dest-card" style="--i:1;--fx:50%" href="https://baza.com.ar" target="_blank" rel="noopener" data-cursor="Visitar ↗" data-cursor-en="Visit ↗">
+            <picture><source media="(max-width: 720px)" srcset="assets/casos/escena-baza-vert.jpg" width="1100" height="1637"><img src="assets/casos/escena-baza.jpg" srcset="assets/casos/escena-baza-cel.jpg 800w, assets/casos/escena-baza.jpg 1600w" sizes="(max-width: 980px) 100vw, 1320px" width="1600" height="905" alt="BAZA en pantalla" loading="lazy" decoding="async"></picture>
+            <div class="dest-info"><h3>BAZA</h3><small data-i18n="c2s">Tienda a medida · atelier de cuero</small><p class="dest-linea" data-i18n="d_baza">Prendas de cuero hechas a mano en Salta, con tienda propia y envíos a todo el mundo.</p></div>
+            <span class="dest-ver" aria-hidden="true">↗</span>
+          </a>
+          <a class="dest-card" style="--i:2;--fx:62%" href="https://franciscomolins.com" target="_blank" rel="noopener" data-cursor="Visitar ↗" data-cursor-en="Visit ↗">
+            <picture><source media="(max-width: 720px)" srcset="assets/casos/escena-fmolins-vert.jpg" width="1100" height="1637"><img src="assets/casos/escena-fmolins.jpg" srcset="assets/casos/escena-fmolins-cel.jpg 800w, assets/casos/escena-fmolins.jpg 1600w" sizes="(max-width: 980px) 100vw, 1320px" width="1600" height="905" alt="Francisco Molins en pantalla" loading="lazy" decoding="async"></picture>
+            <div class="dest-info"><h3>Francisco Molins</h3><small data-i18n="c14s">Portal inmobiliario · Salta</small><p class="dest-linea" data-i18n="d_molins">Cada propiedad se busca por tipo y se consulta por WhatsApp con un toque.</p></div>
+            <span class="dest-ver" aria-hidden="true">↗</span>
+          </a>
+          <a class="dest-card" style="--i:3;--fx:36%" href="https://sauriumchukum.com" target="_blank" rel="noopener" data-cursor="Visitar ↗" data-cursor-en="Visit ↗">
+            <picture><source media="(max-width: 720px)" srcset="assets/casos/escena-saurium-vert.jpg" width="1100" height="1637"><img src="assets/casos/escena-saurium.jpg" srcset="assets/casos/escena-saurium-cel.jpg 800w, assets/casos/escena-saurium.jpg 1600w" sizes="(max-width: 980px) 100vw, 1320px" width="1600" height="905" alt="Saurium en pantalla" loading="lazy" decoding="async"></picture>
+            <div class="dest-info"><h3>Saurium</h3><small data-i18n="c16s">Chukum de Yucatán · bilingüe</small><p class="dest-linea" data-i18n="d_saurium">Se elige el acabado y se lo ve en una fachada, una alberca o un baño antes de pedir la muestra.</p></div>
+            <span class="dest-ver" aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div class="dest-pie"><a class="btn btn-sec" href="/proyectos/" data-i18n="cs_mas">Ver todos los proyectos</a></div>
+      </div>
+    </section>
+    </div>
+
+
+    <!-- ============ TESTIMONIOS (18/11, como los de wearestokt.com) ============
+         Se arma con el JSON de abajo. Vacio, la seccion no se muestra. Cada uno:
+         {"texto": "...", "nombre": "...", "rol": "Negocio · Ciudad", "url": "https://... (opcional)"}
+         Solo textos reales, con el nombre y el permiso de cada cliente. Para ver
+         como queda con ejemplos marcados: /?muestra=testimonios -->
+    <section id="testimonios" class="testi-sec" hidden>
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="h2 testi-h"><span data-i18n="testi_h">No lo digo yo</span><span class="ast" aria-hidden="true">*</span></h2>
+          <span class="astnote" data-i18n="testi_ast">*Lo dicen mis clientes</span>
+        </div>
+      </div>
+      <div class="testi-pista" tabindex="0" role="region" aria-label="Testimonios" data-i18n-aria="testi_pista"></div>
+      <script type="application/json" id="testiDatos">[]</script>
+    </section>
+
+    <!-- ============ CÓMO TRABAJO Y PRECIO (26/12) ============
+         Los precios se arman con el JSON de abajo. Vacío, no se muestran. Cada uno:
+         {"es": "Página web", "en": "Website", "desde": "USD 000", "nota": "...", "nota_en": "..."}
+         Solo montos que haya dado David. Para ver cómo quedan con ejemplos: /?muestra=precios -->
+    <section id="como" class="como-sec">
+      <div class="wrap">
+        <div class="sec-head" data-rv="up">
+          <h2 class="h2" data-i18n="como_h">Cómo trabajo.</h2>
+          <p class="sub" data-i18n="como_sub">Sabés cuánto sale y cuándo está antes de empezar.</p>
+        </div>
+        <ol class="svc-pasos como-pasos" data-rv="up">
+          <li><span class="svc-n" aria-hidden="true">01</span><h3 data-i18n="como_1h">Charla inicial</h3><p data-i18n="como_1">Me contás qué necesitás, por videollamada o por WhatsApp.</p></li>
+          <li><span class="svc-n" aria-hidden="true">02</span><h3 data-i18n="como_2h">Presupuesto por etapas</h3><p data-i18n="como_2">Qué incluye, qué no, el plazo de cada etapa y el pago en tres partes.</p></li>
+          <li><span class="svc-n" aria-hidden="true">03</span><h3 data-i18n="como_3h">Diseño y desarrollo</h3><p data-i18n="como_3">Al cerrar cada etapa ves esa parte funcionando.</p></li>
+          <li><span class="svc-n" aria-hidden="true">04</span><h3 data-i18n="como_4h">Entrega y soporte</h3><p data-i18n="como_4">Te dejo todo andando y te muestro cómo usarlo. Si querés, sigo con un abono mensual.</p></li>
+        </ol>
+        <ul class="precios" id="precios" hidden></ul>
+        <script type="application/json" id="preciosDatos">[]</script>
         <div class="srv-pedir" data-rv="up">
           <p data-i18n="pedir_t">¿Tenés algo en mente? Te paso un presupuesto por etapas.</p>
           <a class="pill pill-oscuro" href="#contacto"><span class="pill-txt"><span data-i18n="pedir_cta">Pedir presupuesto</span></span><svg class="pill-fl" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
+        <p class="srv-it" data-rv="fade" data-i18n="srv_it"><b>También me ocupo de la parte técnica:</b> dominio y correos propios, Microsoft 365 o Google Workspace, copias de seguridad y accesos.</p>
       </div>
     </section>
-
 
     <!-- ============ 7. SOBRE MÍ — BENTO GRID (franja invertida estilo Stökt) ============ -->
     <section class="bento-sec" id="sobre-mi">
@@ -584,419 +564,6 @@
               </div>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ TESTIMONIOS (18/11, como los de wearestokt.com) ============
-         Se arma con el JSON de abajo. Vacio, la seccion no se muestra. Cada uno:
-         {"texto": "...", "nombre": "...", "rol": "Negocio · Ciudad", "url": "https://... (opcional)"}
-         Solo textos reales, con el nombre y el permiso de cada cliente. Para ver
-         como queda con ejemplos marcados: /?muestra=testimonios -->
-    <section id="testimonios" class="testi-sec" hidden>
-      <div class="wrap">
-        <div class="sec-head">
-          <h2 class="h2 testi-h"><span data-i18n="testi_h">No lo digo yo</span><span class="ast" aria-hidden="true">*</span></h2>
-          <span class="astnote" data-i18n="testi_ast">*Lo dicen mis clientes</span>
-        </div>
-      </div>
-      <div class="testi-pista" tabindex="0" role="region" aria-label="Testimonios" data-i18n-aria="testi_pista"></div>
-      <script type="application/json" id="testiDatos">[]</script>
-    </section>
-
-    <!-- ============ 8a. TODOS LOS PROYECTOS ============
-         Pedido de David (grabación del 12/11, 14:30): la grilla completa, lo
-         que está por salir, los sistemas y el 3D van al final, antes de las
-         preguntas. Arriba quedan solo los destacados que se apilan. -->
-    <section id="todos" class="todos-sec">
-      <div class="wrap">
-        <div class="sec-head" data-rv="fade">
-          <h2 class="h2" data-i18n="cs_todos">Todos los proyectos.</h2>
-          <p class="sub" data-i18n="cs_sub">Webs, sistemas, juegos y apps.</p>
-        </div>
-
-
-        <div class="tabs" role="tablist" aria-label="Proyectos por tipo" data-i18n-aria="tabs" hidden>
-          <!-- TABS:INICIO -->
-          <button class="tab" type="button" role="tab" id="t-web" aria-controls="p-web" aria-selected="true"><span data-i18n="tab_web">Diseño web</span><span class="tab-n"></span></button>
-          <button class="tab" type="button" role="tab" id="t-tienda" aria-controls="p-tienda" aria-selected="false" tabindex="-1"><span data-i18n="tab_tienda">Tiendas online</span><span class="tab-n"></span></button>
-          <button class="tab" type="button" role="tab" id="t-sys" aria-controls="p-sys" aria-selected="false" tabindex="-1"><span data-i18n="tab_sys">Sistemas de gestión</span><span class="tab-n"></span></button>
-          <button class="tab" type="button" role="tab" id="t-juegos" aria-controls="p-juegos" aria-selected="false" tabindex="-1"><span data-i18n="tab_juegos">Apps y juegos</span><span class="tab-n"></span></button>
-          <button class="tab" type="button" role="tab" id="t-wip" aria-controls="p-wip" aria-selected="false" tabindex="-1"><span data-i18n="tab_wip">Por salir</span><span class="tab-n"></span></button>
-          <!-- TABS:FIN -->
-        </div>
-
-        <div class="tab-panel" id="p-web" role="tabpanel" aria-labelledby="t-web">
-
-        <div class="af-chips cs-filter" id="csFilter" role="group" aria-label="Filtrar proyectos por tipo" data-i18n-aria="cs_filtro">
-          <button type="button" aria-pressed="true" class="af-chip on" data-f="all" data-i18n="cs_f0">Todos</button>
-          <button type="button" aria-pressed="false" class="af-chip" data-f="web" data-i18n="cs_f1">Webs y tiendas</button>
-          <button type="button" aria-pressed="false" class="af-chip" data-f="sys" data-i18n="cs_f2">Sistemas de gestión</button>
-          <button type="button" aria-pressed="false" class="af-chip" data-f="app" data-i18n="cs_f3">Apps móviles</button>
-          <button type="button" aria-pressed="false" class="af-chip" data-f="ia" data-i18n="cs_f4">Automatizaciones</button>
-        </div>
-
-        <div class="demo-grid cs-grid" id="csGrid">
-          <!-- CASOS:INICIO -->
-          <a class="demo" data-cat="web" data-cursor="Visitar ↗" data-cursor-en="Visit ↗" href="https://edificiolatorre.com" target="_blank" rel="noopener">
-            <div class="demo-shot" data-full="assets/casos/full-latorre.webp?v=aa67352b"><img src="assets/casos/case-latorre.jpg?v=7a1bacd9" width="960" height="600" alt="Sitio del Edificio La Torre, emprendimiento inmobiliario en Salta" loading="lazy"></div>
-            <div class="demo-info">
-              <div><h3>Edificio La Torre</h3><small data-i18n="c13s">Emprendimiento inmobiliario · Salta</small></div>
-              <span class="live"><i aria-hidden="true"></i> <span data-i18n="st_live">En línea</span></span>
-              <span class="demo-ir" aria-hidden="true">↗</span>
-            </div>
-            <div class="demo-ov" aria-hidden="true"><span>Visitar ↗</span></div>
-          </a>
-
-          <a class="demo" data-cat="web" data-cursor="Visitar ↗" data-cursor-en="Visit ↗" href="https://franciscomolins.com" target="_blank" rel="noopener">
-            <div class="demo-shot" data-full="assets/casos/full-fmolins.webp?v=e84d4769"><img src="assets/casos/case-fmolins.jpg?v=547396c5" width="960" height="600" alt="Portal inmobiliario de Francisco Molins, en Salta" loading="lazy"></div>
-            <div class="demo-info">
-              <div><h3>Francisco Molins</h3><small data-i18n="c14s">Portal inmobiliario · Salta</small></div>
-              <span class="live"><i aria-hidden="true"></i> <span data-i18n="st_live">En línea</span></span>
-              <span class="demo-ir" aria-hidden="true">↗</span>
-            </div>
-            <div class="demo-ov" aria-hidden="true"><span>Visitar ↗</span></div>
-          </a>
-
-          <a class="demo" data-cat="web" data-cursor="Visitar ↗" data-cursor-en="Visit ↗" href="https://lopezpropiedades.com" target="_blank" rel="noopener">
-            <div class="demo-shot" data-full="assets/casos/full-lpz.webp?v=9b31a743"><img src="assets/casos/case-lpz.jpg?v=3efde9db" width="960" height="600" alt="Portal inmobiliario de López Propiedades, en Salta" loading="lazy"></div>
-            <div class="demo-info">
-              <div><h3>López Propiedades</h3><small data-i18n="c19s">Portal inmobiliario conectado al sistema · Salta</small></div>
-              <span class="live"><i aria-hidden="true"></i> <span data-i18n="st_live">En línea</span></span>
-              <span class="demo-ir" aria-hidden="true">↗</span>
-            </div>
-            <div class="demo-ov" aria-hidden="true"><span>Visitar ↗</span></div>
-          </a>
-
-          <a class="demo" data-cat="web" data-cursor="Visitar ↗" data-cursor-en="Visit ↗" href="https://melou.com.ar" target="_blank" rel="noopener">
-            <div class="demo-shot" data-full="assets/casos/full-melou.webp?v=b7fc7817"><img src="assets/casos/case-melou.jpg?v=0babf257" width="960" height="600" alt="Sitio de melou, retiros de bienestar en Salta" loading="lazy"></div>
-            <div class="demo-info">
-              <div><h3>melou.</h3><small data-i18n="c1s">Web + reservas · retiros en Salta</small></div>
-              <span class="live"><i aria-hidden="true"></i> <span data-i18n="st_live">En línea</span></span>
-              <span class="demo-ir" aria-hidden="true">↗</span>
-            </div>
-            <div class="demo-ov" aria-hidden="true"><span>Visitar ↗</span></div>
-          </a>
-
-          <a class="demo" data-cat="web" data-cursor="Visitar ↗" data-cursor-en="Visit ↗" href="https://sauriumchukum.com" target="_blank" rel="noopener">
-            <div class="demo-shot" data-full="assets/casos/full-saurium.webp?v=1b5850b9"><img src="assets/casos/case-saurium.jpg?v=98c7b17d" width="960" height="600" alt="Sitio de Saurium, recubrimiento de chukum de la península de Yucatán" loading="lazy"></div>
-            <div class="demo-info">
-              <div><h3>Saurium</h3><small data-i18n="c16s">Chukum de Yucatán · bilingüe</small></div>
-              <span class="live"><i aria-hidden="true"></i> <span data-i18n="st_live">En línea</span></span>
-              <span class="demo-ir" aria-hidden="true">↗</span>
-            </div>
-            <div class="demo-ov" aria-hidden="true"><span>Visitar ↗</span></div>
-          </a>
-
-          <a class="demo" data-cat="web" data-cursor="Visitar ↗" data-cursor-en="Visit ↗" href="https://canadahumeda.com.ar" target="_blank" rel="noopener">
-            <div class="demo-shot" data-full="assets/casos/full-canada.webp?v=51283b89"><img src="assets/casos/case-canada.jpg?v=b44ed54e" width="960" height="600" alt="Sitio institucional de Cañada Húmeda, grupo agroindustrial de Salta" loading="lazy"></div>
-            <div class="demo-info">
-              <div><h3>Cañada Húmeda</h3><small data-i18n="c4s">Institucional trilingüe · agro</small></div>
-              <span class="live"><i aria-hidden="true"></i> <span data-i18n="st_live">En línea</span></span>
-              <span class="demo-ir" aria-hidden="true">↗</span>
-            </div>
-            <div class="demo-ov" aria-hidden="true"><span>Visitar ↗</span></div>
-          </a>
-
-          <a class="demo" data-cat="web" data-cursor="Visitar ↗" data-cursor-en="Visit ↗" href="https://airesdesanlorenzo.com" target="_blank" rel="noopener">
-            <div class="demo-shot" data-full="assets/casos/full-aires.webp?v=b2eb02fd"><img src="assets/casos/case-aires.jpg?v=c4a30ad7" width="960" height="600" alt="Landing de Aires de San Lorenzo, barrio privado en Salta" loading="lazy"></div>
-            <div class="demo-info">
-              <div><h3>Aires de San Lorenzo</h3><small data-i18n="c5s">Barrio privado · inmobiliario</small></div>
-              <span class="live"><i aria-hidden="true"></i> <span data-i18n="st_live">En línea</span></span>
-              <span class="demo-ir" aria-hidden="true">↗</span>
-            </div>
-            <div class="demo-ov" aria-hidden="true"><span>Visitar ↗</span></div>
-          </a>
-
-          <a class="demo" data-cat="web" data-cursor="Visitar ↗" data-cursor-en="Visit ↗" href="https://casaporalodge.com" target="_blank" rel="noopener">
-            <div class="demo-shot" data-full="assets/casos/full-casapora.webp?v=407c8c02"><img src="assets/casos/case-casapora.jpg?v=a28f0262" width="960" height="600" alt="Sitio de Casa Porã, lodge de campo en San Javier, Misiones" loading="lazy"></div>
-            <div class="demo-info">
-              <div><h3>Casa Porã</h3><small data-i18n="c20s">Lodge de campo · Misiones</small></div>
-              <span class="live"><i aria-hidden="true"></i> <span data-i18n="st_live">En línea</span></span>
-              <span class="demo-ir" aria-hidden="true">↗</span>
-            </div>
-            <div class="demo-ov" aria-hidden="true"><span>Visitar ↗</span></div>
-          </a>
-
-          <a class="demo" data-cat="web" data-cursor="Visitar ↗" data-cursor-en="Visit ↗" href="https://plbasesores.com" target="_blank" rel="noopener">
-            <div class="demo-shot" data-full="assets/casos/full-plb.webp?v=2c2b29ba"><img src="assets/casos/case-plb.jpg?v=ba763f05" width="960" height="600" alt="Sitio de Grupo PLB, asesores de seguros en Salta" loading="lazy"></div>
-            <div class="demo-info">
-              <div><h3>Grupo PLB</h3><small data-i18n="c21s">Asesores de seguros · Salta</small></div>
-              <span class="live"><i aria-hidden="true"></i> <span data-i18n="st_live">En línea</span></span>
-              <span class="demo-ir" aria-hidden="true">↗</span>
-            </div>
-            <div class="demo-ov" aria-hidden="true"><span>Visitar ↗</span></div>
-          </a>
-
-          <!-- En trabajo: va sin link hasta que se publique. -->
-          <a class="demo" data-cat="web" data-cursor="Visitar ↗" data-cursor-en="Visit ↗" href="https://mavenz.com.ar" target="_blank" rel="noopener">
-            <div class="demo-shot" data-full="assets/casos/full-mavenz.webp?v=d2265b4c"><img src="assets/casos/case-mavenz.jpg?v=20aac0e6" width="960" height="600" alt="Vista previa del sitio de MAVENZ, comercializadora inmobiliaria de Salta" loading="lazy"></div>
-            <div class="demo-info">
-              <div><h3>MAVENZ</h3><small data-i18n="c12s">Comercializadora inmobiliaria · Salta</small></div>
-              <span class="live"><i aria-hidden="true"></i> <span data-i18n="st_live">En línea</span></span>
-              <span class="demo-ir" aria-hidden="true">↗</span>
-            </div>
-            <div class="demo-ov" aria-hidden="true"><span>Visitar ↗</span></div>
-          </a>
-
-          <a class="demo" data-cat="web" data-cursor="Visitar ↗" data-cursor-en="Visit ↗" href="https://juangnarra.dtsystem.com.ar" target="_blank" rel="noopener">
-            <div class="demo-shot" data-full="assets/casos/full-juangnarra.webp?v=a477f1ca"><img src="assets/casos/case-juangnarra.jpg?v=e55b56a5" width="960" height="600" alt="Sitio personal de Juan Gnarra, periodista y locutor, con su podcast y sus escritos" loading="lazy"></div>
-            <div class="demo-info">
-              <div><h3>Juan Gnarra</h3><small data-i18n="c32s">Periodista y locutor · podcast</small></div>
-              <span class="live"><i aria-hidden="true"></i> <span data-i18n="st_live">En línea</span></span>
-              <span class="demo-ir" aria-hidden="true">↗</span>
-            </div>
-            <div class="demo-ov" aria-hidden="true"><span>Visitar ↗</span></div>
-          </a>
-
-          <a class="demo" data-cat="web" data-cursor="Recorrer ↗" data-cursor-en="Explore ↗" href="https://edificiolatorre.com/3d/" target="_blank" rel="noopener">
-            <div class="demo-shot"><img src="assets/casos/case-latorre-3d.jpg?v=15d3122e" width="960" height="600" alt="Maqueta 3D del Edificio La Torre, con vistas de cámara y el estado de cada unidad" loading="lazy"></div>
-            <div class="demo-info">
-              <div><h3>La Torre en 3D</h3><small data-i18n="c3d1">Maqueta 3D con el estado de cada unidad</small></div>
-              <span class="live"><i aria-hidden="true"></i> <span data-i18n="st_live">En línea</span></span>
-              <span class="demo-ir" aria-hidden="true">↗</span>
-            </div>
-            <div class="demo-ov" aria-hidden="true"><span>Recorrer ↗</span></div>
-          </a>
-          <!-- CASOS:FIN -->
-        </div>
-        <button class="btn btn-sec cs-mas" id="csMas" type="button" hidden data-i18n="cs_mas">Ver todos los proyectos</button>
-        </div>
-
-        <!-- BLOQUES:INICIO -->
-        <div class="tab-panel" id="p-tienda" role="tabpanel" aria-labelledby="t-tienda">
-        <div class="sys-head" data-rv="fade">
-          <h3 class="sys-h" data-i18n="tienda_h">Tiendas online</h3>
-          <p class="sub" data-i18n="tienda_sub">Tiendas en línea y tiendas que estoy armando ahora.</p>
-        </div>
-        <div class="demo-grid cs-grid sys-grid" id="tiendaGrid">
-          <a class="demo" data-cat="web" data-cursor="Visitar ↗" data-cursor-en="Visit ↗" href="https://baza.com.ar" target="_blank" rel="noopener">
-            <div class="demo-shot" data-full="assets/casos/full-baza.webp?v=14bb727f"><img src="assets/casos/case-baza.jpg?v=701b2541" width="960" height="600" alt="Tienda online de BAZA, atelier de cuero de Salta" loading="lazy"></div>
-            <div class="demo-info">
-              <div><h3>BAZA</h3><small data-i18n="c2s">Tienda a medida · atelier de cuero</small></div>
-              <span class="live"><i aria-hidden="true"></i> <span data-i18n="st_live">En línea</span></span>
-              <span class="demo-ir" aria-hidden="true">↗</span>
-            </div>
-            <div class="demo-ov" aria-hidden="true"><span>Visitar ↗</span></div>
-          </a>
-
-          <a class="demo" data-cat="web" data-cursor="Visitar ↗" data-cursor-en="Visit ↗" href="https://josicompagnucci.com" target="_blank" rel="noopener">
-            <div class="demo-shot" data-full="assets/casos/full-josi.webp?v=c065b865"><img src="assets/casos/case-josi.jpg?v=d30b97c5" width="960" height="600" alt="Tienda online de la artista Josi Compagnucci, obra original desde Barcelona" loading="lazy"></div>
-            <div class="demo-info">
-              <div><h3>Josi Compagnucci</h3><small data-i18n="c33s">Tienda de obra original · Barcelona</small></div>
-              <span class="live"><i aria-hidden="true"></i> <span data-i18n="st_live">En línea</span></span>
-              <span class="demo-ir" aria-hidden="true">↗</span>
-            </div>
-            <div class="demo-ov" aria-hidden="true"><span>Visitar ↗</span></div>
-          </a>
-
-          <div class="demo" data-cat="web">
-            <div class="demo-shot" data-full="assets/casos/full-retazos.webp?v=b314e3f8"><img src="assets/casos/case-retazos.jpg?v=aa28ca0a" width="960" height="600" alt="Tienda de RETAZOS, bolsos de media sombra recuperada, en desarrollo" loading="lazy"></div>
-            <div class="demo-info">
-              <div><h3>RETAZOS</h3><small data-i18n="c34s">Bolsos de media sombra recuperada · Salta</small></div>
-              <span class="live es-wip"><i class="obra" aria-hidden="true"></i><span data-i18n="st_wip">En desarrollo</span></span>
-            </div>
-          </div>
-        </div>
-        </div>
-
-        <div class="tab-panel" id="p-sys" role="tabpanel" aria-labelledby="t-sys">
-        <div class="sys-head" data-rv="fade">
-          <h3 class="sys-h" data-i18n="sys_h">Sistemas de gestión</h3>
-          <p class="sub" data-i18n="sys_sub">CRMs a medida para ordenar las consultas, las tareas y los cobros de un equipo. Se muestran con datos inventados.</p>
-        </div>
-        <div class="demo-grid cs-grid sys-grid" id="sysGrid">
-          <div class="demo" data-cat="sys">
-            <div class="demo-shot" data-video="assets/casos/video-crm-inmo.mp4" data-video-cel="assets/casos/video-crm-inmo-cel.mp4"><img src="assets/casos/case-crm-inmo.jpg?v=e95e38c1" width="960" height="600" alt="Demo de un CRM inmobiliario con datos inventados: cada consulta con su origen, la propiedad que pregunta, hace cuánto entró y el botón para atenderla" loading="lazy"></div>
-            <div class="demo-info">
-              <div><h3>CRM inmobiliario</h3><small data-i18n="c28s">Inmobiliaria · Salta</small></div>
-              <span class="live"><i aria-hidden="true"></i> <span data-i18n="st_uso">En uso</span></span>
-            </div>
-          </div>
-
-          <div class="demo" data-cat="sys">
-            <div class="demo-shot" data-video="assets/casos/video-crm-estudio.mp4" data-video-cel="assets/casos/video-crm-estudio-cel.mp4"><img src="assets/casos/case-crm-estudio.jpg?v=655c1a54" width="960" height="600" alt="Demo del tablero de inicio de un CRM para estudios con datos inventados: tareas del día, vencimientos, agenda y proyectos activos" loading="lazy"></div>
-            <div class="demo-info">
-              <div><h3>CRM de un estudio</h3><small data-i18n="c29s">Estudio contable · Salta</small></div>
-              <span class="live"><i aria-hidden="true"></i> <span data-i18n="st_uso">En uso</span></span>
-            </div>
-          </div>
-
-          <div class="demo" data-cat="sys">
-            <div class="demo-shot" data-video="assets/casos/video-crm-mix.mp4" data-video-cel="assets/casos/video-crm-mix-cel.mp4"><img src="assets/casos/case-crm-mix.jpg?v=301a99f0" width="960" height="600" alt="Tablero del sistema de una imprenta, mostrado con datos inventados: presupuestos esperando, trabajos y cobros" loading="lazy"></div>
-            <div class="demo-info">
-              <div><h3>Sistema de una imprenta</h3><small data-i18n="c30s">Imprenta gráfica · Orán</small></div>
-              <span class="live"><i aria-hidden="true"></i> <span data-i18n="st_uso">En uso</span></span>
-            </div>
-          </div>
-        </div>
-        </div>
-
-        <div class="tab-panel" id="p-wip" role="tabpanel" aria-labelledby="t-wip">
-        <div class="sys-head" data-rv="fade">
-          <h3 class="sys-h" data-i18n="wip_h">Próximos en salir</h3>
-          <p class="sub" data-i18n="wip_sub">Trabajos para clientes que estoy haciendo ahora.</p>
-        </div>
-        <div class="demo-grid cs-grid sys-grid" id="wipGrid">
-          <div class="demo" data-cat="web">
-            <div class="demo-shot" data-video="assets/casos/video-casamiento.mp4"><img src="assets/casos/case-casamiento.jpg?v=ac182e42" width="960" height="600" alt="Invitación web de casamiento con confirmación de asistencia" loading="lazy"></div>
-            <div class="demo-info">
-              <div><h3>Nos Casamos</h3><small data-i18n="c22s">Invitaciones digitales para casamientos</small></div>
-              <span class="live es-wip"><i class="obra" aria-hidden="true"></i><span data-i18n="st_wip">En desarrollo</span></span>
-            </div>
-          </div>
-
-          <div class="demo" data-cat="web">
-            <div class="demo-shot" data-full="assets/casos/full-kawsay.webp?v=de70bf0e"><img src="assets/casos/case-kawsay.jpg?v=966910e3" width="960" height="600" alt="Sitio de Kawsay Apart, departamentos en El Prado, La Paz, con reserva directa" loading="lazy"></div>
-            <div class="demo-info">
-              <div><h3>Kawsay Apart</h3><small data-i18n="c31s">Departamentos y reservas · La Paz</small></div>
-              <span class="live es-wip"><i class="obra" aria-hidden="true"></i><span data-i18n="st_wip">En desarrollo</span></span>
-            </div>
-          </div>
-        </div>
-        </div>
-        <!-- BLOQUES:FIN -->
-
-        <div class="tab-panel" id="p-juegos" role="tabpanel" aria-labelledby="t-juegos">
-        <!-- ============ 3b. LA PREVIA ============
-             Producto propio (pedido de David, 17/11): un bloque con la estetica del
-             juego, en la parte de proyectos, que invita a jugarlo. El arte y el
-             video son del juego (propio/la-previa/server/web), achicados. -->
-        <div class="previa-sec" id="la-previa">
-          <div class="wrap">
-            <div class="previa" data-rv="up">
-              <div class="previa-txt">
-                <p class="previa-tag"><span class="previa-punto" aria-hidden="true"></span><span data-i18n="pv_tag">Un juego propio, para el celular</span></p>
-                <h2 class="previa-h" id="previaH">La Previa</h2>
-                <p class="previa-sub" data-i18n="pv_sub">Juegos para antes de salir. Cada uno con su celular, sin instalar nada.</p>
-                <ul class="previa-modos">
-                  <li><a href="https://la-previa.dtsystem.com.ar/" target="_blank" rel="noopener"><b>La Mafia</b></a><span data-i18n="pv_m1">Encontrá a los mafiosos antes de que copen el barrio. De 5 a 12 jugadores.</span></li>
-                  <li><a href="https://la-previa.dtsystem.com.ar/cartas.html" target="_blank" rel="noopener"><b data-i18n="pv_m2h">Cartas</b></a><span data-i18n="pv_m2">Preguntas, retos, votaciones y prendas. Un solo celular que pasa de mano en mano.</span></li>
-                </ul>
-                <div class="previa-ctas">
-                  <a class="previa-btn" href="https://la-previa.dtsystem.com.ar/" target="_blank" rel="noopener" data-i18n="pv_cta">Jugar ahora</a>
-                  <a class="previa-btn2" href="https://la-previa.dtsystem.com.ar/cartas.html" target="_blank" rel="noopener" data-i18n="pv_cta2">Jugar a las cartas</a>
-                </div>
-                <p class="previa-nota" data-i18n="pv_nota">Está en pruebas: al final de cada partida podés dejar tu opinión.</p>
-              </div>
-              <a class="previa-vista" href="https://la-previa.dtsystem.com.ar/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-                <span class="previa-pantalla">
-                  <video class="previa-vid" muted loop playsinline preload="none" poster="assets/previa/escena-previa.webp" width="540" height="958" data-src="assets/previa/escena-previa.mp4"></video>
-                </span>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- ============ 3c. APPS A MEDIDA ============
-             Pedido de David (17/11): sus apps propias, tipo publicidad, sin
-             descarga: invitan a pedir una a medida. Marcador va con una
-             animacion (no es una grabacion real: armada desde su interfaz);
-             en las capturas de Apunto y Sencillo los datos son inventados. -->
-        <div class="apps-sec" id="apps">
-          <div class="wrap">
-            <div class="sec-head" data-rv="up">
-              <h2 class="h2" id="appsH" data-i18n="ap_h">Apps a tu medida.</h2>
-              <p class="sub" data-i18n="ap_sub">Las armé para mi trabajo y para mi día a día, y no se descargan. Si necesitás una así para tu negocio, te armo la tuya.</p>
-            </div>
-
-            <article class="app app-ancha" data-rv="up">
-              <div class="app-txt">
-                <div class="app-cab"><img class="app-ico" src="assets/apps/icono-marcador.png" width="160" height="160" alt="">
-                  <div><h3>Marcador</h3><span class="app-plat" data-i18n="ap_m_plat">Mac · barra de menú</span></div></div>
-                <p class="app-lema" data-i18n="ap_m_lema">Grabá las correcciones de una web en vez de escribirlas.</p>
-                <ul class="app-lista">
-                  <li data-i18n="ap_m_1">Pantalla, voz y dibujos sobre cualquier ventana.</li>
-                  <li data-i18n="ap_m_2">Cada marca queda guardada con su segundo y una foto.</li>
-                  <li data-i18n="ap_m_3">La uso todos los días con las correcciones de mis clientes.</li>
-                </ul>
-              </div>
-              <div class="app-mac" aria-hidden="true">
-                <video class="app-vid" muted loop playsinline preload="none" poster="assets/apps/marcador.jpg" width="1280" height="800" data-src="assets/apps/marcador.mp4" data-src-cel="assets/apps/marcador-cel.mp4"></video>
-              </div>
-            </article>
-
-            <div class="apps-par">
-              <article class="app" data-rv="up">
-                <div class="app-cab"><img class="app-ico recorte" src="assets/apps/icono-apunto.png?v=2" width="160" height="160" alt="">
-                  <div><h3>Apunto</h3><span class="app-plat">Android</span></div></div>
-                <p class="app-lema" data-i18n="ap_a_lema">Tareas, hábitos y enfoque en un solo lugar.</p>
-                <ul class="app-lista">
-                  <li data-i18n="ap_a_1">El día ordenado por lo importante.</li>
-                  <li data-i18n="ap_a_2">Rachas de hábitos y estadísticas.</li>
-                  <li data-i18n="ap_a_3">Calendario, proyectos y sesiones de enfoque.</li>
-                </ul>
-                <div class="app-tels" aria-hidden="true">
-                  <span class="app-tel lado"><img src="assets/apps/anotalo-habitos.webp" width="540" height="1170" alt="" loading="lazy" decoding="async"></span>
-                  <span class="app-tel"><img src="assets/apps/anotalo-hoy.webp" width="540" height="1170" alt="" loading="lazy" decoding="async"></span>
-                  <span class="app-tel lado"><img src="assets/apps/anotalo-calendario.webp" width="540" height="1170" alt="" loading="lazy" decoding="async"></span>
-                </div>
-              </article>
-              <article class="app" data-rv="up">
-                <div class="app-cab"><img class="app-ico recorte" src="assets/apps/icono-sencillo.png" width="160" height="160" alt="">
-                  <div><h3>Sencillo</h3><span class="app-plat">Android</span></div></div>
-                <p class="app-lema" data-i18n="ap_s_lema">Las finanzas personales, sin planillas.</p>
-                <ul class="app-lista">
-                  <li data-i18n="ap_s_1">El balance del mes y cuánto vas a gastar.</li>
-                  <li data-i18n="ap_s_2">Lee el resumen de la tarjeta en PDF.</li>
-                  <li data-i18n="ap_s_3">Gastos compartidos con amigos.</li>
-                </ul>
-                <div class="app-tels" aria-hidden="true">
-                  <span class="app-tel lado"><img src="assets/apps/sencillo-inicio.webp" width="540" height="1170" alt="" loading="lazy" decoding="async"></span>
-                  <span class="app-tel"><img src="assets/apps/sencillo-balance.webp" width="540" height="1170" alt="" loading="lazy" decoding="async"></span>
-                  <span class="app-tel lado"><img src="assets/apps/sencillo-escaner.webp" width="540" height="1170" alt="" loading="lazy" decoding="async"></span>
-                </div>
-              </article>
-            </div>
-
-            <article class="app app-ancha" data-rv="up">
-              <div class="app-txt">
-                <div class="app-cab"><img class="app-ico" src="assets/apps/icono-copilot.png" width="160" height="160" alt="">
-                  <div><h3>Interview Copilot</h3><span class="app-plat" data-i18n="ap_i_plat">Escritorio</span></div><span class="origen" data-i18n="or_p">Propio</span></div>
-                <p class="app-lema" data-i18n="ap_i_lema">Un copiloto para practicar y acompañar entrevistas de trabajo.</p>
-                <ul class="app-lista">
-                  <li data-i18n="ap_i_1">Escucha la entrevista, la transcribe y sugiere qué responder según el CV y la oferta.</li>
-                  <li data-i18n="ap_i_2">Arma la preparación de cada etapa, la carta y un modo de práctica.</li>
-                  <li data-i18n="ap_i_3">Herramienta propia: el código es privado y la imagen lleva datos de ejemplo.</li>
-                </ul>
-              </div>
-              <div class="app-mac" aria-hidden="true">
-                <img class="app-vid" src="assets/apps/interview-copilot.jpg" width="1280" height="800" alt="" loading="lazy" decoding="async">
-              </div>
-            </article>
-
-            <div class="apps-par">
-              <article class="app" data-rv="up">
-                <div class="app-cab"><img class="app-ico" src="assets/apps/icono-busqueda.png" width="160" height="160" alt="">
-                  <div><h3>Bot de búsqueda laboral</h3><span class="app-plat" data-i18n="ap_b_plat">Mac · corre cada mañana</span></div><span class="origen" data-i18n="or_p">Propio</span></div>
-                <p class="app-lema" data-i18n="ap_b_lema">Un bot para buscar trabajo.</p>
-                <ul class="app-lista">
-                  <li data-i18n="ap_b_1">Junta en una planilla las ofertas que llegan por correo.</li>
-                  <li data-i18n="ap_b_2">Arma un CV y una carta por oferta y deja el mail en borradores para revisar.</li>
-                  <li data-i18n="ap_priv">Herramienta propia, código privado. Imagen con datos de ejemplo.</li>
-                </ul>
-                <div class="app-mac app-mac-chica" aria-hidden="true"><img class="app-vid" src="assets/apps/busqueda-laboral.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"></div>
-              </article>
-              <article class="app" data-rv="up">
-                <div class="app-cab"><img class="app-ico" src="assets/apps/icono-prospeccion.png" width="160" height="160" alt="">
-                  <div><h3>Bot para buscar clientes</h3><span class="app-plat" data-i18n="ap_p_plat">Mac · en pausa</span></div><span class="origen" data-i18n="or_p">Propio</span></div>
-                <p class="app-lema" data-i18n="ap_p_lema">Un bot para encontrar clientes.</p>
-                <ul class="app-lista">
-                  <li data-i18n="ap_p_1">Busca negocios por rubro y zona y revisa su web.</li>
-                  <li data-i18n="ap_p_2">Arma una demo y deja el primer mensaje listo para que yo lo apruebe.</li>
-                  <li data-i18n="ap_priv">Herramienta propia, código privado. Imagen con datos de ejemplo.</li>
-                </ul>
-                <div class="app-mac app-mac-chica" aria-hidden="true"><img class="app-vid" src="assets/apps/prospeccion.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"></div>
-              </article>
-            </div>
-
-            <div class="apps-pie" data-rv="up">
-              <p data-i18n="ap_pie">¿Te sirve algo así para tu negocio?</p>
-              <a class="pill pill-oscuro apps-cta" href="#contacto" data-tipo="App móvil"><span class="pill-txt"><span data-i18n="ap_cta">Quiero una app a medida</span></span><svg class="pill-fl" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            </div>
-          </div>
-        </div>
-
         </div>
       </div>
     </section>
@@ -1156,9 +723,9 @@
   </footer>
 
   <script src="assets/land-data.js" defer></script>
-  <script src="main.js?v=20261226a" defer></script>
+  <script src="main.js?v=20261226b" defer></script>
   <script src="teclas.js?v=20261210d" defer></script>
   <script src="previas.js?v=20261210d" defer></script>
-  <script src="medicion.js?v=20261210d" defer></script>
+  <script src="medicion.js?v=20261226b" defer></script>
 </body>
 </html>

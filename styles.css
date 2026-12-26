@@ -851,6 +851,17 @@ section { padding: clamp(72px, 9vw, 128px) 0; }
 /* ---------- 17. Acordeón de servicios (Stökt) ----------
    El panel abierto crece (transition de flex); los cerrados son franjas
    de 92px con el título en vertical. Un abierto a la vez (JS). */
+/* Como trabajo: los pasos de las paginas de servicio, el precio y lo tecnico */
+.como-pasos { margin-top: clamp(32px, 4vw, 52px); }
+/* secciones seguidas con el mismo fondo: un solo aire entre las dos, no dos */
+#servicios { padding-bottom: clamp(20px, 3vw, 44px); }
+.como-sec { padding-top: clamp(32px, 4vw, 56px); }
+.precios { list-style: none; padding: 0; margin: clamp(28px, 4vw, 44px) 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 14px; }
+.precios[hidden] { display: none; }
+.precios li { padding: 22px 24px; border-radius: 18px; background: var(--card); border: 1px solid var(--card-border); }
+.precios h3 { margin: 0; font-size: var(--t-3); font-weight: 500; }
+.precio { margin: 6px 0 0; font-size: var(--t-5); letter-spacing: -0.01em; }
+.precio-nota { margin: 8px 0 0; font-size: var(--t-2); color: var(--muted); line-height: 1.45; }
 .srv-it {
   margin-top: 32px; padding-top: 22px; border-top: 1px dashed var(--line);
   font-size: var(--t-3); line-height: 1.55; color: var(--muted); text-wrap: pretty;
@@ -1967,6 +1978,8 @@ html.nav-lejos .hdr-pill {
 }
 .dest-info h3 { font-size: var(--t-5); font-weight: 400; letter-spacing: -0.01em; }
 .dest-info small { font-size: var(--t-2); opacity: 0.82; }
+/* que hace esa web, en una linea */
+.dest-linea { flex: 0 0 100%; margin: 0; font-size: var(--t-3); line-height: 1.4; text-wrap: pretty; text-shadow: 0 1px 10px oklch(0 0 0 / 0.55); }
 .dest-ver {
   position: absolute; top: clamp(14px, 2vw, 24px); right: clamp(14px, 2vw, 24px);
   width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
@@ -2042,10 +2055,8 @@ html.nav-lejos .hdr-pill {
 }
 /* lo que tapa: fondo propio, esquinas de arriba redondeadas y una sombra hacia arriba */
 .tapa > section:not(.hero) { position: relative; z-index: 1; background: var(--bg); }
-/* entre clientes y destacados quedaba una franja de 14 px sin fondo por donde
-   asomaba la portada fija: el fondo de los destacados sube a taparla */
-/* los destacados son lo primero que tapa la portada (los clientes bajaron a Todos los proyectos) */
-.tapa > #proyectos {
+/* los servicios son lo primero que tapa la portada, despues de los clientes */
+.tapa > #servicios {
   border-radius: 28px 28px 0 0;
   border-top: 1px solid var(--card-border);
   box-shadow: 0 -24px 60px -28px var(--c-00000047), 0 -1px 0 0 color-mix(in srgb, var(--text) 6%, transparent);

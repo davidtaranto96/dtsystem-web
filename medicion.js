@@ -1,11 +1,16 @@
 /* Medición de visitas de dtsystem.com.ar. La misma receta que Aires:
    - Cloudflare Web Analytics carga siempre: no usa cookies ni identifica a nadie.
    - Google Analytics usa cookies: carga recién cuando la persona toca "Entendido",
-     y la decisión queda guardada 180 días. Sin GA4_ID no se muestra ningún aviso. */
+     y la decisión queda guardada 180 días. Sin GA4_ID no se muestra ningún aviso.
+   - Microsoft Clarity (mapa de calor y grabaciones del recorrido): también recién
+     después de "Entendido". CLARITY_ID es el código del proyecto en clarity.microsoft.com;
+     vacío, no carga nada. Lo que se escribe en los formularios Clarity lo tapa siempre. */
 (function () {
   var CF_TOKEN = 'a6d136a211a044008a1ca1cdd63266f7';
   var GA4_ID = 'G-7H4HER19FW';
-  var CLAVE = 'dt-cookies';
+  var CLARITY_ID = '';
+  // Con Clarity se vuelve a preguntar: quien ya había aceptado no aceptó que se grabe su recorrido.
+  var CLAVE = CLARITY_ID ? 'dt-cookies-2' : 'dt-cookies';
   var DIAS = 180;
 
   // En local no se mide: ensuciaría los números con las pruebas.
@@ -68,9 +73,25 @@
     window.gtag('config', GA4_ID);
   }
 
-  if (leer()) { cargarGA(); return; }
+  function cargarClarity() {
+    if (!CLARITY_ID || cargarClarity.hecho || local || navigator.webdriver) return;
+    cargarClarity.hecho = true;
+    window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+    // Permiso para medir, no para publicidad.
+    window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.clarity.ms/tag/' + encodeURIComponent(CLARITY_ID);
+    document.head.appendChild(s);
+  }
+  function medirConPermiso() { cargarGA(); cargarClarity(); }
 
-  var TXT = {
+  if (leer()) { medirConPermiso(); return; }
+
+  var TXT = CLARITY_ID ? {
+    es: { t: 'Uso cookies para medir las visitas y <b>ver cómo se recorre la página</b>.', b: 'Entendido' },
+    en: { t: 'I use cookies to measure visits and <b>see how the page is browsed</b>.', b: 'Got it' }
+  } : {
     es: { t: 'Al navegar por este sitio <b>aceptás el uso de cookies</b> para mejorar tu experiencia.', b: 'Entendido' },
     en: { t: 'By browsing this site <b>you accept the use of cookies</b> to improve your experience.', b: 'Got it' }
   };
@@ -87,7 +108,7 @@
     setTimeout(function () { ck.classList.add('is-on'); }, 600);
     ck.querySelector('.ck-ok').addEventListener('click', function () {
       guardar();
-      cargarGA();
+      medirConPermiso();
       ck.classList.remove('is-on');
       setTimeout(function () { ck.remove(); }, 400);
     });
