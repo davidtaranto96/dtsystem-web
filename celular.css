@@ -80,6 +80,8 @@ html { scroll-padding-top: 72px; }
 }
 .dest-card img { object-position: 50% 45%; }
 .dest-info h3 { font-size: var(--t-5); }
+/* a 12 px, las etiquetas de cada tarjeta entran en un renglón desde 360 */
+.dest-tags span { letter-spacing: 0; padding-inline: 8px; }
 /* el texto va debajo de la foto, no encima */
 .dest-card { display: flex; flex-direction: column; text-decoration: none; }
 .dest-card img { flex: 1 1 0; min-height: 0; }

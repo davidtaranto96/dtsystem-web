@@ -2703,7 +2703,7 @@ html.nav-lejos .hdr-pill {
   .cl-ficha { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .cl-ficha .cas { min-height: 96px; padding: 14px 6px 10px; gap: 8px; }
   .cl-ficha .logo { zoom: 0.7; }
-  .cl-ficha .dato { font-size: 10px; }
+  .cl-ficha .dato { font-size: var(--t-min); }
   .cl-ficha .d-largo { display: none; }
   .cl-ficha .d-corto { display: inline; }
 }
@@ -2760,9 +2760,9 @@ html.nav-lejos .hdr-pill {
 .t-card figcaption { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 12px; }
 .t-ini { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: color-mix(in oklch, currentColor 14%, transparent); font-family: var(--font-mono); font-size: var(--t-1); }
 .t-quien b { display: block; font-weight: 500; font-size: var(--t-2); }
-.t-quien span { display: block; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.6; }
+.t-quien span { display: block; font-family: var(--font-mono); font-size: var(--t-min); letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.6; }
 .t-comillas { opacity: 0.25; }
-.t-ejemplo { align-self: flex-start; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; border: 1px dashed currentColor; opacity: 0.7; }
+.t-ejemplo { align-self: flex-start; font-family: var(--font-mono); font-size: var(--t-min); letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; border: 1px dashed currentColor; opacity: 0.7; }
 @media (hover: hover) { .t-card:hover { background: var(--accent); color: var(--c-0e0f12); transform: translateY(-4px); } }
 @media (max-width: 720px) {
   .t-card { margin-top: 0 !important; }
@@ -2808,7 +2808,7 @@ html.nav-lejos .hdr-pill {
 /* el rubro de cada destacado como etiquetas */
 .dest-tags { display: inline-flex; flex-wrap: wrap; gap: 6px; }
 .dest-tags span {
-  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
+  font-family: var(--font-mono); font-size: var(--t-min); letter-spacing: 0.06em; text-transform: uppercase;
   padding: 4px 9px; border-radius: 999px; background: color-mix(in oklch, var(--c-ffffff-2) 16%, transparent);
   -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
 }
